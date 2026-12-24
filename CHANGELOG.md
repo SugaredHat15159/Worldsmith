@@ -1,5 +1,32 @@
 # Changelog
 
+## 5.0.0
+**Armies that think for themselves**
+- New units follow your war plan: Defend, Expand or Attack. They answer attacks, take cities, back off when badly hurt and invade other planets
+- Fabricators repair everything and open new Mines. Fighters, bombers and artillery pick their own fights
+- Titans act on their own too, unless you give them orders. Any unit you command stays yours until you press Auto
+
+**Area commands**
+- Drag a circle to attack, patrol or guard an area
+- Drag a circle with Mine, Turret or any building to queue a whole area at once
+
+**War on one planet**
+- Start on the same huge planet as your rivals, or each on your own
+- Navies: Docks, Skiffs, Destroyers, Lurker submarines and Dreadnoughts
+
+**Sight**
+- Fog of war, Radar, and Watcher satellites that reveal a whole planet
+
+**More weapons**
+- Howitzers, Flak towers, Falcon fighters and Poppers
+- Three new titan parts: Arc storm, Warp beacon to teleport armies, and the Worldbreaker drill that cracks a planet in 45 seconds
+- Mines and Power plants can be upgraded, one at a time or all at once
+
+**Fixed**
+- Bulldogs, Needlers and Stormcrows now really need a Tech core
+
+Older saves cannot be opened in this version. For multiplayer, everyone needs 5.0.0.
+
 ## 4.0.0
 **Worldsmith is now a war game**
 - Food, housing, loyalty, trade routes and research are gone. Metal and power are all you need
