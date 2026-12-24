@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worldsmith Battle Test</title><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl" aria-label="Battlefield"></canvas><canvas id="ov" aria-hidden="true"></canvas>
+<div id="hud" hidden>
+<header id="top"><div class="m"><b id="metal">0</b><small id="rate"></small></div><div class="m"><b id="count"></b><small>units</small></div><div id="points"></div><div class="m"><b id="clock"></b><small id="wreck"></small></div><button data-a="menu">Menu</button></header>
+<div id="feed" role="status"></div><div id="hint"></div><canvas id="globe" width="340" height="340" aria-label="Planet map, click to look there"></canvas>
+<section id="pick" hidden aria-label="Choose an upgrade"></section><section id="node" hidden aria-label="Build on this point"></section>
+<section id="me"><div class="row"><b>Commander</b><span id="lv"></span></div><div class="bar"><i id="hp"></i></div><div class="bar xp"><i id="xp"></i></div></section>
+<section id="bar" aria-label="Abilities"></section><section id="train" aria-label="Train units"></section>
+</div>
+<main id="menu"></main>
+<script src="three.min.js"></script><script src="sim.js"></script><script src="models.js"></script><script src="battle.js"></script><script src="view.js"></script><script src="hud.js"></script>
+</body></html>
