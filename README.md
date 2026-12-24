@@ -1,6 +1,6 @@
 # Worldsmith
 
-A 3D strategy game on small round planets. Build a town, raise an army, drop a moon on your enemy.
+A 3D strategy game on small round planets. Build colonies, harvest fuel from stormy gas giants, make and break alliances, and drop a moon on whoever is left.
 
 ![Worldsmith](build/screenshot.jpg)
 
@@ -16,8 +16,8 @@ Windows may show "Windows protected your PC" because the game is not signed. Cli
 ## Multiplayer
 
 1. Everyone needs the same version. It is shown in the main menu.
-2. The host opens **Multiplayer > Host a game > Make an invite code** and sends the code to one friend.
-3. The friend opens **Multiplayer > Join a friend**, pastes it, and sends the reply code back.
+2. The host opens **Multiplayer > Host**, clicks **Create invite code** and sends the code to one friend.
+3. The friend opens **Multiplayer > Join**, pastes it, clicks **Create reply code** and sends that back.
 4. The host pastes the reply code and clicks **Connect**. Repeat for each friend, up to three.
 
 An invite code contains your internet address, so only send it to people you trust.

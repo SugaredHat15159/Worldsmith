@@ -25,6 +25,12 @@ jobs:
           V=$(node -p "require('./package.json').version")
           echo "version=$V" >> "$GITHUB_OUTPUT"
           if [ "$(gh release view "v$V" --json isDraft -q .isDraft 2>/dev/null)" = "false" ]; then echo "fresh=no" >> "$GITHUB_OUTPUT"; echo "Version $V is already released. Raise the version in package.json to release again."; else echo "fresh=yes" >> "$GITHUB_OUTPUT"; fi
+      # One draft, made before the builds start. Otherwise parallel uploads can each create their own.
+      - if: steps.v.outputs.fresh == 'yes'
+        env: { GH_TOKEN: "${{ github.token }}", V: "${{ steps.v.outputs.version }}" }
+        run: |
+          awk -v v="$V" '$0 ~ "^## " v {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
+          gh release view "v$V" > /dev/null 2>&1 || gh release create "v$V" --draft --target "$GITHUB_SHA" --title "Worldsmith $V" --notes-file notes.md
   build:
     needs: test
     if: needs.test.outputs.fresh == 'yes'
@@ -50,5 +56,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           V: ${{ needs.test.outputs.version }}
         run: |
-          awk -v v="$V" '$0 ~ "^## " v {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
-          gh release edit "v$V" --draft=false --latest --title "Worldsmith $V" --notes-file notes.md
+          gh release view "v$V" --json assets -q '.assets[].name' | tee files.txt
+          for f in "Worldsmith-Setup-$V.exe" "Worldsmith-Setup-$V.exe.blockmap" latest.yml "Worldsmith-$V.AppImage" latest-linux.yml; do grep -qx "$f" files.txt || { echo "Missing $f, so nothing was published"; exit 1; }; done
+          gh release edit "v$V" --draft=false --latest

@@ -25,7 +25,7 @@ const Net = (() => {
     return { code: await pack({ t: 'offer', sdp: pc.localDescription.sdp }), link, async accept(code) { const o = await unpack(code, 'answer'); if (pc.signalingState !== 'have-local-offer') throw new Error('This invite was already used. Make a new one.'); await pc.setRemoteDescription({ type: 'answer', sdp: o.sdp }); } };
   }
   function fromGuest(l, m) {
-    if (m.k === 'hi') { if (m.v !== on.version) { l.send({ k: 'no', why: `The host has version ${on.version} and you have ${String(m.v).slice(0, 12)}. Both of you need the same version.` }); return setTimeout(() => l.close(), 600); } l.name = String(m.name || 'Friend').slice(0, 18); l.ready = true; on.joined && on.joined(l); }
+    if (m.k === 'hi') { if (m.v !== on.version) { l.send({ k: 'no', why: `The host has version ${on.version} and you have ${String(m.v).slice(0, 12)}. Both of you need the same version.` }); return setTimeout(() => l.close(), 600); } l.name = String(m.name || 'Friend').slice(0, 18); l.doc = Sim.DOCTRINES[m.doc] ? m.doc : 'industry'; l.ready = true; on.joined && on.joined(l); }
     else if (m.k === 'c' && l.playing) { if (l.n === undefined || S() !== l.s) { l.s = S(); l.n = 0; } if (l.n++ < 60) queue.push([l.team, m.c]); }
     else if (m.k === 'h' && l.playing) { const h = marks.get(m.n); if (h !== undefined && h !== m.h) { lost++; l.send({ k: 's', s: Sim.S }); } }
     else if (m.k === 'say') { const t = String(m.t || '').slice(0, 160); all({ k: 'say', from: l.team, t }); on.chat && on.chat(l.team, t); }
@@ -35,7 +35,7 @@ const Net = (() => {
   // ---- guest
   async function join(code, h) {
     const o = await unpack(code, 'offer'); reset(); role = 'guest'; on = h; const pc = new RTCPeerConnection({ iceServers: ICE }); up = { pc };
-    pc.ondatachannel = e => { up.ch = e.channel; wire(up); up.got = fromHost; up.gone = () => { const was = role; if (was === 'guest') on.hostGone && on.hostGone(); }; const hi = () => up.send({ k: 'hi', name: on.name, v: on.version }); up.ch.readyState === 'open' ? hi() : up.ch.onopen = hi; }; pc.addEventListener('connectionstatechange', () => { if (pc.connectionState === 'failed' && !up.ch) on.failed && on.failed(); });
+    pc.ondatachannel = e => { up.ch = e.channel; wire(up); up.got = fromHost; up.gone = () => { const was = role; if (was === 'guest') on.hostGone && on.hostGone(); }; const hi = () => up.send({ k: 'hi', name: on.name, doc: on.doc, v: on.version }); up.ch.readyState === 'open' ? hi() : up.ch.onopen = hi; }; pc.addEventListener('connectionstatechange', () => { if (pc.connectionState === 'failed' && !up.ch) on.failed && on.failed(); });
     await pc.setRemoteDescription({ type: 'offer', sdp: o.sdp }); await pc.setLocalDescription(await pc.createAnswer()); await gathered(pc); return pack({ t: 'answer', sdp: pc.localDescription.sdp });
   }
   function fromHost(m) { heard = performance.now(); if (m.k === 't' || m.k === 's') { if (turns.length < 40000) turns.push(m); } else if (m.k === 'go') { turns = []; acc = 0; me = m.you | 0; held = false; on.start && on.start(m.cfg, me); } else if (m.k === 'p') { held = !!m.v; on.held && on.held(held); } else if (m.k === 'lobby') on.lobby && on.lobby(m); else if (m.k === 'no') on.refused && on.refused(String(m.why).slice(0, 200)); else if (m.k === 'say') on.chat && on.chat(m.from | 0, String(m.t).slice(0, 160)); }

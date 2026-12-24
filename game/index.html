@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Worldsmith</title>
-<meta name="claude:search" content="Worldsmith is a 3D strategy game played on small round planets made of hexagon tiles. You build a town, research an 18-step tech tree, train toy-like robots and tanks, found colonies and ram moons into rivals. Play skirmishes against up to three computer players with different styles. Similar to Planetary Annihilation mixed with a city builder.">
+<meta name="claude:search" content="Worldsmith is a 3D real-time strategy game on small round planets made of hexagon tiles. You build colonies, harvest fuel from stormy gas giants, research 24 technologies, make and break alliances with rival commanders, and ram moons into their worlds. Dark graphite strategy interface with an orbit map and command grid. Similar to Planetary Annihilation mixed with a city builder.">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <canvas id="gl" aria-label="Planet view"></canvas><canvas id="ov" aria-hidden="true"></canvas>
 <div id="hud" hidden>
-<header id="top"></header><div id="here"></div><aside id="goal" aria-live="polite"></aside><nav id="wl" aria-label="Planets"></nav>
-<div id="toast" role="status"></div><section id="ctx" hidden></section><div id="mode" hidden></div>
+<header id="top"><div id="res"></div><nav id="nav"></nav></header><aside id="goal" aria-live="polite"></aside><nav id="map" aria-label="Star system"></nav>
+<div id="feed" role="status"></div><div id="ask" hidden></div><section id="dip" hidden aria-label="Rivals"></section>
+<section id="ctx" aria-label="Selection"></section><div id="tip" hidden></div><div id="mode" hidden></div>
+<section id="cmd" aria-label="Commands"><div id="tabs" role="tablist"></div><div id="cards"></div></section>
 <div id="chat"><div id="lines"></div><input id="say" type="text" maxlength="160" placeholder="Message everyone, then Enter" aria-label="Chat message" hidden></div><div id="wait" hidden></div>
-<section id="dock"><div id="tabs" role="tablist"></div><div id="cards"></div></section>
 </div>
 <div id="tech" hidden role="dialog" aria-modal="true" aria-label="Technology"></div>
 <main id="menu"></main>
