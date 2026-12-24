@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.1.0
+**Smoother controls**
+- Drag anywhere to turn the planet. It follows the pointer and glides when you let go
+- Scroll zooms towards the pointer, and keyboard turning speeds up and slows down
+- Keep placing buildings until you right-click. Buildings you cannot afford yet are queued
+- Buildings land with a bounce, costs float up, and things you can click light up
+- Only buildings and units you can use are shown, so you start with 11 choices
+
+**More going on**
+- Salvage to grab, small raids and quick decisions, about one a minute from the start
+- Choose one of three lasting bonuses each time your population reaches a milestone
+- People move around your cities, and new residents arrive faster
+
+Saves from 3.0.0 still work, without the new events. For multiplayer, everyone needs 3.1.0.
+
 ## 3.0.0
 **Three ways to win**
 - War: destroy every rival Headquarters
