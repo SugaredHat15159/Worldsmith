@@ -1,6 +1,6 @@
 # Worldsmith
 
-A 3D strategy game on small round planets. Every match can generate a new star system, and there are three ways to win: war, science or peace. Grow a population, place districts where they work best, run colonies with their own stock and trade routes, fight with hundreds of units while fleets clash in orbit, capture regions, make and break alliances, and drop a moon on whoever is left.
+A 3D real-time strategy game about total war between planets. Lead your Commander and hundreds of units, capture cities, design your own titans, raise planetary shields, fight in orbit, and end it with nukes, the Sunlance or a falling moon. Play against the computer or up to three friends.
 
 ![Worldsmith](build/screenshot.jpg)
 
@@ -38,7 +38,7 @@ npm run build      make an installer in dist/
 
 | Where | What |
 |---|---|
-| `game/sim.js` | All rules: planets, buildings, units, technology, computer players |
+| `game/sim.js` | All rules: planets, buildings, units, cities, titans, computer players |
 | `game/net.js` | Multiplayer |
 | `game/view.js`, `game/models.js` | 3D graphics |
 | `game/ui.js`, `game/menu.js`, `game/style.css` | Controls, menus and looks |

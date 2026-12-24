@@ -1,5 +1,31 @@
 # Changelog
 
+## 4.0.0
+**Worldsmith is now a war game**
+- Food, housing, loyalty, trade routes and research are gone. Metal and power are all you need
+- Lead a Commander on the battlefield: Uber cannon, Bulwark, Leap and Orbital strike
+- Units shoot while they move, big groups spread out, and tanks are weak from behind
+- War factories and Shipyards can repeat their orders forever
+
+**Titan workshop**
+- Design three titans from four bodies, four weapons, five specials and three kinds of armour, and use them in every match, multiplayer included
+
+**Cities**
+- Capture cities for metal, power, faster factories, free squads or cheaper titans. They grow while they are left in peace
+
+**Big weapons**
+- Planetary shields stop nukes, bombardment, beams and landings until they break
+- The Sunlance burns a huge area on any planet
+- Orbital cannons now shoot down nukes too
+- New units: Bulldog heavy tank, Needler sniper and Stormcrow bomber. Fabricators let you build forward bases
+
+**Controls**
+- Scrolling stops at a maximum distance and never opens the system view
+- Click another planet in the background to go there
+- Left drag selects units, right drag turns the planet
+
+Older saves cannot be opened in this version. For multiplayer, everyone needs 4.0.0.
+
 ## 3.1.0
 **Smoother controls**
 - Drag anywhere to turn the planet. It follows the pointer and glides when you let go
