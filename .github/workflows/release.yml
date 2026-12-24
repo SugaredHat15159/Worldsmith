@@ -1,0 +1,54 @@
+# Builds and publishes a new version whenever the version number in package.json changes on the main branch.
+name: Release
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      fresh: ${{ steps.v.outputs.fresh }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - id: v
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if [ "$(gh release view "v$V" --json isDraft -q .isDraft 2>/dev/null)" = "false" ]; then echo "fresh=no" >> "$GITHUB_OUTPUT"; echo "Version $V is already released. Raise the version in package.json to release again."; else echo "fresh=yes" >> "$GITHUB_OUTPUT"; fi
+  build:
+    needs: test
+    if: needs.test.outputs.fresh == 'yes'
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+      max-parallel: 1
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - shell: bash # PowerShell would split these options at the dots
+        run: npx electron-builder --publish always -c.publish.owner=${{ github.repository_owner }} -c.publish.repo=${{ github.event.repository.name }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+  publish:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.test.outputs.version }}
+        run: |
+          awk -v v="$V" '$0 ~ "^## " v {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
+          gh release edit "v$V" --draft=false --latest --title "Worldsmith $V" --notes-file notes.md

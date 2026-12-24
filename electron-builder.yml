@@ -1,0 +1,26 @@
+appId: com.worldsmith.game
+productName: Worldsmith
+copyright: Copyright © 2026 Alex
+directories: { buildResources: build, output: dist }
+files: [game/**/*, electron/**/*, build/icon.png, package.json, THIRD-PARTY.md]
+asar: true
+electronLanguages: [en-US]
+compression: maximum
+# The GitHub workflow fills in your user name and repository, so there is nothing to edit here.
+publish: { provider: github, releaseType: draft }
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Worldsmith
+  deleteAppDataOnUninstall: false
+  artifactName: Worldsmith-Setup-${version}.${ext}
+linux:
+  target: [AppImage]
+  category: Game
+  icon: build/icon.png
+  artifactName: Worldsmith-${version}.${ext}
