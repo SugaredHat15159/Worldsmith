@@ -1,6 +1,6 @@
 # Worldsmith
 
-A 3D real-time strategy game about total war between planets. Lead your Commander and hundreds of units that can think for themselves, on land, at sea, in the air and in orbit. Every world has its own ground, ore and weather, and moves on a real orbit, so distance matters until you link your planets with warp gates. Capture cities, design your own titans, raise planetary shields, fight in orbit, and end it with nukes, the Sunlance or a falling moon. Play against the computer or up to three friends.
+A 3D real-time strategy game about total war between planets. Drop from orbit with nothing but a Commander, build up with Fabricators, name Sub-commanders to take over if you fall, and lead hundreds of units that can think for themselves, on land, at sea, in the air and in orbit. Every world has its own ground, ore and weather, and moves on a real orbit, so distance matters until you link your planets with warp gates. Capture cities, design your own titans, raise planetary shields, fight in orbit, and end it with nukes, the Sunlance or a falling moon. Play against the computer or up to three friends.
 
 ![Worldsmith](build/screenshot.jpg)
 

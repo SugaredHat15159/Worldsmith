@@ -1,5 +1,28 @@
 # Changelog
 
+## 7.0.0
+**You start with a Commander, and nothing else**
+- Choose where to land, then drop from orbit. There is no Headquarters any more: your Commander is your base
+- If your Commander dies, the war is lost, and it goes out with a blast
+- The top bar shows your Commander's health and how many successors you have
+
+**Sub-commanders**
+- Build up to three in a Bot bay. They build and fight on their own
+- When your Commander dies, the healthiest one takes over and the war goes on
+
+**Builders really build**
+- Nothing goes up without a builder. They walk to the job and build it with green beams, and more builders finish it faster
+- Build anywhere on a planet where you have a builder, not just near your base
+- Four Fabricators: a bot, a tougher vehicle that is almost twice as fast, an air one that reaches islands and gas giants, and a naval one
+- Select builders to choose who does what, or let the nearest one take it. Right-click unfinished work to help
+- Idle Fabricators help out, repair and open new Mines
+
+**Computer players**
+- They start the same way, use Fabricators and Sub-commanders, and go after your Commander with armies and nukes
+- Normal goes a little easier on you for the first ten minutes
+
+Older saves cannot be opened in this version. For multiplayer, everyone needs 7.0.0.
+
 ## 6.0.0
 **Worlds that look and play differently**
 - Every planet type has its own ground, scenery and weather: glowing fissures and basalt on volcanic worlds, cracked ice, dunes and mesas, acid pools, craters, moving seas and clouds
