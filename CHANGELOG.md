@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.0.0
+**Three ways to win**
+- War: destroy every rival Headquarters
+- Science: research 18 technologies, build an Ark complex and finish five stages while everyone tries to stop you
+- Peace: reach 100% unity with Embassies, friendly towns, truces and loyal people
+- A Victory screen shows how close every commander is. Computer commanders choose a path and turn on whoever is about to win
+- Science and peace can be switched off when you set up a match
+
+**People and power**
+- Every planet has a real population that needs homes, food and power
+- People fill jobs, pay tax, join the army, speed up research and raise your army limit
+- Short on power, a planet slows down. Below 60%, it blacks out
+
+**Placement matters**
+- Large buildings are districts: three per planet, plus one for every 15 people
+- Neighbours give bonuses and penalties, shown on the tiles while you place
+- Farms need low ground and do not grow on moons. Spaceports, silos and the Ark need open ground away from Habitats
+
+**Also new**
+- Independent towns that you can befriend with envoys or annex with an army
+- Truces with any rival, paid for with influence
+- Units can leave from Outposts, so conquering armies are no longer stranded
+- Stronger Headquarters, and smarter war commanders
+
+Saves from 2.0.0 cannot be opened in this version. For multiplayer, everyone needs 3.0.0.
+
 ## 2.0.0
 **Generated star systems**
 - Uncharted maps: planets, moons, orbits, names and terrain are generated from a map number you can reroll or share

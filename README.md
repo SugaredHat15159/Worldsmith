@@ -1,6 +1,6 @@
 # Worldsmith
 
-A 3D strategy game on small round planets. Every match can generate a new star system. Run colonies with their own stock and trade routes, fight with hundreds of units while fleets clash in orbit, capture regions, make and break alliances, and drop a moon on whoever is left.
+A 3D strategy game on small round planets. Every match can generate a new star system, and there are three ways to win: war, science or peace. Grow a population, place districts where they work best, run colonies with their own stock and trade routes, fight with hundreds of units while fleets clash in orbit, capture regions, make and break alliances, and drop a moon on whoever is left.
 
 ![Worldsmith](build/screenshot.jpg)
 
