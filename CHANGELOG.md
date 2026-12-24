@@ -1,5 +1,35 @@
 # Changelog
 
+## 6.0.0
+**Worlds that look and play differently**
+- Every planet type has its own ground, scenery and weather: glowing fissures and basalt on volcanic worlds, cracked ice, dunes and mesas, acid pools, craters, moving seas and clouds
+- Ore looks like real rock and metal, and each type of world has its own. Iron worlds dig faster, desert and ocean worlds give more power, frozen worlds and moons have the richest ore
+- Volcanic, toxic and frozen worlds have geothermal vents. A Geothermal plant there makes four times the power
+
+**Real orbits**
+- Planets follow real orbits: inner worlds race, outer worlds crawl
+- Flight time depends on where both planets are, and rockets burn metal for every second in flight. The planet picker shows the time, the fuel and whether it pays to wait
+- Powered Warp gates on two planets move armies in an instant, for free
+
+**New models, bigger industry**
+- Every unit, ship, titan and building is redesigned, with real metal, paint and lights
+- Worlds are about half again as large, and factories tower over the units they build
+- Bots, vehicles, aircraft, ships and titans each have their own factory
+
+**Clearer menus**
+- Build, Units and Space are split into sections such as Metal, Power, Bots, Vehicles, Air, Naval and Titans
+- Cards show what is queued and how far along it is
+
+**Graphics settings**
+- Low, Medium, High and Ultra, or set resolution, shadows, models, surfaces, particles, scenery, clouds, glow and motion yourself
+- The game can lower its graphics by itself when it runs slowly
+
+**Also**
+- Units finish taking a city before they move on
+- Computer players expand faster, use their own Fabricators and spend their metal late in the game
+
+Older saves cannot be opened in this version. For multiplayer, everyone needs 6.0.0.
+
 ## 5.0.0
 **Armies that think for themselves**
 - New units follow your war plan: Defend, Expand or Attack. They answer attacks, take cities, back off when badly hurt and invade other planets
