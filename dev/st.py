@@ -1,0 +1,13 @@
+import asyncio
+exec(open('/tmp/late.py').read().split('Q=')[0])
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(args=A); c=await b.new_context(viewport={'width':1366,'height':768}); pg=await c.new_page(); pg.set_default_timeout(90000); E=[]; pg.on('pageerror',lambda e:E.append(str(e)[:300]+(e.stack or '')[:300]))
+    await c.add_init_script("localStorage.setItem('ws-settings',JSON.stringify({q:'medium',auto:false}));localStorage.setItem('ws-2','1');localStorage.setItem('ws-conf',JSON.stringify({map:18,start:'same'}))")
+    await pg.goto('file:///home/claude/repo/game/index.html'); await pg.wait_for_timeout(2500); await pg.evaluate("Menu.show('setup')"); await pg.click('[data-a=start]'); await pg.wait_for_timeout(1000)
+    print(await pg.evaluate("""()=>{const S=Sim.S,T=S.T[0],h=T.home;Sim.exec(0,{a:'land',tile:T.base});for(let i=0;i<160;i++)Sim.step(.05);const g=Sim.geo(S.W[h].f),put=(k,d)=>{const T2=Sim.territory(0,h),l=[...T2.keys()].filter(x=>!Sim.canPlace(0,h,x,k,T2)).sort((a,b)=>Sim.dist(h,g.P[a],g.P[T.base])-Sim.dist(h,g.P[b],g.P[T.base]));return Sim.addB(0,h,l[0],k,d)};const f=put('factory',true);put('botfac',true);put('mine',true);const l=[];for(let i=0;i<4;i++)l.push(Sim.addU(0,'fabcar',h,T.base).id);Sim.addU(0,'mender',h,T.base).auto=0;const v=put('vehadv');Sim.exec(0,{a:'assist',ids:l.slice(0,3),id:v.id});Sim.exec(0,{a:'assist',ids:[l[3]],id:f.id});for(let i=0;i<4;i++)Sim.exec(0,{a:'train',w:h,k:'tank'});T.res.energy=5;T.res.metal=700;for(let i=0;i<60;i++)Sim.step(.05);View.resync();window.F=f.id;window.V=v.id;return [v.lead,v.pw,v.prog.toFixed(2),f.as,T.sup.toFixed(2)]}"""))
+    await pg.evaluate("WS.go(Sim.S.T[0].home,Sim.bld(V).tile);View.C.want=View.C.dist=40;WS.act('tab','power')"); await pg.wait_for_timeout(1500)
+    box=await pg.evaluate("(()=>{const b=Sim.bld(V),p=View.project(View.wp(b.w,Sim.bpos(b),1));return [p.x,p.y]})()"); await pg.keyboard.press('Escape'); await pg.mouse.click(*box); await pg.wait_for_timeout(1500); await pg.screenshot(path='/tmp/st1.jpg',type='jpeg',quality=88)
+    print(await pg.evaluate("document.getElementById('ctx').innerText")); await pg.evaluate("WS.act('pri')"); print('pri',await pg.evaluate("Sim.bld(V).pri")); await pg.evaluate("WS.act('idle')"); await pg.wait_for_timeout(500); print('idle',await pg.evaluate("document.getElementById('ctx').innerText.split('\\n')[0]"))
+    print('scale',await pg.evaluate("(()=>{for(let i=0;i<200;i++)View.adapt(.05);const a=View.scale;for(let i=0;i<9000;i++)View.adapt(.0155);return [a,View.scale]})()")); print('gpu',await pg.evaluate("View.gpu"),E); await b.close()
+asyncio.run(main())

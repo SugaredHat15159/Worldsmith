@@ -1,0 +1,3 @@
+const Sim=require('/home/claude/repo/game/sim.js');
+for(const start of ['same','apart']){const S=Sim.create({mode:'war',system:'random',start,seed:start==='same'?4:5,teams:[{level:'normal'},{level:'normal'}]});let b=[],k=0;const T0=process.hrtime.bigint();
+while(!S.over&&S.t<1300){const a=process.hrtime.bigint();Sim.step(.05);Sim.drain();b.push(Number(process.hrtime.bigint()-a)/1e6);if(S.n%3000===0){b.sort((x,y)=>x-y);const q=p=>b[Math.floor(b.length*p)].toFixed(1);console.log(start,(S.t/60).toFixed(1)+'m u'+S.U.length+' b'+S.B.length,'p50',q(.5),'p95',q(.95),'p99',q(.99),'max',b.at(-1).toFixed(0));b=[]}}}

@@ -1,0 +1,5 @@
+const Sim=require('/home/claude/repo/game/sim.js');const [,,seeds,start,lv='normal']=process.argv;
+for(const seed of seeds.split(',')){const S=Sim.create({mode:'war',system:'random',start,seed:+seed,teams:[{level:lv},{level:lv}]});let st=[0,0],n=0,adv=[0,0],c=process.cpuUsage().user;console.log('seed',seed);
+while(!S.over&&S.t<2700){Sim.step(.05);Sim.drain();if(S.n%20===0){n++;S.T.forEach((t,T)=>{if(t.sup<.95)st[T]++;if(!adv[T]&&Sim.advFab(T))adv[T]=(S.t/60).toFixed(1)});}
+if(S.n%3600===0)console.log((S.t/60|0)+'m',S.T.map((t,T)=>`M${t.res.metal|0}/${t.capM} +${(t.inM||0)|0} want${(t.wantM||0)|0} E${t.res.energy|0} +${t.inE|0} -${t.wantE|0} e${(t.sup??1).toFixed(2)} u${S.U.filter(u=>u.o===T).length} fab${S.U.filter(u=>u.o===T&&Sim.isFab(u)).length} b${S.B.filter(b=>b.o===T).length} open${S.B.filter(b=>b.o===T&&b.prog<1).length}`).join(' | '))}
+console.log('END',(S.t/60).toFixed(1),S.over&&S.over.side,S.over&&S.over.why,'stall%',st.map(x=>(x/n*100)|0),'adv',adv,'ms',((process.cpuUsage().user-c)/1000/S.n).toFixed(2))}
