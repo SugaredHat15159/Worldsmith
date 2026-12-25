@@ -1,26 +1,27 @@
 # Worldsmith handoff
 
-As of 24 December 2026, version 9.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 25 December 2026, version 10.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 9.0.0, commit 000cadb on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 9.0.0; no multiplayer there)
-- Design spec for the economy and Tier 2: https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 10.0.0, commit a391a96 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 10.0.0; no multiplayer there)
+- Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
 ## What Alex wants
 
 - It should play and feel like PA: Titans, with his own spin. Combat first. Work and be fun.
 - His additions: cities, custom titans, planet-wide shields, Sunlance, more superweapons, orbital war, epic battles.
-- Start with a Commander. Sub-commanders take over if it dies. Fabricators build things.
+- Start with a Commander. Losing it, destroyed or captured, ends the match. Sub-commander takeover is a match option, off by default. Fabricators build things.
 - Bots, vehicles, air, naval and orbital are separate, each with basic and advanced tiers.
 - Every unit has working AI. Titans can be controlled but do not have to be.
 - Playable against AI or in multiplayer. PC only, mouse and keyboard. He cannot test on a phone.
 - Menus: minimal, professional, useful. Not blocky, bubbly, tacky or AI-looking.
-- Scrolling out has a maximum and must never force the player into the planet chart. Clicking a planet goes to it.
+- Scrolling out stops at the planet and must never force the player off it. Shift and scroll carries on to the whole system. Clicking a planet goes to it.
+- Patrol is the units' own AI. Direct orders always win.
 - Colony and peace systems are out.
 - He gave full permission to push to the repo.
 
@@ -30,7 +31,16 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
-## What is in 9.0.0
+## New in 10.0.0
+
+- **Orders:** Shift queue, clicked patrol routes, pause and resume, Fabricator work list, economy guard, orbital patrols.
+- **Sight in the rules:** `S.see[planet][team]` strings, refreshed one planet a tick. Radar gives blips, mountains block ground sight, computer players obey fog and scout.
+- **Wreckage, reclaim, capture.** `S.X` holds wrecks. Superweapons leave none.
+- **Superweapon warnings:** `WARN` 6 s, `KILL` 45 s. Starforge and falling moons can be stopped.
+- **History (L):** recorder and second copy of the simulation at the end of `sim.js`. `Sim.view(copy)` switches what the game shows, `Sim.view(null)` returns to the live match.
+- **Commander:** 20,000 health, 66 damage a shot. Computer players keep a guard around theirs.
+
+## What was already in 9.0.0
 
 - **War:** same-planet or separate-planet starts, fog of war, cities, war plans (Defend, Expand, Attack), 72 trainable units, three custom titans, Quick and Standard length.
 - **Economy:** metal and energy stream while things are built, nothing is paid up front. Build speed = metal supply x energy supply squared. Energy stalls fade radar, shields and superweapons. High, Normal and Low priorities.
@@ -48,7 +58,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 | `game/ui.js`, `game/menu.js`, `game/style.css` | In-battle interface, menus, looks |
 | `game/net.js` | Multiplayer over WebRTC with copy-paste invite codes |
 | `electron/` | Desktop window and auto-update |
-| `test/rules.test.js` | 89 rule tests, all passing |
+| `test/rules.test.js` | 107 rule tests, all passing |
 
 Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF`, `FAB`, `canStart`, `starter` (Tier 2 access), `ai`, `warcmd`, `brains` (computer and automatic units), `pull` and `LEVELS` (difficulty), `unit()`, `orb()`, `bld()` (adding content).
 
@@ -57,7 +67,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 10, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 11, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
@@ -80,6 +90,9 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 | `ec.js 1,2 same` | Two computer players: economy, stalls, first Advanced Fabricator, match length |
 | `wd3.js relaxed,normal,hard same attack` | Crude scripted player against each level |
 | `prof.js` | Time taken by the rules |
+| `length.js 1,2,3 same normal,normal` | Match length, winner, step time and wrecks |
+| `perf.js <path to sim.js>` | Rules time per unit, to compare two versions |
+| `orders.py` | Patrol, reclaim, zoom, history, play from here and results in a real browser |
 | `late.py high`, `iso.py high` | Late battle: draw calls, triangles, time for each part of the picture |
 | `mm.py 1366x768 n` | Pictures of every menu |
 | `v14.py`, `st.py` | Clicks through the battle interface; stall and priority panels |
@@ -87,8 +100,8 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Known state
 
-- **Match length, computer against computer:** about 15 to 32 minutes.
-- **Difficulty with the scripted player:** Relaxed on a shared planet is always beaten. Normal was won 1 of 4. Hard was lost every time. On separate planets the script mostly stalemates on Relaxed and loses on Normal.
+- **Match length, computer against computer:** 15 to 28 minutes on one planet. Separate planets, measured just before the home guard was added, took 21 to 33.
+- **Difficulty with the scripted player:** Relaxed on a shared planet is always beaten. In 10.0 on a shared planet with an attack plan, Normal was beaten 4 of 4 in 7 to 20 minutes, and Hard was lost 4 of 4 in 7 to 14. On separate planets the script mostly stalemates on Relaxed and loses on Normal.
 - **Drawing speed:** the same late battle draws 2.2 to 3.4 times faster than 8.1, measured without a real graphics card.
 
 ### Never tested
@@ -108,7 +121,7 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 ### Decisions still open
 
 - If a campaign is ever added: does losing a battle end the run, or only cost ground?
-- Commander death: Sub-commanders take over now. Instant elimination could be a match option.
+- Tuning: how often the first big fight decides the match, now that wreckage can be reclaimed.
 
 ## Good first steps
 
