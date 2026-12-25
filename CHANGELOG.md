@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.1.0
+**Cleaner menus**
+- The menu list stays on the left on every page, so you can jump straight between Skirmish, Settings and the rest
+- Boxes and borders are gone. Choices are plain words with the selected one underlined and explained
+- Skirmish setup and the Titan workshop fit on one screen on most monitors
+- The Field manual shows one topic at a time
+
+**A lighter screen in battle**
+- The command panel is about a third shorter: one line of tabs, with Basic and Advanced as two rows
+- Hide folds the panel away. Any build key or tab brings it back
+- Commander powers, resources, objectives and the map take less room
+
 ## 8.0.0
 **Basic and advanced, in every branch**
 - Air and Orbital are now separate branches, next to Bots, Vehicles and Naval
