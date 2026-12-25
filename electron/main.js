@@ -6,7 +6,7 @@ const logFile = () => path.join(app.getPath('userData'), 'worldsmith.log');
 function log(...a) { const line = `${new Date().toISOString()} ${a.map(x => x && x.stack || String(x)).join(' ')}\n`; try { if (fs.existsSync(logFile()) && fs.statSync(logFile()).size > 1e6) fs.truncateSync(logFile()); fs.appendFileSync(logFile(), line); } catch {} if (!app.isPackaged || process.env.WS_TEST) process.stdout.write(line); }
 process.on('uncaughtException', e => log('uncaught', e));
 
-app.commandLine.appendSwitch('force_high_performance_gpu');
+app.commandLine.appendSwitch('force_high_performance_gpu'); app.commandLine.appendSwitch('ignore-gpu-blocklist'); // always use the graphics card, even with an old driver
 if (process.env.WS_USERDATA) app.setPath('userData', process.env.WS_USERDATA);
 if (!process.env.WS_USERDATA && !app.requestSingleInstanceLock()) app.quit();
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });

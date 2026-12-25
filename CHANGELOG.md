@@ -1,5 +1,34 @@
 # Changelog
 
+## 9.0.0
+**Much smoother**
+- The same battle draws two to three times faster on every graphics preset, with the same look
+- The resolution now adapts by itself to hold the frame rate. Text and menus stay sharp. You can turn it off in Settings
+- Big battles cost the processor about 40% less, and autosaves no longer cause a hitch every 15 seconds
+- Settings shows which graphics card the game is using, and warns you if it is not using one
+
+**An economy that flows**
+- Nothing is paid up front. Metal and energy drain while things are being built
+- Short of metal, building slows to match your income. Short of energy, it slows much more: half the energy is a quarter of the speed
+- An energy stall also fades radar, shields and superweapons, and the game tells you what to build to fix it
+- Metal and energy have storage. Mines hold metal, Power plants hold energy
+
+**Tier 2 belongs to Fabricators**
+- The Commander and Sub-commanders build Tier 1 only
+- Each Fabricator raises the advanced factory of its own branch, and each branch has its own Tier 2 buildings
+- Any other Fabricator can help once the right one is on the job. If that one dies, the work waits and keeps its progress
+
+**Build power**
+- Every Fabricator on a job adds its full speed and its full drain
+- Right-click a factory with Fabricators to make it work faster
+- Give any site or factory High, Normal or Low priority for metal
+- The top bar shows idle Fabricators. Click to select them
+
+**Computer players**
+- They play by the same economy, and Relaxed and Normal build more slowly than before
+
+Older saves cannot be opened in this version. For multiplayer, everyone needs 9.0.0.
+
 ## 8.1.0
 **Cleaner menus**
 - The menu list stays on the left on every page, so you can jump straight between Skirmish, Settings and the rest
