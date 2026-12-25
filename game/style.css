@@ -79,3 +79,6 @@ table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px 0 9
 #fps{position:fixed;right:6px;bottom:2px;font:500 13px/1 var(--cond);color:var(--dim);pointer-events:none;z-index:4}
 #tabs em{white-space:nowrap;padding-left:12px;overflow:hidden;text-overflow:ellipsis}
 .res.cm{border:0;border-right:1px solid var(--ln);min-height:0;text-align:left;letter-spacing:0;color:var(--team)}.res.cm small{font:500 12px/1.1 Barlow,sans-serif}.res.cm small.dim{color:#c98a76}#hud.landing #cmd,#hud.landing #pow,#hud.landing #plan,#hud.landing #ctx,#hud.landing #goal,#hud.landing #divs{opacity:0;pointer-events:none}#hud.landing #mode{top:64px;font-size:19px;padding-right:18px}
+#cards .lb{grid-column:1/-1;font:600 14px/1 var(--cond);color:var(--dim);background:#0f1214;padding:6px 12px 5px;border-bottom:1px solid var(--ln)}#cards{max-height:min(40vh,340px)}.cell{min-height:98px}.cell .n{font-size:14.5px;text-align:center}
+#cards .lb span{color:#b98a78;font-weight:500;margin-left:12px}
+.cell{min-height:86px;padding-bottom:5px}.cell img{height:50px;width:66px}#cards{min-height:104px}@media(min-width:1000px){#cmd{width:min(980px,calc(100vw - 336px))}}

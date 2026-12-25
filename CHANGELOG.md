@@ -1,5 +1,33 @@
 # Changelog
 
+## 8.0.0
+**Basic and advanced, in every branch**
+- Air and Orbital are now separate branches, next to Bots, Vehicles and Naval
+- Every branch has a basic and an advanced factory, basic and advanced Fabricators, and two tiers of units
+- Basic Fabricators can put up an advanced factory. The Advanced Fabricators it trains build the big weapons. The Tech core is gone
+
+**About fifty new units**
+- Bots: Lobber, Skyhook, Jolt, Patch, Breaker, Ravager, Cragwalker, Javelin, Surgeon
+- Vehicles: Skimmer, Dart, Scorcher, Glider, Rampart, Tempest, Shade, Bastion, Doomcart
+- Air: Wisp, Sunbird, Mule, Peregrine, Rattler, Lancehead, Roc, Halo
+- Naval: Cutter, Tender, Abyss, Broadside, Landshark, Hive
+- Orbital: Pathfinder, Dropship, Orbital Fabricator, Longbow, Sovereign, Panopticon, Sun array, Cloud rig, Mothership, Space mine, Daystar
+- Airlift: Mules pick up your units and carry them across the planet
+
+**New buildings and superweapons**
+- Barriers, Mortars, Torpedo launchers, Missile batteries, heavier guns, repair towers, jammers and long-range radar
+- Interceptor silo: shoots down nukes and meteors
+- Drop cannon: fires your army at other planets, with no fuel and in half the time
+- Meteor caller, Stasis engine and Doomspike join the Sunlance, the Planetary shield and nukes
+- Starforge: three pylons on one moon fire a beam that destroys a planet
+
+**Computer players**
+- They use the new units and buildings
+- On a shared planet they fall back to their own guns when outnumbered, so wars there no longer end in six minutes
+- Commanders are tougher, and Normal hits people a little less hard
+
+Older saves cannot be opened in this version. For multiplayer, everyone needs 8.0.0.
+
 ## 7.0.0
 **You start with a Commander, and nothing else**
 - Choose where to land, then drop from orbit. There is no Headquarters any more: your Commander is your base
