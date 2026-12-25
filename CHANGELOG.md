@@ -1,5 +1,42 @@
 # Changelog
 
+## 10.0.0
+**Patrols that work for you**
+- Press P and click a route, or drag a circle. Units walk it, fight what their weapons can reach, and come back to it
+- Fabricators on patrol finish buildings, repair, reclaim wreckage and help factories
+- They only join work your income can carry, and step back in a stall, so a patrol cannot drain your economy
+- A direct order always wins. The patrol resumes after a task, and waits after a move. Resume (U) starts it again
+- Hold Shift to queue orders. Ships can patrol between two planets
+
+**You only fight what you can see**
+- Units, guns and computer players no longer react to anything hidden in the fog
+- Radar shows blips. You see the rest when something of yours, or an ally's, gets close
+- Mountains hide what is behind them, except from the air
+- Units pick the target that matters: whoever is attacking them, then Commanders and Fabricators, then the rest
+
+**Wreckage and capture**
+- Destroyed units and buildings leave metal behind for three minutes, and anyone can take it. Reclaim is J, or right-click
+- Old hulls and meteorites lie around every planet
+- Your Commander and Advanced Fabricators can capture crippled or frozen buildings, Fabricators and Commanders. Capture is K
+
+**The Commander decides it**
+- If your Commander is destroyed or captured, you are out. A match option brings back Sub-commanders that take over
+
+**Superweapons you can answer**
+- Sunlance, Meteor caller and Stasis engine land 6 seconds after firing
+- The Starforge needs 45 seconds, and losing a pylon stops it. A falling moon also needs 45, and losing an engine early turns it aside
+- You are warned when a weapon you have seen is almost charged
+
+**History**
+- Press L to scrub back through the match. The timeline shows income, stalls and the big moments
+- Look around, then choose Play from here to try it differently. Finished matches can be watched too
+
+**Camera**
+- Scrolling out still stops at the planet. Hold Shift to carry on out to the whole system, and scroll in on any planet to return
+- Units turn into clear marks when you are far away, and everything held back by an energy stall shows it
+
+Older saves cannot be opened in this version. For multiplayer, everyone needs 10.0.0.
+
 ## 9.0.0
 **Much smoother**
 - The same battle draws two to three times faster on every graphics preset, with the same look
