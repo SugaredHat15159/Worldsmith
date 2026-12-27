@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 26 December 2026, version 11.1.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 11.2.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 11.1.0, commit 4f374c2 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 11.1.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 11.2.0, commit 917c0fa on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 11.2.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,7 +31,18 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
-## New in 11.1.0
+## New in 11.2.0
+
+- **Allied building:** `b.al = {player: [rate, drain]}` on a site, set in `crew`, paid in `flow` from each ally's own store. `assist` accepts an ally's unfinished site. The lead must be the owner's.
+- **Overflow:** `t.ovM`, `t.ovE`, `t.ovR` hold what did not fit this tick. The end of `flow` shares it with allies who have room. `t.inA` is what arrived.
+- **Idle helpers:** the first always joins; the second to fourth need `covered` or `mayJoin`.
+- **Upgrades:** `advFab` also counts Orbital Fabricators.
+- **Wrecks:** `scorch(w, p, r)` burns them under `SKYFALL` strikes and nukes.
+- **Titans:** drawn at 1.8, `big: 4.4`.
+- **Interface:** `threats()` feeds the rings on the system view, `overfull(b)` the over-stacking hint, `effi` eases the shown efficiency.
+- **Fixed:** the build-area cache was keyed by map seed and could serve the wrong planet. It is now a WeakMap on `W.type`.
+
+## Already in 11.1.0
 
 - **Stuck units:** `rescue` (standing where it cannot stand), `headway` (no progress: squeeze past buildings after 3 s, give up after 9), `giveUp`. A ship ordered inland finishes at the shore.
 - **Streaming:** `b.ug` (0 to 1) is an upgrade or a missile in progress, run by `flow`. `b.am` = missile ready. Commands `upg`, `arm`, `nuke`.
@@ -78,7 +89,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 | `game/ui.js`, `game/menu.js`, `game/style.css` | In-battle interface, menus, looks |
 | `game/net.js` | Multiplayer over WebRTC with copy-paste invite codes |
 | `electron/` | Desktop window and auto-update |
-| `test/rules.test.js` | 133 rule tests, all passing |
+| `test/rules.test.js` | 140 rule tests, all passing |
 
 Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF`, `FAB`, `canStart`, `starter` (Tier 2 access), `ai`, `warcmd`, `brains` (computer and automatic units), `pull` and `LEVELS` (difficulty), `unit()`, `orb()`, `bld()` (adding content).
 
@@ -124,8 +135,9 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Known state
 
-- **Match length, computer against computer, 11.1:** 19 to 23 minutes on one planet, 31 to 34 on separate planets. All seven finished.
-- **Difficulty with the scripted player, shared planet, attack plan, 11.1:** Normal won 2 of 4 (9 and 12 minutes, lost at 15 and 18). Hard lost 4 of 4 in 5 to 12.
+- **Match length, computer against computer, 11.2:** 15 to 31 minutes on one planet (18.8, 15.5, 31.3), 29 to 33 on separate planets. All six finished.
+- **First Advanced Fabricator:** minutes 4 to 9. The spec aims for 6 to 10.
+- **Difficulty, scripted player attacking on a shared planet, 11.2:** against Normal it won 1 of 4 (6 minutes), lost at 17 and 18, one undecided at 40. Against Hard it lost all 4 in 10 to 16.
 - **Rules speed:** average as before. In a big battle steps over 12 ms fell from about 60 to 100 a match to 2 to 6.
 - **Drawing speed:** the same late battle draws 2.2 to 3.4 times faster than 8.1, measured without a real graphics card.
 
@@ -151,5 +163,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex what 11.1 is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex what 11.2 is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
