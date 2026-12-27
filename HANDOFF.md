@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 11.2.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 12.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 11.2.0, commit 917c0fa on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 11.2.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.0.0, commit 9ae54cc on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,15 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 12.0.0: stage 1 of the graphics overhaul
+
+- Alex said the graphics, models and scale were "pretty bad" and sent four concept pictures: gunmetal mechs with blue or red armour, dense detail, smoke and explosions. The full six-stage plan is the third tab of the design doc, "Visual overhaul roadmap". Stage 2 is next: rebuild every remaining unit, ship and building.
+- Only `models.js` and `view.js` changed. Rules, saves and sync are the same.
+- **Models:** `hull` cuts every edge and marks the cuts (attribute `e`), which `Parts.add` paints as worn metal. The surface shader is in `patch` (plates, vents, bolts, chips, grime; grain when roughness is over .7).
+- **Effects:** `blast(p, n, k, w)` is the one explosion, k is its size. Shots are the `tr` cone. `puffTex` breaks up fire and smoke.
+- **Limit:** a Goliath is 12.2 high and ships fly at `ALT` = 12, so raise `ALT` before titans grow again.
+- **Photo tool:** `dev/photo/` stages scenes in the real game (`lib.py`, `a.py` for every unit, `b.py` for battles and strikes, `v.py` for a quick check).
 
 ## New in 11.2.0
 
@@ -163,5 +172,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex what 11.2 is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex how 12.0 looks and runs. Then stage 2 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
