@@ -1,5 +1,31 @@
 # Changelog
 
+## 11.0.0
+**Build anywhere on a round world**
+- The tile grid is gone. Buildings go exactly where you point, and the ground is one smooth surface
+- Drag to place a row. Hold Shift and drag to fill an area. Mines snap to deposits
+- The game checks slope, water, mountains, deposits and room around the whole building, and says what is wrong
+- What you place is a blueprint. It costs nothing and your enemies cannot see it until a builder starts. Whoever starts first keeps the spot
+- Buildings are the same size on every planet, so moons are tight and big worlds are wide
+- Vehicles drive around buildings and lean with the ground
+
+**The shape of the planet matters in a fight**
+- Tanks, bots and Turrets shoot straight. The horizon and mountains stop them, and units move until they have a clear shot
+- The horizon is close on moons, so Turrets reach less far there. Artillery, missiles and aircraft do not care
+
+**Orbit is a real place**
+- Orbital launchers send ships up from the ground. Fabricators speed it up, and you choose where new ships gather
+- Every ship has a place above the planet. Select ships, send them anywhere on the orbital shell, attack, queue orders and set patrols
+- Ships only fight what is near and in sight. Hammers and Sovereigns have to fly over a target to shell it
+- Orbital Fabricators fly to the site. Watchers show a wide circle, and Pathfinders explore by themselves
+- Orbital cannons and Missile batteries cover a part of the sky, not all of it
+- New Orbital launcher, launch effects, ship icons and an orbital grid while you handle ships
+
+**Smaller things**
+- Pick a planet by clicking it on the system view, or from the list beside it
+- The top bar shows how efficiently your economy is building
+- Saves from 10.0 cannot be loaded
+
 ## 10.0.0
 **Patrols that work for you**
 - Press P and click a route, or drag a circle. Units walk it, fight what their weapons can reach, and come back to it

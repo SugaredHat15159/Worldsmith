@@ -108,3 +108,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:8px 0 8
 #hud.past #ctx{bottom:146px}#hud.past #ctx .row{display:none}
 .res.short b{animation:short 1s steps(2) infinite}@keyframes short{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.res.short b{animation:none}}
+/* picking a planet on the system view */
+#pick.course{background:none;display:block;padding:0;pointer-events:none}#pick.course>header{position:absolute;left:0;right:0;top:44px;display:flex;align-items:center;gap:18px;padding:10px 20px;background:#0d1012e8;pointer-events:auto}#pick.course h2{font-size:22px;margin:0;white-space:nowrap}#pick.course p{margin:0;flex:1}#pick.course header button{flex:none;min-height:36px;padding:0 14px;background:var(--hi)}#pick.course>.ws{position:absolute;width:300px;max-height:calc(100vh - 190px);right:0;top:104px;overflow:auto;margin:0;background:#0d1012e8;pointer-events:auto;animation:none;border-radius:0;padding:6px 0}#pick.course .ws button{grid-template-columns:12px 1fr;gap:1px 12px;padding:8px 16px;width:100%}#pick.course .ws button:hover,#pick.course .ws button:focus-visible{background:var(--hi)}#pick.course .ws small{grid-column:2;text-align:left}
+#hud.picking>:not(#top){visibility:hidden}
+.res.eff{flex-direction:column;gap:1px;justify-content:center;min-width:92px;color:var(--dim)}.res.eff small{display:block;font-size:12px;line-height:13px}.res.eff b{font-size:18px}.res.eff.mid b{color:#ffcf5c}
