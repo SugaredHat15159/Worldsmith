@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 25 December 2026, version 10.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 26 December 2026, version 11.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 10.0.0, commit a391a96 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 10.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 11.0.0, commit b06edf1 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 11.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,7 +31,17 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
-## New in 10.0.0
+## New in 11.0.0
+
+- **Free placement:** a building's exact spot is `b.at` (unit vector), read through `bpos(b)`. `b.tile` is only the ground type under it. Never call it `b.p`: having `p` is how the code tells units from buildings. Computer players and tests still place by tile centre.
+- **Checks:** `canPlace` calls `clash` (room, `FOOT` radii) and `lie` (slope, water, mountains). `snap` moves Mines to deposits.
+- **Blueprints:** `b.gh` until the first work arrives (`wake`). They are left out of `LB`, so nothing can target them.
+- **Ground:** `ground(w, p)` in `sim.js` is the only height function. `skin()` in `view.js` draws it. `crust(full)` remains for exploding planets.
+- **Line of fire:** `clear`, `shot`, `aims`. `u.bl` means the current target is behind the horizon or a mountain.
+- **Orbit:** ships have `p, d, ord, cq, rt, post, bt, up`. `orbitWar` moves and fights, `fly` takes orders, `spotShips` sets `f.sn` (who can see it). Commands: `fly`, `fpat`, `fstop`.
+- **Interface:** `selF` holds selected ships, `layout()` fills a dragged row or circle, `course` is planet picking on the system view.
+
+## Already in 10.0.0
 
 - **Orders:** Shift queue, clicked patrol routes, pause and resume, Fabricator work list, economy guard, orbital patrols.
 - **Sight in the rules:** `S.see[planet][team]` strings, refreshed one planet a tick. Radar gives blips, mountains block ground sight, computer players obey fog and scout.
@@ -58,7 +68,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 | `game/ui.js`, `game/menu.js`, `game/style.css` | In-battle interface, menus, looks |
 | `game/net.js` | Multiplayer over WebRTC with copy-paste invite codes |
 | `electron/` | Desktop window and auto-update |
-| `test/rules.test.js` | 107 rule tests, all passing |
+| `test/rules.test.js` | 127 rule tests, all passing |
 
 Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF`, `FAB`, `canStart`, `starter` (Tier 2 access), `ai`, `warcmd`, `brains` (computer and automatic units), `pull` and `LEVELS` (difficulty), `unit()`, `orb()`, `bld()` (adding content).
 
@@ -67,7 +77,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 11, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 12, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
@@ -93,6 +103,9 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 | `length.js 1,2,3 same normal,normal` | Match length, winner, step time and wrecks |
 | `perf.js <path to sim.js>` | Rules time per unit, to compare two versions |
 | `orders.py` | Patrol, reclaim, zoom, history, play from here and results in a real browser |
+| `orbit_place.py`, `base_moon.py` | 11.0 in a real browser: placing, rows, circles, launch, ship orders, patrol, transfer, a moon base |
+| `gfx.py <game folder> ...` | Draw calls, triangles and frame cost, to compare two versions |
+| `orb.js` | How much computer players use orbit |
 | `late.py high`, `iso.py high` | Late battle: draw calls, triangles, time for each part of the picture |
 | `mm.py 1366x768 n` | Pictures of every menu |
 | `v14.py`, `st.py` | Clicks through the battle interface; stall and priority panels |
@@ -100,8 +113,9 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Known state
 
-- **Match length, computer against computer:** 15 to 28 minutes on one planet. Separate planets, measured just before the home guard was added, took 21 to 33.
-- **Difficulty with the scripted player:** Relaxed on a shared planet is always beaten. In 10.0 on a shared planet with an attack plan, Normal was beaten 4 of 4 in 7 to 20 minutes, and Hard was lost 4 of 4 in 7 to 14. On separate planets the script mostly stalemates on Relaxed and loses on Normal.
+- **Match length, computer against computer, 11.0:** 16 to 17 minutes on one planet. On separate planets 25 and 36 minutes, and one of three was unfinished at 45.
+- **Difficulty with the scripted player, shared planet, attack plan, 11.0:** Relaxed beaten 4 of 4 in 6 to 7 minutes. Normal beaten 3 of 4 in 6 to 9, one unfinished at 40. Hard lost 4 of 4 in 7 to 11.
+- **Rules speed:** about the same as 10.0. Triangles and draw calls in a late battle are also about the same.
 - **Drawing speed:** the same late battle draws 2.2 to 3.4 times faster than 8.1, measured without a real graphics card.
 
 ### Never tested
@@ -115,6 +129,8 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 - Mine and Power plant upgrades, nukes, outposts and launch fuel are still paid at once, not streamed.
 - The computer rarely uses some things: Cloud rigs, Motherships, Starforge.
+- No picture-in-picture view. Left out to protect the frame rate.
+- Dropships do not fly to the army first. Units leave from where they stand.
 - No storage buildings, sea mines or deep-space radar, which PA has.
 - A stall or a lost lead is explained in text only, with no sound.
 
@@ -125,5 +141,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex what 9.0 is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex what 11.0 is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
