@@ -1,5 +1,19 @@
 # Changelog
 
+## 12.2.0
+
+The third stage of the graphics overhaul: things move. The rules are unchanged, so saves from 11.x and 12.x still open.
+
+- Turrets turn to face what they shoot, on tanks, warships, bots and titans, while the body keeps driving. Guns kick back and their muzzles glow.
+- Bots and titans really walk. Legs step in time with the ground they cover, knees bend, and a titan's footfalls raise dust.
+- Wheels roll, tracks run, rotors and fans spin, and Fabricator cranes swing towards what they are building.
+- Damage shows: paint scorches, then cracks glow. Badly hurt titans smoke.
+- Titans, Commanders and aircraft no longer vanish when they die. Titans topple over burning before the last blast, and aircraft spin down to the ground.
+- Buildings show what they are doing. Factory doors open for new units, the titan rises inside its cradle, runway lights run in sequence, launch coils light up, and the Power plant's core shows how much of your power demand is met.
+- Superweapons charge in plain sight: light climbs the Sunlance, crystals rise on the Stasis engine, the Gravity well's ball sinks, the missile comes up out of its silo, Starforge pylons link with beams, and the Doomspike's drill sinks as it counts down.
+- The posts round a Planetary shield show how much shield is left.
+- Ships leave a wake.
+
 ## 12.1.0
 
 The second stage of the graphics overhaul: every unit, ship and building has its own outline. The rules are unchanged, so saves from 11.x and 12.0 still open.
