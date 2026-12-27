@@ -10,7 +10,7 @@ const Models = (() => {
 #ifdef USE_INSTANCING
 attribute vec4 iA;attribute vec4 iB;
 #else
-const vec4 iA=vec4(0.);const vec4 iB=vec4(1.,0.,0.,0.);
+const vec4 iA=vec4(0.);const vec4 iB=vec4(1.,0.,0.,1.);
 #endif
 vec2 rt(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x+s*v.y,c*v.y-s*v.x);}
 void mover(inout vec3 p,inout vec3 n){float k=floor(aP.w+.001),f=fract(aP.w+.001);if(k<.5)return;vec3 o=aP.xyz;
@@ -26,9 +26,9 @@ if(k>13.5){float a=uClk*f*2.;if(k<14.5){p.xz=rt(p.xz-o.xz,a)+o.xz;n.xz=rt(n.xz,a
 p.y=mix(p.y,o.y,iA.y);}`;
   const depth = m => { m.onBeforeCompile = s => { s.uniforms.uClk = clock; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + MOVE).replace('#include <begin_vertex>', '#include <begin_vertex>\nvec3 nn=vec3(0.,1.,0.);mover(transformed,nn);'); }; return m; };
   const patch = m => { m.onBeforeCompile = s => { s.uniforms.uClk = clock;
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aM;varying vec3 vM;varying vec3 vO;varying vec3 vL;varying vec3 vS;\n' + MOVE).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvec3 mvP=position;mover(mvP,objectNormal);').replace('#include <begin_vertex>', 'vec3 transformed=mvP;\nvM=aM;vO=position;vL=normal;vS=vec3(iB.x,iB.y,iA.z);');
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aM;varying vec3 vM;varying vec3 vO;varying vec3 vL;varying vec3 vS;varying float vW;\n' + MOVE).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvec3 mvP=position;mover(mvP,objectNormal);').replace('#include <begin_vertex>', 'vec3 transformed=mvP;\nvM=aM;vO=position;vL=normal;vS=vec3(iB.x,iB.y,iA.z);vW=iB.w;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vM;varying vec3 vO;varying vec3 vL;varying vec3 vS;
+varying vec3 vM;varying vec3 vO;varying vec3 vL;varying vec3 vS;varying float vW;
 float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 vec3 gLp=vec3(0.);float gCr=0.,gHt=0.,gRf=0.,gMt=0.,gFar=0.;
@@ -51,12 +51,13 @@ if(vS.y>.2){float s=n2(u*1.7+vO.y*.6)*.6+n2(u*5.1)*.4,k=smoothstep(.95-vS.y*.8,1
 #else
 if(vS.y>.2)diffuseColor.rgb*=1.-vS.y*.55;
 #endif
+if(vW>2.01){float fr=min(1.,vW-2.),fn=n2(vO.xz*2.3+vO.y)*.6+n2(vO.xy*6.)*.4;fr*=smoothstep(.1,.55,fn*.6+fr*.6);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.66,.76)*(.7+.5*fn),fr*.88);gRf-=fr*.2;gMt-=fr*.5;}
 gLp=diffuseColor.rgb;if(vM.z<-1.5)diffuseColor.rgb*=.12;`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 #ifdef PANEL
 if(gFar>.01){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 gr=sign(dt)*(dFdx(gHt)*r1+dFdy(gHt)*r2);normal=normalize(abs(dt)*normal-gr);}
 #endif`)
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(vM.y+gRf,.08,1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=clamp(vM.x+gMt,0.,1.);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*max(0.,vM.z)+vec3(1.5,.32,.04)*gCr;if(vM.z<-1.5){float f=-2.-vM.z;totalEmissiveRadiance+=gLp*(.03+1.5*smoothstep(f-.05,f+.03,vS.x));}else if(vM.z<-.5)totalEmissiveRadiance+=vec3(.45,.1,.015)*vS.z*vS.z;if(vM.y<.7){float rm=1.-max(0.,dot(normalize(vViewPosition),normal));totalEmissiveRadiance+=(diffuseColor.rgb*.5+vec3(.05,.08,.12))*rm*rm*rm*.55;}'); }; return m; };
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(vM.y+gRf,.08,1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=clamp(vM.x+gMt,0.,1.);').replace('#include <emissivemap_fragment>', 'float lit=min(1.,vW);totalEmissiveRadiance+=diffuseColor.rgb*max(0.,vM.z)*lit+vec3(1.5,.32,.04)*gCr;if(vM.z<-1.5){float f=-2.-vM.z;totalEmissiveRadiance+=gLp*(.03+1.5*lit*smoothstep(f-.05,f+.03,vS.x));}else if(vM.z<-.5)totalEmissiveRadiance+=vec3(.45,.1,.015)*vS.z*vS.z;if(vM.y<.7){float rm=1.-max(0.,dot(normalize(vViewPosition),normal));totalEmissiveRadiance+=(diffuseColor.rgb*.5+vec3(.05,.08,.12))*rm*rm*rm*.55;}'); }; return m; };
   const mat = patch(new T.MeshStandardMaterial({ vertexColors: true, envMapIntensity: 1.15 })); mat.defines = { ...mat.defines, PANEL: 1 }; const shade = depth(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }));
   // a small studio of lights for metal to reflect
   function light(r, scene, tint = '#8fb0c8') { const s = new T.Scene(), add = (c, k, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; s.add(new T.Mesh(new T.SphereGeometry(20, 24, 16), new T.ShaderMaterial({ side: T.BackSide, uniforms: { c: { value: new T.Color(tint) } }, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;varying vec3 p;void main(){float h=p.y*.5+.5;gl_FragColor=vec4(mix(vec3(.05,.045,.045),c*.75,smoothstep(.3,1.,h))+vec3(.5,.42,.34)*exp(-abs(p.y)*9.)*.35,1.);}' }))); add('#fff2dc', 3.4, 7, 4, -9, 11, 6); add('#bcdcff', 2.2, 3, 12, 13, 5, -4); add('#ffffff', 1.8, 12, 1.6, 0, 6, -14); const g = new T.PMREMGenerator(r), e = g.fromScene(s, .03).texture; g.dispose(); if (scene) scene.environment = e; return e; }
@@ -317,5 +318,6 @@ if(gFar>.01){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,no
   function preview(cv) { const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(cv.clientWidth, cv.clientHeight, false); r.toneMapping = T.ACESFilmicToneMapping; const s = new T.Scene(), c = new T.PerspectiveCamera(32, cv.clientWidth / cv.clientHeight, .1, 80); light(r, s); s.add(new T.HemisphereLight('#c9d8e0', '#3a332d', .7)); const d = new T.DirectionalLight('#fff4e2', 3.6); d.position.set(-5, 8, 7); s.add(d); let m = null, a = .5, on = true, last = 0; c.position.set(0, 5.5, 15.5); c.lookAt(0, 2.5, 0); const f = t => { if (!on) return; a += Math.min(.05, (t - last) / 1000) * .5; last = t; if (m) m.rotation.y = a; r.render(s, c); requestAnimationFrame(f); }; requestAnimationFrame(f); return { set(x) { if (m) s.remove(m); m = new T.Mesh(titan(x, 0), mat); m.position.y = x.body === 'hover' ? 1.4 : 0; s.add(m); }, stop() { on = false; r.dispose(); r.forceContextLoss(); } }; }
   // switching the model quality throws away every built model
   function setDetail(d) { if (d === detail) return false; detail = d; for (const k in cache) delete cache[k]; if (d > 0) mat.defines.PANEL = 1; else delete mat.defines.PANEL; mat.needsUpdate = true; api.raft = raft(); return true; }
-  const api = { clock, shade, low, titan, city, preview, mat, light, bld, unit, ship, pod, crate, wreck, relic, freight, missile, ore, vent, ORE, raft: raft(), thumbs, setDetail, patch, TEAM, Parts, rnd }; return api;
+  const ice = () => { const q = new Parts(0, 1), I = ['#9fdcf0', .05, .12, .55]; for (const [x, z, h, w, t, a] of [[0, 0, 2.4, .34, 0, 0], [.3, .1, 1.5, .24, -.4, 0], [-.28, .16, 1.3, .22, .42, 1], [.05, -.3, 1.1, .2, 0, 2]]) q.at(x, h * .36, z, a, 0, t).hex(w, w * .8, h * .74, I, 6).at(x - Math.sin(t) * h * .5, h * .36 + Math.cos(t) * h * .5, z, a, 0, t).hex(.02, w, h * .28, I, 6); return q.done(); };
+  const api = { ice, clock, shade, low, titan, city, preview, mat, light, bld, unit, ship, pod, crate, wreck, relic, freight, missile, ore, vent, ORE, raft: raft(), thumbs, setDetail, patch, TEAM, Parts, rnd }; return api;
 })();

@@ -1,5 +1,29 @@
 # Changelog
 
+## 12.4.0
+
+The fifth stage of the graphics overhaul: strikes and battle effects. The rules are unchanged, so saves from 11.x and 12.x still open.
+
+**Superweapons.** Every strike now has a warning, an impact and something left behind.
+- Sunlance: a thin beam hunts for its target, locks on and widens. A ring of fire runs out, and the ground stays glowing glass for a minute.
+- Nuke: a white flash, a fireball and a mushroom cloud that stands for about 20 seconds over burnt ground.
+- Meteors: the light turns red, and each hit leaves a glowing, smoking crater.
+- Gravity well: dust slides towards the target, then a black sphere drags everything in over a swirling floor.
+- Stasis: frost creeps out from the target, then ice spikes burst up and units turn white. After 12 seconds the ice shatters.
+- Falling moons and the Doomspike: the doomed planet shakes, cracks open and glows, more every second.
+- Each strike also shows on its planet in the system view.
+
+**Battles**
+- Shots kick up dust in the colour of the ground, and artillery throws up columns of earth, or spray over water.
+- Wrecked ground units burn and smoke for about 10 seconds.
+- Beam titans hold a steady beam on their target.
+- Shields are made of hexagons that light up where they are hit, and flicker red when the shield is low.
+- When you run short of energy, the lights in your base go dim and flicker.
+- Select a Radar to see its sweep.
+
+**Also**
+- Planets seen from the system view have smooth coasts instead of jagged ones.
+
 ## 12.3.1
 
 - The new ground in 12.3.0 took about a quarter longer to draw. It now costs the same as in 12.2 and looks the same as in 12.3.0.
