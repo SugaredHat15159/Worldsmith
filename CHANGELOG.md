@@ -1,5 +1,33 @@
 # Changelog
 
+## 11.1.0
+**Units no longer get stuck**
+- Units pushed into water or onto a mountain drive out by themselves. Before, they froze there for the rest of the match
+- Ships ordered to a spot inland stop at the shore and carry on with their next order
+- A unit that makes no progress squeezes past buildings, and drops the order if it still cannot get through
+
+**Everything is paid for as it is built**
+- Mine and Power plant upgrades drain metal over time, at low priority, and Fabricators can help
+- Missile silos build a missile first and keep it ready. Launching is then instant
+
+**Faster to command**
+- Ctrl and a number makes a group of units or ships. Shift and the number selects it, twice jumps there
+- S stops, I selects idle Fabricators, Z jumps to the last alert
+- Dropships and Motherships fly to your army and pick it up
+
+**Easier to read**
+- Building sites show how many builders are at work and the seconds left
+- Selected units without a clear shot show an orange mark and a line to their target
+- An energy stall and Tier 2 work that lost its Fabricator each have their own sound
+- The build panel no longer blinks while a number on it changes
+
+**New superweapon: Gravity well**
+- Built by an Advanced Air Fabricator for 950 metal, charges for two minutes
+- Drags every enemy in a huge circle into one heap for eight seconds. It does no damage, so follow it with something that does
+
+**Smoother**
+- The rules spread their work out better. The longest pauses in a big battle are about half as long
+
 ## 11.0.0
 **Build anywhere on a round world**
 - The tile grid is gone. Buildings go exactly where you point, and the ground is one smooth surface
