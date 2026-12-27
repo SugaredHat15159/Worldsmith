@@ -1,5 +1,17 @@
 # Changelog
 
+## 12.1.0
+
+The second stage of the graphics overhaul: every unit, ship and building has its own outline. The rules are unchanged, so saves from 11.x and 12.0 still open.
+
+- Almost every remaining unit and ship is rebuilt, so you can tell what it is by shape alone. Missile bots carry their racks on their shoulders, the Rampart is a rolling plough, the Doomcart hauls a full-size bomb, and the Sub-commander stands on bent legs with two tall fins.
+- Every Fabricator now has a yellow crane arm with a green working head, on wheels, legs, rotors, floats or in orbit.
+- Aircraft differ from above: forward-swept Falcon, arrowhead Peregrine, wing-shaped Stormcrow, twin-tailed Roc.
+- Warships have pointed bows, stepped towers and gun turrets. Orbital ships have prongs, spines, trusses and solar wings.
+- Factories, power, radar, defences and superweapons are rebuilt with taller, wider features on slimmer foundations. The advanced factories no longer look like the basic ones.
+- Missile racks, dishes, rotors and lattice towers are new and shared across everything.
+- When you zoom far out, units and buildings switch to simple versions with about a fifth of the detail, which keeps big battles light.
+
 ## 12.0.0
 
 The first stage of the graphics overhaul. The rules are unchanged, so saves from 11.x still open.
