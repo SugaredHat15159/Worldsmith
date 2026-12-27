@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 12.4.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 13.1.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.4.0, commit 6b8c3d1 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.4.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 13.1.0, commit 2657d83 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 13.1.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,20 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 13.0 and 13.1: stage 6, menus, controls and pace
+
+- The full plan is in the design doc, roadmap tab, "Menus and controls in 13.0". All six stages are built.
+- **Menus:** `Sim.builds(kind)` and `Sim.makes(team, factory)` are the only lists. `maker()` in `ui.js` reads the selection, `cards()` draws the list, `locked()` writes who builds the rest. `placeBy` refuses builders that cannot start the job.
+- **Orbital layer:** `SKY` / `sky(k)`. Only `yard` for now. Such buildings are left out of `LB`, `cellB`, `W.occ` and paths. Ships and `SHOTUP` guns target them in `orbitWar`. In `view.js` use `wb(b, h)` for a point above any building.
+- **Launchers at sea:** `wetAt`, `afloat`, `reaches`. Only fliers, ships, hover units and Orbital Fabricators can work there.
+- **Commands added:** `spread`, `standing`, `unq`. `area` also takes assist, repair, help and capture. `train` and `ship` take a factory id. `place` takes `fs` (Orbital Fabricators).
+- **Patrol:** `lane`/`laneTile` make the wide front, `heed` passes a factory's standing order (`b.so`) to new units.
+- **Under construction:** `Models.rise` is a second material with a BUILD switch, used only while something is being built.
+- **Pace, computer against computer on one planet:** first Advanced Fabricator 7.8 min, first titan 15.6, match 23.2 (17 to 28).
+- Right-drag with units selected spreads them. The setting `rcam` gives it back to the camera.
+- Save number is 13.
+- New tools: `dev/photo/hud.py`, `drag.py` (every drag with a real mouse), `sz.py` (screen sizes), `dev/pace.js`.
 
 ## New in 12.4.0: stage 5, strikes and battle effects
 
@@ -144,7 +158,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 | `game/ui.js`, `game/menu.js`, `game/style.css` | In-battle interface, menus, looks |
 | `game/net.js` | Multiplayer over WebRTC with copy-paste invite codes |
 | `electron/` | Desktop window and auto-update |
-| `test/rules.test.js` | 140 rule tests, all passing |
+| `test/rules.test.js` | 153 rule tests, all passing |
 
 Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF`, `FAB`, `canStart`, `starter` (Tier 2 access), `ai`, `warcmd`, `brains` (computer and automatic units), `pull` and `LEVELS` (difficulty), `unit()`, `orb()`, `bld()` (adding content).
 
@@ -153,7 +167,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 12, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 13, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
@@ -218,5 +232,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex how 12.4 looks and runs, above all during strikes. Then stage 6 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex how the new menus, drags and pace feel on his PC. The roadmap is finished, so agree on a new list with him.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.

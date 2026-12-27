@@ -29,11 +29,12 @@ class Game:
     v=open(G+'view.js').read(); i=v.index('function pose(dt)'); j=v.index('cam.updateMatrixWorld();',i); assert 'p.distanceTo(cam.position) < 9' in v and 'return { get scene()' in v; v=v[:j]+'if(window.CAM&&!C.cine)CAM(cam,wpos);'+v[j:]; v=v.replace('p.distanceTo(cam.position) < 9','p.distanceTo(cam.position) < 1').replace('return { get scene()','return { __clear: clearAt, get scene()')
     u=open(G+'ui.js').read().replace('WS = {','WS = { __b: v => { sel = []; selF = []; selB = v; mode = null; ui(); }, __u: v => { sel = v; selF = []; selB = 0; mode = null; ui(); }, __f: v => { sel = []; selF = v; selB = 0; mode = null; ui(); },',1)
     if not fog: assert 'function fog(w, v) {' in v; v=v.replace('function fog(w, v) {','function fog(w, v) { v = null;')
+    pg.on('console',lambda m:m.type=='error' and s.E.append(m.text[:300])) if 0 else None
     if not fog: assert 'fogOn = true' in u; u=u.replace('fogOn = true','fogOn = false')
     async def hv(r): await r.fulfill(body=v,content_type='text/javascript')
     async def hu(r): await r.fulfill(body=u,content_type='text/javascript')
     await pg.route('**/view.js',hv); await pg.route('**/ui.js',hu)
-    await pg.goto('file://'+G+'index.html'); await pg.wait_for_timeout(1500); await s.ev(JS); await s.fr(6)
+    await pg.goto('file://'+G+'index.html'); await pg.wait_for_timeout(1500); print(s.E) if s.E else None; await s.ev(JS); await s.fr(6)
     if play:
       await pg.evaluate("document.querySelector('[data-v=setup]').click()"); await pg.evaluate("document.querySelector('[data-a=start2][data-v=%s]').click()"%start); await pg.evaluate("(()=>{const q=document.querySelector('#seed');q.value='%d';q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}))})()"%seed); await pg.evaluate("document.querySelector('[data-a=start]').click()"); await pg.wait_for_timeout(500); await s.fr(3)
       await s.ev("(()=>{Net.send({a:'land',tile:Sim.S.T[0].base});for(let i=0;i<120;i++)Sim.step(.05);Sim.drain();%sWS.pause(true)})()"%('' if fog else 'Sim.S.fog=0;')); await s.fr(2)
