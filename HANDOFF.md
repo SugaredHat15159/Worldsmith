@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 12.3.1. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 12.4.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.3.1, commit 176c7c8 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.3.1; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.4.0, commit 6b8c3d1 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.4.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,9 +31,21 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
+## New in 12.4.0: stage 5, strikes and battle effects
+
+- Alex said on 27 December that 12.3.1 "works great" on his PC. Stage 6 (HUD, control and pace) is next and is the first one that changes the rules on purpose.
+- Only `view.js` and `models.js` changed.
+- **Shows:** `stage(w, seconds, f(t, dt, onView, s), end)` runs an effect over time. `theatre` updates them all each frame. Each strike is its own function: `sunlance`, `glassfall`, `mushroom`, `hole`, `omen`, `freeze`.
+- **Ground marks:** `stain(w, p, radius, type, life, amount)`, drawn by the `STAIN` shader on land and sea. Types: 1 glass, 2 frost, 3 crater, 4 swirl, 5 heating target, 6 burnt, 7 shock ring. At most 12 on a planet. `uDoom` cracks a whole planet.
+- **System view signs:** `sign(kind, w, p, seconds)`, drawn in `signs`.
+- **Beams:** `prof(t, m)` returns [radius, opacity], `at(t)` moves the foot of the beam.
+- **`iB.w` per instance:** 1 is normal, below 1 dims the lamps, 2 to 3 is frost.
+- `mood` tints the sunlight for a while. `rays` are the steady titan beams. `far` now blends tile colours for the system view.
+- Cost: the same as 12.3.1 in quiet play. During and just after a strike a frame took up to about 45% longer in the software renderer. Marks fade within a minute.
+- `dev/photo/st.py` and `st3.py` photograph every strike, `film2.py` films them, `ms2.py` times them.
+
 ## New in 12.3: stage 4, planets, orbit and zoom
 
-- Stage 5 (superweapon and strategic effects) is next; its steps are at the end of the roadmap tab.
 - **Rules changed in one place:** `makeWorld` in `sim.js` gives the two widest craters of a `craters` moon a ring of mountain tiles with three gaps, in war mode only. It draws no random numbers. Test: "moon craters have walls with gaps".
 - **Ground:** `GROUND` in `view.js`, one shader body per world. `E` is the height above the zero level. `fb2` is the cheap noise; use it for anything soft. `shadeV` works out cloud shadows per ground point, `haze3` is the distance haze, `HEM` the light from the ground.
 - **Speed:** `duo` joins the full and simple model in one geometry. The camera draws one range of it, shadows always the simple one. Small units switch at distance 62 (`reach`), big ones at 90. It costs about 130 MB more memory.
@@ -206,5 +218,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex how 12.3 looks and runs. Then stage 5 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex how 12.4 looks and runs, above all during strikes. Then stage 6 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
