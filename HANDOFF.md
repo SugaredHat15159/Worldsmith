@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 12.2.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 12.3.1. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.2.0, commit bf1883d on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.2.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.3.1, commit 176c7c8 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.3.1; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,9 +31,22 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
+## New in 12.3: stage 4, planets, orbit and zoom
+
+- Stage 5 (superweapon and strategic effects) is next; its steps are at the end of the roadmap tab.
+- **Rules changed in one place:** `makeWorld` in `sim.js` gives the two widest craters of a `craters` moon a ring of mountain tiles with three gaps, in war mode only. It draws no random numbers. Test: "moon craters have walls with gaps".
+- **Ground:** `GROUND` in `view.js`, one shader body per world. `E` is the height above the zero level. `fb2` is the cheap noise; use it for anything soft. `shadeV` works out cloud shadows per ground point, `haze3` is the distance haze, `HEM` the light from the ground.
+- **Speed:** `duo` joins the full and simple model in one geometry. The camera draws one range of it, shadows always the simple one. Small units switch at distance 62 (`reach`), big ones at 90. It costs about 130 MB more memory.
+- `View.info` does not count shadows. `dev/photo/tru.py` counts everything sent to the card, `ms.py` times frames (compare two versions, the numbers alone mean nothing).
+- Heaviest view: 676k triangles, was 1,404k. Base at normal zoom: 807k, was 1,107k.
+- **Orbit:** `ALT` is 16 and shields sit at 23. `transfers` draws the routes in the system view. Icons gather in `over`.
+- **From stage 3:** missile ripple and casings in `fire`, broken buildings through `x.bad`, slow turning parts are codes 14 and 15, orbital turrets aim.
+- Not done: river lines (noise made fake loops), heat shimmer over lava, water reflections of explosions, aircraft shadows on their own.
+- Always let `s13.py`, `mp.py`, `el.py` and `soak.py` finish before pushing. 12.3.0 went out too slow because two of them were cut off.
+
 ## New in 12.2.0: stage 3, moving parts
 
-- Only `models.js` and `view.js` changed. Stage 4 (planets, orbit and zoom) is next; its steps are at the end of the roadmap tab.
+- Only `models.js` and `view.js` changed.
 - **Parts move in the shader** (`mover` in `models.js`), so they cost no draw calls. Every vertex carries `aP` = pivot x, y, z and a code. Set it while building with `q.mv(code, x, y, z)`; it applies until the next `mv`.
   - 1 turns to aim, 2 the same plus recoil (set by `gun`), 3 and 3.5 legs, 5 and 5.5 spider legs, 6 rotor, 7.r wheel of radius r, 8 track cleat, 9 fan, 12 rises with charge, 13 door.
 - **Per instance:** `iA` = aim, step, recoil, stride (door for buildings). `iB` = charge, damage, distance rolled. Units: `pose8`. Buildings: `state`. `wrap` shares the heavy geometry data between batches.
@@ -193,5 +206,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex how 12.2 looks and runs. Then stage 4 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex how 12.3 looks and runs. Then stage 5 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
