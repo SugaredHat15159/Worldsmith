@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 26 December 2026, version 11.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 26 December 2026, version 11.1.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 11.0.0, commit b06edf1 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 11.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 11.1.0, commit 4f374c2 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 11.1.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,7 +31,17 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
-## New in 11.0.0
+## New in 11.1.0
+
+- **Stuck units:** `rescue` (standing where it cannot stand), `headway` (no progress: squeeze past buildings after 3 s, give up after 9), `giveUp`. A ship ordered inland finishes at the shore.
+- **Streaming:** `b.ug` (0 to 1) is an upgrade or a missile in progress, run by `flow`. `b.am` = missile ready. Commands `upg`, `arm`, `nuke`.
+- **Dropship pickup:** `launch` gives units `ord.lf` (ship id) and `ord.by` (time limit).
+- **Gravity well:** building `well`, shot `by: 'well'`, `S.wells`, `pullIn`.
+- **Speed:** `repath(w)` drops path maps for one planet only. Each side thinks on its own step (`i * 5`).
+- **Interface:** `squads` (Ctrl+number), `alarm` (Z), `halted` (lost lead), builder counts and blocked shots in `paint`.
+- **Duplicate names:** a second `function x` silently replaces the first. It broke the game twice. A test now catches it.
+
+## Already in 11.0.0
 
 - **Free placement:** a building's exact spot is `b.at` (unit vector), read through `bpos(b)`. `b.tile` is only the ground type under it. Never call it `b.p`: having `p` is how the code tells units from buildings. Computer players and tests still place by tile centre.
 - **Checks:** `canPlace` calls `clash` (room, `FOOT` radii) and `lie` (slope, water, mountains). `snap` moves Mines to deposits.
@@ -68,7 +78,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 | `game/ui.js`, `game/menu.js`, `game/style.css` | In-battle interface, menus, looks |
 | `game/net.js` | Multiplayer over WebRTC with copy-paste invite codes |
 | `electron/` | Desktop window and auto-update |
-| `test/rules.test.js` | 127 rule tests, all passing |
+| `test/rules.test.js` | 133 rule tests, all passing |
 
 Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF`, `FAB`, `canStart`, `starter` (Tier 2 access), `ai`, `warcmd`, `brains` (computer and automatic units), `pull` and `LEVELS` (difficulty), `unit()`, `orb()`, `bld()` (adding content).
 
@@ -104,6 +114,7 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 | `perf.js <path to sim.js>` | Rules time per unit, to compare two versions |
 | `orders.py` | Patrol, reclaim, zoom, history, play from here and results in a real browser |
 | `orbit_place.py`, `base_moon.py` | 11.0 in a real browser: placing, rows, circles, launch, ship orders, patrol, transfer, a moon base |
+| `tighten.py`, `stuck.js`, `spike.js` | 11.1 in a browser; units that want to move and do not; longest rule steps |
 | `gfx.py <game folder> ...` | Draw calls, triangles and frame cost, to compare two versions |
 | `orb.js` | How much computer players use orbit |
 | `late.py high`, `iso.py high` | Late battle: draw calls, triangles, time for each part of the picture |
@@ -113,9 +124,9 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Known state
 
-- **Match length, computer against computer, 11.0:** 16 to 17 minutes on one planet. On separate planets 25 and 36 minutes, and one of three was unfinished at 45.
-- **Difficulty with the scripted player, shared planet, attack plan, 11.0:** Relaxed beaten 4 of 4 in 6 to 7 minutes. Normal beaten 3 of 4 in 6 to 9, one unfinished at 40. Hard lost 4 of 4 in 7 to 11.
-- **Rules speed:** about the same as 10.0. Triangles and draw calls in a late battle are also about the same.
+- **Match length, computer against computer, 11.1:** 19 to 23 minutes on one planet, 31 to 34 on separate planets. All seven finished.
+- **Difficulty with the scripted player, shared planet, attack plan, 11.1:** Normal won 2 of 4 (9 and 12 minutes, lost at 15 and 18). Hard lost 4 of 4 in 5 to 12.
+- **Rules speed:** average as before. In a big battle steps over 12 ms fell from about 60 to 100 a match to 2 to 6.
 - **Drawing speed:** the same late battle draws 2.2 to 3.4 times faster than 8.1, measured without a real graphics card.
 
 ### Never tested
@@ -127,12 +138,11 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ### Known gaps
 
-- Mine and Power plant upgrades, nukes, outposts and launch fuel are still paid at once, not streamed.
+- Outposts and launch fuel are still paid at once, not streamed.
 - The computer rarely uses some things: Cloud rigs, Motherships, Starforge.
 - No picture-in-picture view. Left out to protect the frame rate.
-- Dropships do not fly to the army first. Units leave from where they stand.
+- A Dropship stays behind after its units leave. It does not travel with them.
 - No storage buildings, sea mines or deep-space radar, which PA has.
-- A stall or a lost lead is explained in text only, with no sound.
 
 ### Decisions still open
 
@@ -141,5 +151,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex what 11.0 is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex what 11.1 is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
