@@ -1,5 +1,9 @@
 # Changelog
 
+## 12.3.1
+
+- The new ground in 12.3.0 took about a quarter longer to draw. It now costs the same as in 12.2 and looks the same as in 12.3.0.
+
 ## 12.3.0
 
 The fourth stage of the graphics overhaul: planets, orbit and zoom. Saves from 11.x and 12.x still open. In multiplayer, everyone needs this version.
