@@ -1,5 +1,29 @@
 # Changelog
 
+## 12.3.0
+
+The fourth stage of the graphics overhaul: planets, orbit and zoom. Saves from 11.x and 12.x still open. In multiplayer, everyone needs this version.
+
+**Planets**
+- New ground for every kind of world: forest floor and rocky heights, sharp dune crests, streaked rust, snow drifts over cracked ice, ash and flickering lava, bubbling pools and glowing veins. Shores are wet and dark at the water's edge.
+- The sun sits lower, so planets have a lit side and a shaded side, craters and dunes cast real relief, and shadows are longer.
+- Clouds throw moving shadows on land and sea, and far ground fades into the air.
+- Light rises from the ground in each world's own colour, so units near lava are lit orange.
+- The two widest craters on many moons have real walls with three gaps. Walls stop ground units and straight shots, as mountains do. New matches only.
+
+**Orbit and zoom**
+- Ships fly higher, so titans no longer reach up into them.
+- Launches leave a glowing column. In the system view, every flight between worlds shows its path, where it lands, how many units it carries and the seconds left.
+- Unit icons fade in over the models instead of popping up, and gather into fewer, larger icons where they would overlap.
+
+**Also new**
+- Missile titans fire a ripple of eight missiles. Cannon titans throw out shell casings.
+- Buildings close to destruction lean, their doors jam, their lamps flicker and their guns hang.
+- Ship turrets aim, and rings, arms and solar wings in orbit turn slowly.
+
+**Speed**
+- Shadows use the simple models, and small units switch to them sooner. The heaviest battle view sends half as much to the graphics card as before.
+
 ## 12.2.0
 
 The third stage of the graphics overhaul: things move. The rules are unchanged, so saves from 11.x and 12.x still open.
