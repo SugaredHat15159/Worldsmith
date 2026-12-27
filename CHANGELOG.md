@@ -1,5 +1,38 @@
 # Changelog
 
+## 13.0.0
+
+The sixth stage: menus, controls and the pace of a match. The rules changed, so matches saved in 12.x cannot be continued.
+
+**Menus follow what you select**
+- A builder shows only what it can start. The Commander shows Tier 1 and never Tier 2. A line below names the Fabricator that builds the rest.
+- A factory shows only what it makes, and you order in that very factory: click adds one, Shift and click five, right-click takes one out. Its queue is a strip you can edit.
+- Combat units have no build menu, only orders. With nothing selected, three buttons take you to your builders, factories and orbit.
+
+**Orbital factories are in space**
+- They float above a planet and only Orbital Fabricators can build them: over land, water, mountains or gas.
+- Ground units cannot touch them. Warships, Orbital cannons and Missile batteries can.
+- Ships they build start in orbit. Orbital launchers still stand on the ground.
+
+**Drags**
+- Patrol: drag an area, or hold Shift and drag a route, on the ground or in orbit.
+- Right-drag with a group selected spreads it along the line, tanks in front and artillery behind. The middle button turns the camera. A setting brings the old right-drag back.
+- Circles for assist and repair (Y), reclaim (J) and capture (K).
+- Rows of blueprints show their metal, energy and time before you let go. The keys [ and ] change the gap. It works in orbit too.
+- Factories hand a patrol, or the site they help, to everything they build.
+
+**Interface**
+- Economy on top with one line that says what is short and what fixes it. Alerts on the left, at most three. Selection bottom left, building bottom centre.
+- On the right: a map of the whole planet, every planet and moon, moving armies and fleets, and your superweapons with their charge.
+- I selects idle Fabricators, Shift+I the next idle factory, C your Commander, and F2 hides everything for a clean picture.
+- Point at a unit to see what it is doing and why.
+
+**Patrols and pace**
+- Patrols walk on a wide front, help a neighbour in a fight, and keep Fabricators behind the fighters.
+- Advanced factories, the Titan foundry and titans cost more, and computer players climb to them later.
+- On a shared planet, computer players send small raids at your furthest Mine from about 2:30. The first big assault comes later.
+- Buildings go up in stages: frame first, then armour.
+
 ## 12.4.0
 
 The fifth stage of the graphics overhaul: strikes and battle effects. The rules are unchanged, so saves from 11.x and 12.x still open.
