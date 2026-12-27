@@ -1,5 +1,18 @@
 # Changelog
 
+## 12.0.0
+
+The first stage of the graphics overhaul. The rules are unchanged, so saves from 11.x still open.
+
+- Every unit, ship and building has a new surface: armour plates with cut, worn edges, small panels, vents, bolts and grime. Bodies are gunmetal, with armour in a deeper team colour.
+- Rebuilt from scratch: the Commander, all four titan bodies and their arms and weapons, Mauler, Bulldog, Longshot, Scrapper, Breaker and the Turret. Tracks, bot legs and building foundations are new everywhere.
+- Titans are a little larger.
+- Ground has grit, stones and patches up close, mountains are craggier, and planets have a brighter, thinner horizon glow.
+- Shots are thin glowing bolts instead of bars. Artillery shells leave smoke trails.
+- One new explosion for everything: flash, fire, flying sparks and rising black smoke, sized to what blew up. Nukes raise a smoke column.
+- Every aircraft leaves an engine trail.
+- Stronger sunlight and deeper shadows.
+
 ## 11.2.0
 
 - Allies can build together. Right-click an ally's unfinished work with your builders: each side pays for its own builders, the building stays with whoever placed it, and Tier 2 still needs the owner's lead.
