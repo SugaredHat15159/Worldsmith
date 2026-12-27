@@ -1,5 +1,9 @@
 # Changelog
 
+## 13.1.0
+
+- Orbital launchers can float on a sea. Naval, Air and Orbital Fabricators build them there. Ground units cannot board one at sea, so carry them by Dropship.
+
 ## 13.0.0
 
 The sixth stage: menus, controls and the pace of a match. The rules changed, so matches saved in 12.x cannot be continued.
