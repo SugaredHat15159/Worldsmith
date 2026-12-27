@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 12.1.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 12.2.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.1.0, commit 6e5d3c2 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.1.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 12.2.0, commit bf1883d on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 12.2.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,9 +31,22 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
+## New in 12.2.0: stage 3, moving parts
+
+- Only `models.js` and `view.js` changed. Stage 4 (planets, orbit and zoom) is next; its steps are at the end of the roadmap tab.
+- **Parts move in the shader** (`mover` in `models.js`), so they cost no draw calls. Every vertex carries `aP` = pivot x, y, z and a code. Set it while building with `q.mv(code, x, y, z)`; it applies until the next `mv`.
+  - 1 turns to aim, 2 the same plus recoil (set by `gun`), 3 and 3.5 legs, 5 and 5.5 spider legs, 6 rotor, 7.r wheel of radius r, 8 track cleat, 9 fan, 12 rises with charge, 13 door.
+- **Per instance:** `iA` = aim, step, recoil, stride (door for buildings). `iB` = charge, damage, distance rolled. Units: `pose8`. Buildings: `state`. `wrap` shares the heavy geometry data between batches.
+- **Lamps that light with charge:** colour `lamp(f, hex)` turns on when charge passes f.
+- **Deaths:** `corpses` in `dying`. Titans and Commanders topple in 2 s, aircraft fall in 0.9 s. Drawing only: the rules remove them at once.
+- `col()` returns a shared colour. Never change it in place.
+- Not done: shell casings, titan missiles one by one, special broken looks per building, moving parts on orbital ships.
+- Large base: 79 draw calls; 659k / 475k / 288k triangles on High / Medium / Low. Heaviest test battle: 987k on High.
+- **Pose sheet:** `dev/photo/pose.py walk aim heat`. `film.py` makes a clip, `soak.py` plays a match while drawing.
+
 ## New in 12.1.0: stage 2, silhouettes
 
-- Nearly every remaining unit, ship and building in `models.js` was rebuilt so it can be told apart in solid black. Rules, saves and sync are the same. Stage 3 (moving parts and states) is next; its steps are at the end of the roadmap tab.
+- Nearly every remaining unit, ship and building in `models.js` was rebuilt so it can be told apart in solid black. Rules, saves and sync are the same.
 - **Shape tools** above `BLD`: `loft` (tapered body), `plate`, `wing`, `fin`, `jet`, `wheel`, `rotor`, `rack` (missile box), `crane` (every Fabricator has one), `boat` (sea hull), `mast` (lattice), `dish`.
 - **Simple versions:** `Models.low(kind, k, t)` builds with `lod` on: plain hulls, few sides, small parts skipped, 21% of the triangles. `farOut` in `view.js` swaps to them past `C.dist` 90 and back at 84.
 - Large base: 79 draw calls; 647k triangles on High, 466k on Medium, 280k on Low (limit 300k).
@@ -180,5 +193,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex how 12.1 looks and runs. Then stage 3 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
+1. Ask Alex how 12.2 looks and runs. Then stage 4 of the roadmap. Also ask what is missing compared with PA, and whether the lag is gone. Settings can show the frame rate and which graphics card the game uses.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
