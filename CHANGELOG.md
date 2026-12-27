@@ -1,5 +1,18 @@
 # Changelog
 
+## 11.2.0
+
+- Allies can build together. Right-click an ally's unfinished work with your builders: each side pays for its own builders, the building stays with whoever placed it, and Tier 2 still needs the owner's lead.
+- What does not fit in a full store flows to allies with room, in equal parts, reclaimed metal included.
+- Any Orbital Fabricator can now upgrade Mines and Power plants, as Advanced Fabricators could.
+- Idle builders check your income before the second, third and fourth of them join a site. Builders you order yourself always go.
+- A site with more builders than your power can feed says how many it can feed.
+- Sunlance, meteor, Doomspike and nuke strikes burn the metal lying where they land, so you can deny a wreck field.
+- Titans are more than half again as large and tower over the army.
+- The system view rings any planet about to be hit, names the weapon and counts down.
+- The efficiency number eases instead of jumping. The rules still use the exact value.
+- Fixed: a match with the same map number as an earlier one but different teams could use the wrong build area.
+
 ## 11.1.0
 **Units no longer get stuck**
 - Units pushed into water or onto a mountain drive out by themselves. Before, they froze there for the rest of the match
