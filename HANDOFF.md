@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 15.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 16.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 15.0.0, commit 3dfa24c on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 15.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 16.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 16.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,19 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 16.0: titans
+
+- Full rules, sizes, looks and effects are in the design doc tab "Titans".
+- Five bodies, each with its own model function in `TITAN` (models.js): walker, tread, spider, hover, hull. `arms` and `module` draw any weapon or special at any mount. `TB` lists where shots leave.
+- Standard designs: Goliath, Widowmaker, Thunderhead, Ironmaw, Tidebreaker. The workshop holds five. AI names must not repeat unit names (Stormcrow and Kraken are taken).
+- `PARTS.body` carries branch, size, height, crush, wade and sea. `needs` checks the branch, `BRANCHOF.foundry` is `any`.
+- `swing` turns titans slowly, `girth` counts range to the hull, crushing runs with the other titan specials, the fall is a shot with `by: 'titan'`.
+- `weight` in view.js draws dust, wakes, downwash and current. `GLYPH` holds the icon shapes.
+- The foundry floats, so water worlds have titans.
+- Save number is 16. New tools in `dev/photo`: `ti.py` (every titan), `tf.py` (walk, fire, fall), `rel16.py` (pictures), `wp.py` (workshop in a plain page, the photo harness does not draw its preview).
+- Pace: 6 land matches, median end 23 minutes, first titan at about 16 to 17.
+- Not tested: a real graphics card, a real Windows PC, multiplayer between two homes.
 
 ## New in 15.0: water worlds and scale
 
@@ -190,7 +203,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 15, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 16, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
