@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 14.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 15.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 14.0.0, commit c289888 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 14.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 15.0.0, commit 3dfa24c on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 15.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,19 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 15.0: water worlds and scale
+
+- Full rules, sizes and edge cases are in the design doc tab "Water worlds and scale".
+- World kind `deep`: no land at all. System `fathom`, and sometimes one in random systems. Nodules and vents also lie in other seas.
+- `FLOATS` lists what may stand at sea, the rest needs solid ground. `wetAt`, `afloat`, `swims`, `wading`, `isDeep` are the helpers.
+- The Commander and Sub-commander have `wade: 1`: they cross seas at 70% speed. Floating buildings and wading Commanders have layer 7, so torpedoes reach them.
+- Ships cross only between two floating Warp gates. Ground units are refused on a deep world.
+- Bigger `FOOT` values, `rim(b)` for weapon reach to large buildings, `TITAN` 2.6 in `view.js`. Sizes never depend on the planet.
+- A builder the player commands leaves a finished factory when more jobs wait. It is limited to `hand(u)` on purpose: giving it to computer players cut matches from about 24 to 11 minutes.
+- Save number is 15. New tools: `dev/deep3.js <system> N` (two computer players), `dev/photo/sea2.py` (sizes and pictures).
+- Pace: `pace.js` 6 matches, median end 21 minutes on land (14.0: 24). Water matches with equal computer players: 9 to 20 minutes.
+- Not tested: a real graphics card, a real Windows PC, multiplayer between two homes.
 
 ## New in 14.0: units obey
 
@@ -75,7 +88,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - **Speed:** `duo` joins the full and simple model in one geometry. The camera draws one range of it, shadows always the simple one. Small units switch at distance 62 (`reach`), big ones at 90. It costs about 130 MB more memory.
 - `View.info` does not count shadows. `dev/photo/tru.py` counts everything sent to the card, `ms.py` times frames (compare two versions, the numbers alone mean nothing).
 - Heaviest view: 676k triangles, was 1,404k. Base at normal zoom: 807k, was 1,107k.
-- **Orbit:** `ALT` is 16 and shields sit at 23. `transfers` draws the routes in the system view. Icons gather in `over`.
+- **Orbit:** `ALT` is 22 and shields sit at 31 (since 15.0). `transfers` draws the routes in the system view. Icons gather in `over`.
 - **From stage 3:** missile ripple and casings in `fire`, broken buildings through `x.bad`, slow turning parts are codes 14 and 15, orbital turrets aim.
 - Not done: river lines (noise made fake loops), heat shimmer over lava, water reflections of explosions, aircraft shadows on their own.
 - Always let `s13.py`, `mp.py`, `el.py` and `soak.py` finish before pushing. 12.3.0 went out too slow because two of them were cut off.
@@ -177,7 +190,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 14, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 15, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
