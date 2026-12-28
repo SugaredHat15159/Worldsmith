@@ -1,5 +1,16 @@
 # Changelog
 
+## 17.0.0
+
+Titans rebuilt as heavy war machines. Matches saved in 16.x cannot be continued.
+
+- Goliath is a broad siege mech with stacked shoulder plate, heavier gun arms and an engine pack. It also stands a little taller
+- Ironclad replaces Ironmaw: an assault tank on four armoured track pods, with a sloped hull and a huge turret with four long barrels
+- Thunderhead is a flying fortress with thick swept wings, four engine nacelles, a twin tail and guns underneath
+- The spider body is gone, and with it Widowmaker. The Titan workshop now holds four designs, one for each body as standard
+- Tidebreaker, the Daystar and the Doomspike are unchanged
+- Your own workshop designs are kept, except spiders
+
 ## 16.0.0
 
 Titans that deserve the name. Matches saved in 15.x cannot be continued.
