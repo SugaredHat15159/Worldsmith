@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 17.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 17.1.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 17.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 17.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 17.1.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 17.1.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,13 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 17.1: sleek Thunderhead
+
+- Alex wanted the air titan futuristic and sleek; he is happy with the other titans. It is now one smooth blended wing: `hover` in models.js builds it with `skin`, a surface over `key` cross-sections.
+- Colours with a glow of .055 skip the armour panel lines, which keeps a surface smooth.
+- Pictures: `dev/photo/jet.py`, `jet2.py`. Save number stays 17.
+- Known: matches between computer players on Fathom often end after about 8 minutes. Offered to slow them down, he has not answered yet.
 
 ## New in 17.0: titans as war machines
 
