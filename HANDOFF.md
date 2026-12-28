@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 28 December 2026, version 20.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 28 December 2026, version 20.1.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 20.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 20.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 20.1.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 20.1.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,14 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 20.1: Commander opening orders and match rules
+
+- `S.T[i].brief` = {fire, patrol}, cleaned by `Sim.brief`; used in `touch` and `patrol`. Menu page Commander, tab Orders, localStorage `ws-brief`. No stand-ground option: a Commander never steps toward targets anyway.
+- A patrol of a Commander or Sub-commander has `pat.only` = 'fight' (default) or 'all' (`worker` with Tier 2 excluded). Button `patcmd`, command `patjob`.
+- Match rules: `S.succ`, `S.flee` (`mayGo`, `GROUNDED`), `S.stores` (`STORES`). Guests get them as text (`ruleText`, lobby field `rules`).
+- `command()` collects every team that lost its Commander before calling `fall`, so simultaneous losses are a draw (`S.over.side` -1).
+- Save number stays 19; 20.0 saves load. Full spec: design doc tab "Commander". Clicks: `dev/photo/cord.py`.
 
 ## New in 20.0: Commander without powers, Commander design, fixed titans
 
