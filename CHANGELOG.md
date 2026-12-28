@@ -1,5 +1,20 @@
 # Changelog
 
+## 20.1.0
+
+**Orders your Commander lands with**
+- The Commander page has a second tab, Orders: when it may shoot, and what it does on patrol
+- On patrol it can now build and repair Tier 1 work as well as fight, if you say so. Fighting always comes first. There is a Patrol work button for it in the match
+- These are the same settings you can change during a match, so they give nobody an edge
+
+**Match rules for Commanders**
+- If a Commander is lost: out at once, or a Sub-commander takes over
+- Stores on landing: Lean, Standard or Rich, the same for every player
+- Commanders can leave their planet: switch it off and nobody escapes by rocket or portal
+- Players who join a lobby now see the rules the host picked
+
+Matches saved in 20.0 still load.
+
 ## 20.0.0
 
 **The Commander is a normal unit**
