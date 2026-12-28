@@ -1,5 +1,20 @@
 # Changelog
 
+## 18.0.0
+
+**The Daystar is a moving Warp gate**
+- Park it over a planet, select it and press Open portal to link it to one of your Warp gates on another planet
+- The portal takes 6 seconds to charge. Units that walk into the gate then come out on the ground below the Daystar, Titans included
+- It works both ways, so an army can retreat through it
+- Bring army through sends every fighter near the linked gate. Send army uses the portal too
+- It uses 60 energy a second and the Daystar holds still while it is open. It keeps firing at what it can reach
+- The portal closes when the Daystar moves or dies, when the gate is lost, or when you run out of energy
+- Players with a base on that planet are warned when it opens
+- Computer players use it as well
+
+**New look**
+- The Daystar is a heavy gate ship: armoured blocks clamped round a gate frame, a reactor bridge, an engine block and solar panels. The smooth crescent and the floating star are gone
+
 ## 17.2.0
 
 - The Daystar has a new design in the style of the new Thunderhead: a smooth crescent hull bent round a small star, with a long tail, light runs and an aiming lens underneath. The blocky ring with three masts is gone
