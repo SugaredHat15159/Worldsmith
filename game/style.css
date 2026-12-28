@@ -16,6 +16,7 @@ button.pri{background:var(--ink);color:#121517;font-weight:600}button.pri:hover:
 #hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto;transition:opacity .5s}#hud.cine>:not(#feed){opacity:0;pointer-events:none}
 #hud.landing #cmd,#hud.landing #plan,#hud.landing #ctx,#hud.landing #goal,#hud.landing #divs{opacity:0;pointer-events:none}
 
+.gly{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:7px 16px}.gly em{display:flex;align-items:center;gap:10px;font-style:normal}.gly svg{width:20px;height:22px;flex:none;fill:var(--team)}
 /* ---------- the battle interface
    Top: your side, the economy in the middle, menus. Right: planets. Bottom: selection, build grid, small map.
    .fr is the frame they share: a dark pane with one hairline and two cut corners, drawn on ::before so that nothing inside gets clipped */

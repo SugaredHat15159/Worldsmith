@@ -1,5 +1,39 @@
 # Changelog
 
+## 22.0.0
+
+Matches saved in 21.0 cannot be loaded.
+
+**Titans are built in the open**
+- The Titan foundry is gone. Select an Advanced Fabricator and place the titan of its branch: Goliath (bot), Ironclad (vehicle), Thunderhead (air), Tidebreaker (naval)
+- The Daystar is laid down in open orbit by an Orbital Fabricator
+- You see the outline before you place it. It turns red where the ground is too steep, too tight, or the wrong kind
+- Every Fabricator of the same branch, basic or advanced, adds its speed. The work waits if no advanced one is there, and a half-built titan can be shot down
+- Computer players build theirs the same way
+
+**No more grid**
+- Units go to the exact point you click, and groups settle loosely around it. Gathering points and landings are exact as well
+- Highlights on the ground are smooth. Landing zones follow the land instead of showing hexes
+- Metal nodes, mountains and the buildings of computer players no longer sit in rows
+
+**Larger worlds**
+- The shared home planet has more than twice the surface, other planets and moons about twice, and orbits are wider to match
+- Units, buildings and nodes keep their size, so everything has more room and planets look bigger next to them
+- Matches take longer: about 20 to 35 minutes on a shared planet
+
+**Metal nodes**
+- Two to three times as many, less than half the size, and flat to the ground
+- Each Mine costs 36 metal and gives about a quarter less, so income per minute stays where it was
+- The dots stay small until you select a builder or place a Mine
+
+**Markers**
+- From further out every unit and building has a marker whose shape says what it is and whose colour says whose it is. Factories, power, Mines, defences, radar, superweapons, cities and wreckage each have their own
+- One bar under a marker is a building, two bars a Tier 2 building. The Field manual has the full list
+
+**Fixed**
+- Units waiting for a Dropship no longer give up when it takes long to arrive
+- Pointing at "Upgrade every" no longer breaks its tooltip
+
 ## 21.0.0
 
 **Choosing where to land**
