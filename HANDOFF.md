@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 18.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 28 December 2026, version 19.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 18.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 18.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 19.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 19.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,13 +31,21 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
-## New in 18.0: Daystar portal
+## New in 19.0: linked portals
 
-- The Daystar opens a portal to one of its owner's Warp gates. Rules: `PORTAL`, `portalOpen`, `portalStep`, `portalShut`, `portalFor`, `exitAt`, `under` in sim.js; command `portal` {id, b, off}. Ships carry `pg` (gate id) and `pk` (charge). `launch` uses an open portal before gates and rockets.
-- View: `gateway` shader, `portals(dt)`, `DAY` is the ship's scale. Buttons are in `space('portal' | 'shut' | 'through')` in ui.js.
+His words: click one portal, then another, to link them; order units by clicking the portal and they walk through; no Titans; stays open indefinitely but uses a lot of energy; beam units down.
+
+- `S.links` = [{a, b, o, k}]: two portal ids (Warp gate or a ship with `portal` in F), owner, charge 0 to 1. Rules in sim.js: `PORTAL`, `portalOf`, `linkOf`, `farEnd`, `link`, `unlink`, `portalsStep`, `enter`, `cross1`, `portalFor`. Commands: `link` {x, y}, `unlink` {x}, `enter` {ids, x, q}.
+- Unlinked gates do nothing in war mode. `launch` uses a link if there is one, for everything but Titans. Computer players link on their own and drop a link after 75 unused seconds (`auto`).
+- ui.js: `selPort`, `portAt`, `gateXY`, `linkUp`, `linkMode`, `portText`, `portRow`. Changing planet with an unlinked portal selected keeps link mode on.
+- view.js: `gateway` (tunnel), `shaft` (beam), `pool` (ground light), `portals(dt)`, event `cross`, `gone` (units being pulled in), `e.dp` (units riding down). Do not name anything `ghosts`, it is taken.
+- Save number is 18. Pictures and real mouse clicks: `dev/photo/link.py`, `dev/photo/clk.py`.
+
+## New in 18.0: mechanical Daystar
+
 - Look: he wants the Daystar mechanical and futuristic, "not like magic and smooth". The crescent from 17.2 is gone. Smooth is only right for Thunderhead.
 - Design is original on purpose, not a copy of PA's Helios.
-- Full rules are in the design doc tab "Titans". Save number stays 17. Pictures: `dev/photo/portal.py`.
+- Full rules are in the design doc tab "Titans". 
 
 ## New in 17.2: crescent Daystar
 
@@ -79,7 +87,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - World kind `deep`: no land at all. System `fathom`, and sometimes one in random systems. Nodules and vents also lie in other seas.
 - `FLOATS` lists what may stand at sea, the rest needs solid ground. `wetAt`, `afloat`, `swims`, `wading`, `isDeep` are the helpers.
 - The Commander and Sub-commander have `wade: 1`: they cross seas at 70% speed. Floating buildings and wading Commanders have layer 7, so torpedoes reach them.
-- Ships cross only between two floating Warp gates. Ground units are refused on a deep world.
+- Ships cross only between two linked Warp gates that float. Ground units are refused on a deep world.
 - Bigger `FOOT` values, `rim(b)` for weapon reach to large buildings, `TITAN` 2.6 in `view.js`. Sizes never depend on the planet.
 - A builder the player commands leaves a finished factory when more jobs wait. It is limited to `hand(u)` on purpose: giving it to computer players cut matches from about 24 to 11 minutes.
 - Save number is 15. New tools: `dev/deep3.js <system> N` (two computer players), `dev/photo/sea2.py` (sizes and pictures).
@@ -232,7 +240,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 17, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 18, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
