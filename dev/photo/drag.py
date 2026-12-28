@@ -7,12 +7,12 @@ def ck(n,v,x=''):
 async def main():
   async with async_playwright() as p:
     g=await Game(1600,900,"{res:1,shadow:0,model:1,ground:0,fx:.4,deco:.3,sky:1,bloom:0,anim:1}").open(p,seed=18,play=True,fog=False); m=g.pg.mouse; k=g.pg.keyboard
-    await g.ev("(()=>{const S=Sim.S,h=S.T[0].home;WS.pause(true);for(const T of S.T){T.res.metal=900;}PH.site(h,0,4);PH.b('factory',-9,0);PH.b('vehadv',-3,0);PH.b('port',4,0);PH.b('power',9,5);const b=PH.b('power',2,8,0,false);b.prog=.1;for(let i=0;i<8;i++)PH.u('tank',-6+i*1.5,-9);PH.u('fabcar',-3,5);PH.u('fabcar2',0,5);PH.fl('ofab',6,6);PH.fl('corsair',-8,4);PH.fl('corsair',-8,7);View.resync();window.cards=()=>[...document.querySelectorAll('#cards .cell')].map(e=>e.dataset.v);window.tabs=()=>[...document.querySelectorAll('#tabs [role=tab]')].map(e=>e.dataset.v);window.ids=k=>Sim.S.U.filter(u=>u.o===0&&u.k===k).map(u=>u.id)})()")
+    await g.ev("(()=>{const S=Sim.S,h=S.T[0].home;WS.pause(true);for(const T of S.T){T.res.metal=900;}PH.site(h,0,4);PH.b('factory',-9,0);PH.b('vehadv',-3,0);PH.b('port',4,0);PH.b('power',9,5);const b=PH.b('power',2,8,0,false);b.prog=.1;for(let i=0;i<8;i++)PH.u('tank',-6+i*1.5,-9);PH.u('fabcar',-3,5);PH.u('fabcar2',0,5);PH.fl('ofab',6,6);PH.fl('corsair',-8,4);PH.fl('corsair',-8,7);View.resync();window.cards=()=>[...document.querySelectorAll('#cards .grp.on .cell, #cards .grp:not(:has(button.gl)) .cell, #cards .grp .cell')].map(e=>e.dataset.v);window.tabs=()=>[...document.querySelectorAll('#cards .gl[data-v]')].map(e=>e.dataset.v);window.ids=k=>Sim.S.U.filter(u=>u.o===0&&u.k===k).map(u=>u.id)})()")
     step="for(let i=0;i<%d;i++){Sim.step(.05)}Sim.drain()"
     async def allc():
       o=[]
       for t in await g.ev("tabs()"):
-        await g.pg.evaluate(f"document.querySelector('#tabs [data-v={t}]').click()"); await g.fr(1,250); o+=await g.ev("cards()")
+        await g.pg.evaluate(f"document.querySelector('#cards .gl[data-v={t}]').click()"); await g.fr(1,250); o+=await g.ev("cards()")
       return o
     async def drag(a,b,button='left',mod=None,pts=None):
       if mod: await k.down(mod)
@@ -24,10 +24,10 @@ async def main():
     for u,want in [('cmdr',None),('fabcar','vehadv'),('fabcar2','howie')]:
       await g.ev(f"WS.__u(ids('{u}'))"); await g.fr(2,250); c=await allc(); leg=await g.ev(f"Sim.builds('{u}')"); ck('menu '+u,all(x in leg for x in c) and (want is None or want in c) and 'yard' not in c,len(c)); 
       if u=='cmdr': ck('commander has no Tier 2',not any([await g.ev(f"!!Sim.BRANCHOF['{x}']") for x in c]))
-    await g.ev("WS.__u(ids('fabcar'))"); await g.pg.evaluate("document.querySelector('#tabs [data-v=fac]').click()"); await g.fr(1,250); await g.shot('d1',ui=True)
-    ck('locked line',await g.ev("document.querySelector('#gate').textContent"),await g.ev("document.querySelector('#gate').textContent"))
+    await g.ev("WS.__u(ids('fabcar'))"); await g.pg.evaluate("document.querySelector('#cards .gl[data-v=fac]').click()"); await g.fr(1,250); await g.shot('d1',ui=True)
+    ck('nothing locked is listed',not await g.ev("document.querySelector('#gate').textContent"),await g.ev("document.querySelector('#gate').textContent"))
     await g.ev("WS.__u(ids('tank'))"); await g.fr(2,250); ck('tanks hide the build panel',await g.ev("document.querySelector('#cmd').hidden"))
-    await g.ev("WS.__u([])"); await g.fr(2,250); await k.press('v'); await g.fr(1,250); ck('V picks a factory',await g.ev("document.querySelector('#tabs .se b').textContent"),await g.ev("cards().join()"))
+    await g.ev("WS.__u([])"); await g.fr(2,250); await k.press('v'); await g.fr(1,250); ck('V picks a factory',await g.ev("document.querySelector('#ctx h2').textContent"),await g.ev("cards().join()"))
     await k.press('1'); await g.fr(1,250); ck('key 1 queues',await g.ev("Sim.S.B.some(b=>b.o===0&&b.q&&b.q.length===1)"))
     await g.pg.evaluate("document.querySelectorAll('#cards .cell')[1].dispatchEvent(new MouseEvent('click',{bubbles:true,shiftKey:true}))"); await g.fr(1,250); ck('shift adds five',await g.ev("Sim.S.B.some(b=>b.o===0&&b.q&&b.q.length===6)"))
     await g.pg.evaluate("document.querySelectorAll('#cards .cell')[1].dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))"); await g.fr(1,250); ck('right-click removes',await g.ev("Sim.S.B.some(b=>b.o===0&&b.q&&b.q.length===5)"))
@@ -41,7 +41,7 @@ async def main():
     # circle help
     await g.ev("WS.__u(ids('fabcar'))"); await k.press('y'); await drag((800,450),(1100,450)); await drop(); ck('circle assists',await g.ev("Sim.S.U.find(u=>u.k==='fabcar').cq.length>0"))
     # line of turrets with a bill
-    await g.pg.evaluate("document.querySelector('#tabs [data-v=def]').click()"); await g.fr(1,250); n=await g.ev("Sim.S.B.length"); await k.press('1'); await g.fr(1,250); await drag((420,640),(900,660)); await g.shot('d4',ui=True,frames=1); await drop(); ck('line of blueprints',await g.ev("Sim.S.B.length")>n+2,await g.ev("Sim.S.B.length")-n); await k.press('Escape')
+    await g.pg.evaluate("document.querySelector('#cards .gl[data-v=def]').click()"); await g.fr(1,250); n=await g.ev("Sim.S.B.length"); await k.press('1'); await g.fr(1,250); await drag((420,640),(900,660)); await g.shot('d4',ui=True,frames=1); await drop(); ck('line of blueprints',await g.ev("Sim.S.B.length")>n+2,await g.ev("Sim.S.B.length")-n); await k.press('Escape')
     # orbit
     await g.ev("WS.__f(Sim.S.F.filter(f=>f.k==='ofab').map(f=>f.id));PH.cam(-1.2,.9,60,10)"); await g.fr(2,250); ck('orbital menu',await g.ev("cards().includes('yard')"),await g.ev("cards().join()")); await g.pg.evaluate("document.querySelector('#cards [data-v=yard]').click()"); await g.fr(1); await m.move(700,400); await g.fr(2); await g.shot('d5',ui=True,frames=1); n=await g.ev("Sim.S.B.length"); await drag((640,400),(1050,420)); await g.shot('d6',ui=True,frames=1); await drop(); ck('yards placed in orbit',await g.ev("Sim.S.B.filter(b=>b.k==='yard').length")>=2,await g.ev("Sim.S.B.filter(b=>b.k==='yard').length")); await k.press('Escape')
     await g.ev("WS.__f(Sim.S.F.filter(f=>f.k==='corsair').map(f=>f.id))"); await k.press('p'); await drag((640,300),(900,420)); await drop(); ck('orbital patrol area',await g.ev("Sim.S.F.some(f=>f.k==='corsair'&&f.rt&&f.rt.l.length===6)"))
