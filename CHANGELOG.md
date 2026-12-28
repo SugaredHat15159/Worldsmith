@@ -1,5 +1,26 @@
 # Changelog
 
+## 21.0.0
+
+**Choosing where to land**
+- A match now opens on the whole system. Planets where you can land have a green ring, and rivals' possible landing places carry their name
+- Every player gets up to three landing zones instead of one, and always as many as everyone else. On a shared planet they all lie on it. With planets of your own, one can be on a planet nobody owns, and that becomes your home if you land there
+- Zones are green on the ground and say how many metal nodes they hold. You have 60 seconds, and computer players land right after you
+
+**Metal nodes**
+- Every free node on land, moon and water carries a green dot you can see from any distance. A ring means rich, an orange triangle is a vent. N hides them
+- Enemy mines you have not seen stay marked as free nodes
+- The planet list counts the nodes of every planet, and the small map shows them
+
+**New battle screen**
+- Economy in the top centre: net income in large figures, income and demand, storage, and build speed between the two
+- Planets on the right with type, your units, landing zones, and attacks on their way
+- One compact build grid instead of pages of cards. It lists only what your selection can make right now, in groups, with a badge for what is queued or being built and two gold bars for Tier 2
+- Point at an icon and a card opens on top of the grid: metal, build time, drain while building, health, upkeep or output, damage, range and targets
+- The Titan foundry lists only Titans you have the right Advanced Fabricator for
+- Orders are pictures with their key. Point at one to read what it does
+- Small map, clock, speed and pause sit together at the bottom right
+
 ## 20.1.0
 
 **Orders your Commander lands with**
