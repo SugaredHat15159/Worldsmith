@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 28 December 2026, version 21.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 28 December 2026, version 22.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 21.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 21.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 22.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 22.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,17 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 22.0: Titans in the open, no grid, larger worlds, small nodes, markers
+Spec: "Open ground" tab of the design doc.
+- sim.js: `foundry` is gone. `TB` = titan blueprints (buildings that `birth` turns into the unit), `isTB`, `mayHelp`, `titanCap`, `bcost`. Only the matching Advanced Fabricator starts one, only the same branch helps, never the Commander
+- `npos(w, tile)` = place of a node, from the map number, never stored. `order`, `land`, `rally` take an exact point `p`
+- `grand` sets planet sizes and orbits (shared home radius 87, moon 32). Unit and building sizes never depend on a planet
+- The hidden patches ("tiles") still exist for land/sea, sight and paths. Nothing is drawn or placed by them, except patrol corners, pods and superweapon targets
+- view.js: `zone`/`spots` (highlights), `GLYPHS`/`roleOf`/`kindOf`/`structures` (markers). Trees have no marker on purpose
+- Saves are v 20; 21.0 saves do not load. Matches last about 20 to 35 minutes on a shared planet
+- Pictures: dev/photo/t22.py, t23.py. The full rule tests take about 5 to 8 minutes now
+- Not tested: real graphics card, installer on a real PC, a multiplayer match played to the end between two homes
 
 ## New in 21.0: battle screen, landing zones, metal nodes
 Alex sent seven screenshots of the look and layout he wants. Layout and behaviour follow them; frames, pictures and words are our own. Spec: "Battle interface" tab of the design doc.
