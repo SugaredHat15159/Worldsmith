@@ -1,5 +1,32 @@
 # Changelog
 
+## 16.0.0
+
+Titans that deserve the name. Matches saved in 15.x cannot be continued.
+
+**Five bodies, five outlines**
+- Goliath is a hunched walker with a crown of blades. Widowmaker carries a marked abdomen between high knees. Thunderhead is now a storm ray with cranked wings and lightning between two tusks
+- Two new standard titans: Ironmaw, a rolling furnace on four track pods, and Tidebreaker, a three-hulled fortress for the sea
+- The Titan workshop holds five designs, and every weapon and special fits every body
+- The Daystar is a caged sun with three long masts. The Doomspike is as tall as a Goliath
+- Zoomed out, each titan has an icon in the shape of its body
+
+**Stronger and rarer**
+- About 2.6 times the health and 1.5 times the damage, for about 1.7 times the metal
+- Any Advanced Fabricator can start a Titan foundry, on land or at sea. Each body needs its own kind alive: bot, vehicle, air or naval
+- Walkers wade through seas and see and shoot further over the horizon. Crawlers stay on land, and a Warhull needs a foundry at the water
+- Titans swing round before they gain speed
+- On the move they crush small enemies and walls. Friends are safe
+- Lance beams and Arc storms fire at half speed when your energy is gone
+- Weapons measure to a titan's hull, not its middle
+
+**Presence**
+- Footfalls, track dust, bow waves and downwash that match the ground or water below
+- Muzzle shock, twin lightning, and currents running over reactors and storm weapons
+- Everyone hears when a titan wakes
+- A dying titan falls for about two seconds. Then its core blows and hurts friend and foe nearby, and a large wreck stays behind
+- The camera keeps outside a titan's armour
+
 ## 15.0.0
 
 Planets without land, and sizes that make troops look like troops. Matches saved in 14.x cannot be continued.
