@@ -1,5 +1,9 @@
 # Changelog
 
+## 17.2.0
+
+- The Daystar has a new design in the style of the new Thunderhead: a smooth crescent hull bent round a small star, with a long tail, light runs and an aiming lens underneath. The blocky ring with three masts is gone
+
 ## 17.1.0
 
 - Thunderhead has a new, sleek design: one smooth blended wing with a pointed nose, light runs along the wings, two low blade fins and engines built into the back edge. The four hanging engines, the twin tail and the boxy hull are gone
