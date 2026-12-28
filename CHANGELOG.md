@@ -1,5 +1,10 @@
 # Changelog
 
+## 17.1.0
+
+- Thunderhead has a new, sleek design: one smooth blended wing with a pointed nose, light runs along the wings, two low blade fins and engines built into the back edge. The four hanging engines, the twin tail and the boxy hull are gone
+- Its map icon matches the new shape
+
 ## 17.0.0
 
 Titans rebuilt as heavy war machines. Matches saved in 16.x cannot be continued.
