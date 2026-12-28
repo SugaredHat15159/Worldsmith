@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 27 December 2026, version 13.1.0. Paste or attach this file in a new chat and say what you want next.
+As of 27 December 2026, version 14.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 13.1.0, commit 2657d83 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 13.1.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 14.0.0, commit c289888 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 14.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,16 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 14.0: units obey
+
+- Alex found the default AI too much. A player's unit now does nothing without an order. Full spec: design doc, tab "Unit control". Do not add automatic behaviour outside Patrol and Auto.
+- `hand(u)`: a player's unit that is not on Auto. Every automatic behaviour asks it first. `addU` sets `auto: 0` for players.
+- `allowed` is the leash (`GUARD` 8, `AMLEASH` 12), `keepPost` sends idle units back to `u.pa`, `escort` follows a friend. `settle` is an older, different function.
+- Commands: `stance` (`fs`, `ms`), `escort`, `order` with `am` (advance), `patrol` with `q`.
+- A direct order ends a patrol. With Shift (`q`) it goes on afterwards (`pat.back`).
+- Orbital Fabricators of a player only work on `f.jl` and `f.jb`, or on patrol.
+- Save number is 14. New tool: `dev/photo/ctl.py`.
 
 ## New in 13.0 and 13.1: stage 6, menus, controls and pace
 
@@ -158,7 +168,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 | `game/ui.js`, `game/menu.js`, `game/style.css` | In-battle interface, menus, looks |
 | `game/net.js` | Multiplayer over WebRTC with copy-paste invite codes |
 | `electron/` | Desktop window and auto-update |
-| `test/rules.test.js` | 153 rule tests, all passing |
+| `test/rules.test.js` | 162 rule tests, all passing |
 
 Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF`, `FAB`, `canStart`, `starter` (Tier 2 access), `ai`, `warcmd`, `brains` (computer and automatic units), `pull` and `LEVELS` (difficulty), `unit()`, `orb()`, `bld()` (adding content).
 
@@ -167,7 +177,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 13, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 14, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
@@ -232,5 +242,5 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 ## Good first steps
 
-1. Ask Alex how the new menus, drags and pace feel on his PC. The roadmap is finished, so agree on a new list with him.
+1. Ask Alex how the manual control, menus and drags feel on his PC. The roadmap is finished, so agree on a new list with him.
 2. Fix that before adding any more content. The game has plenty of units already; feel is what he keeps pointing at.
