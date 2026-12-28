@@ -22,7 +22,7 @@ async def main():
     await k.press('s'); await g.fr(1); await k.press('t'); await g.fr(1); await m.click(1000,350); await g.fr(1); ck('T and click advances',await g.ev("U1('tank').ord.am===1"))
     await k.press('s'); e=await xy("Sim.S.U.find(u=>u.o===1&&u.k==='tank')"); await m.click(*e,button='right'); await g.fr(1); ck('right-click enemy attacks',await g.ev("U1('tank').ord.tg>0")); await k.press('s')
     await g.ev("WS.__u([ids('fabcar')[0]])"); await g.fr(1,250); f=await xy("Sim.unit(ids('fabcar')[1])"); await m.click(*f,button='right'); await g.fr(1,250); ck('right-click friend assists',await g.ev("Sim.unit(ids('fabcar')[0]).esc===ids('fabcar')[1]")); await g.shot('ctl1',ui=True)
-    await g.ev("window.P0=Sim.S.U.filter(u=>u.o===0).map(u=>[u.id,[...u.p]])"); await g.ev("for(let i=0;i<20*60;i++)Sim.step(.05);Sim.drain()"); w=await g.ev("Math.max(...P0.filter(x=>Sim.unit(x[0])).map(([i,p])=>Sim.dist(PH.s.w,Sim.unit(i).p,p)))"); ck('nobody wanders for a minute',w<10,w)
+    await g.ev("window.P0=Sim.S.U.filter(u=>u.o===0).map(u=>[u.id,[...u.p]])"); await g.ev("for(let i=0;i<20*60;i++)Sim.step(.05);Sim.drain()"); w=await g.ev("Math.max(...P0.filter(x=>Sim.unit(x[0])).map(([i,p])=>Sim.dist(PH.s.w,Sim.unit(i).p,p)))"); ck('nobody wanders for a minute',w<11,w)
     print('errors',g.E,'bad',BAD)
     from PIL import Image
     Image.open('/tmp/ph/raw/ctl1.png').convert('RGB').save('/tmp/ph/ctl1.jpg',quality=85)

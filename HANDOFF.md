@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 28 December 2026, version 19.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 28 December 2026, version 20.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 19.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 19.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 20.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 20.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,18 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 20.0: Commander without powers, Commander design, fixed titans
+
+His words: no special Commander abilities or ability keys; no per-Titan customization; menu customization is Commander design only, looks only, no effect on balance or sync.
+
+- Gone from sim.js: `cast`, `POWER`, `u.leap`, `S.bub`, `cm.cds`, `cm.charge`, `drill`, the titan parts beam, flame, nanite, beacon, drill, core, light armour. models.js still holds drawing code for a few of those parts; nothing uses it.
+- `TITANS` (4 fixed) replaces `S.T[i].titans`. `LOOKS`, `AILOOK`, `outfit(d)`; the look is stored in `S.T[i].look` and never read by rules or `hash`.
+- Menu page `look` (was `shop`), kept in localStorage `ws-look`. models.js: `UNI.cmdr(q, look)`, `EMBLEM`, `FINISH`, `TRIM`, `LIGHTS`, `dress(looks)`, `worn(team)`.
+- The Commander can reclaim now (`builder` instead of `isFab` in the `reclaim` command).
+- Doctrines (Industry, Assault, Expedition) are still a small gameplay choice in the skirmish setup. He was told; no answer yet.
+- Save number is 19. Pictures and clicks: `dev/photo/cm.py`, `cmenu.py`, `land.py`. Design doc tab "Commander".
+- `ctl.py` "nobody wanders": units step up to about 10.5 from where they stood to fire. Same in 19.0, so the limit there is 11.
 
 ## New in 19.0: linked portals
 
@@ -240,7 +252,7 @@ Useful names in `sim.js`: `flow` (economy), `crew` (builders at work), `BRANCHOF
 - `sim.js` may only use its own `rnd()`. Never `Math.random()` or the clock.
 - Every player action goes through `Sim.exec(team, command)`. State `S` stays plain JSON.
 - Breaking either desyncs multiplayer.
-- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 18, checked in several places).
+- If the shape of saved state changes, raise the save number `v` in `ui.js` (now 19, checked in several places).
 - Nothing may copy PA's code, models, art or names. Only roles and ideas are shared.
 - `S.war` is the real game. The old colony mode only remains because old tests use it.
 
