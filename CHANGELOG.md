@@ -1,5 +1,28 @@
 # Changelog
 
+## 15.0.0
+
+Planets without land, and sizes that make troops look like troops. Matches saved in 14.x cannot be continued.
+
+**Water worlds**
+- Some planets now have no land at all. The new system Fathom has four of them, each with a dry moon, and random systems can include one
+- Your Commander wades through any sea, slower than on land. Torpedoes and submarines can hit it there
+- Mines sit on nodules and Geothermal plants on vents that break the surface. The seas of other planets have some too
+- Mines, power, Docks, Airfields, Orbital launchers, radar, Turrets, flak, torpedoes, shields, Warp gates and orbital superweapons float. Bot and vehicle factories, the Titan foundry, silos and artillery need solid ground
+- Torpedoes and submarines can sink floating buildings
+- Ground units are refused on a water world. Aircraft and hover units can land, and ships cross between two floating Warp gates
+- Computer players build fleets on water worlds, and the objectives change to match
+
+**Scale**
+- Factories, Advanced factories, the Titan foundry and Titans are much larger next to troops. A Goliath stands about eighteen times as tall as a Scrapper
+- Every size is fixed. A moon feels small because the planet is small, not because the buildings shrink
+- Bigger buildings need more room and tolerate a little more height difference underneath
+- Weapons measure to the edge of the larger factories, so short range units can still hit them
+- Orbit sits higher, clear of the tallest Titan
+
+**Fixed**
+- A builder you command no longer stays at a finished factory when other jobs are waiting in its queue
+
 ## 14.0.0
 
 Units obey. Nothing you own acts on its own any more unless you ask for it. Matches saved in 13.x cannot be continued.
