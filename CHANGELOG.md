@@ -1,5 +1,24 @@
 # Changelog
 
+## 20.0.0
+
+**The Commander is a normal unit**
+- Siege shot, Bulwark, Leap and Orbital strike are gone, with their buttons and the Q, W, E and R keys. Computer players lose them too
+- It moves, attacks, guards, patrols, builds, helps and repairs with the same orders as everything else, and can now reclaim wreckage
+- It still starts alone, builds only Tier 1, and losing it ends your match unless Sub-commanders can take over
+
+**Design your Commander**
+- A new Commander page on the main menu: four sets of armour, heads and backpacks, six metals, eight trims, six light colours, nine emblems, four landings and a callsign
+- Looks only. Health, weapon, speed, size and build power are the same for everyone
+- Your emblem is on the shoulder and beside your name. In multiplayer everyone sees everyone's design
+- Computer players each have a look of their own
+
+**The Titan workshop is gone**
+- Every player builds the same four Titans: Goliath, Thunderhead, Ironclad and Tidebreaker, plus the Daystar and the Doomspike
+- Parts that only custom Titans could carry are gone with it: Lance beam, Flamethrower, Nanites, Warp beacon, Worldbreaker drill, Doomsday core and light armour
+
+Matches saved in 19.0 cannot be continued in this version.
+
 ## 19.0.0
 
 **Portals are linked by clicking**
