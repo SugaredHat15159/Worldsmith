@@ -1,5 +1,23 @@
 # Changelog
 
+## 19.0.0
+
+**Portals are linked by clicking**
+- Warp gates and the Daystar are now the same kind of portal. Click one, then click another, and they are linked. This works between planets and on one planet
+- Select units and right-click a linked portal. They walk in and come out of the other one, in both directions
+- A link stays open for as long as you want. It uses 120 energy a second, goes dark when the power runs out and opens again when it is back
+- Titans no longer fit through portals. They travel by rocket as before
+- Two Warp gates no longer connect by themselves. Send army uses a link if there is one
+- The Daystar can move while it is linked. The portal closes in flight and opens again where it stops
+- Linking a portal to a new one breaks its old link. Unlink closes it
+
+**New portal effects**
+- An open Daystar throws a wide beam to the ground. Units ride down inside it, and are pulled up into it on the way back
+- Portals are now deep tunnels that open from the rim, with arcs of current while they charge
+- Units are drawn into a gate and burst out of the other one, one after another
+
+Matches saved in 18.0 cannot be continued in this version.
+
 ## 18.0.0
 
 **The Daystar is a moving Warp gate**
