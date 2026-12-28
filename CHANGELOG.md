@@ -13,6 +13,9 @@
 - Commanders can leave their planet: switch it off and nobody escapes by rocket or portal
 - Players who join a lobby now see the rules the host picked
 
+**Fixed**
+- When the last Commanders fell in the same moment, the player later in the list won. It is now a draw
+
 Matches saved in 20.0 still load.
 
 ## 20.0.0
