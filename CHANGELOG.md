@@ -1,5 +1,31 @@
 # Changelog
 
+## 14.0.0
+
+Units obey. Nothing you own acts on its own any more unless you ask for it. Matches saved in 13.x cannot be continued.
+
+**Your units wait for orders**
+- New units stand beside their factory. They no longer run off to cities, enemies or building sites.
+- Idle fighters shoot what comes into range. They leave their spot by 8 units at most, then walk back to it.
+- Idle Fabricators do nothing. They build only what you give them, in the order you gave it.
+- Auto still exists, but is off by default. The war plan only shows while a unit is on Auto.
+
+**Two settings for every unit**
+- When to fire (full stop key): fire at will, return fire, hold fire.
+- What to do without orders (comma key): stand ground, hold position, roam.
+
+**Orders**
+- Advance: Ctrl and right-click, or T and a click. Units stop to fight what they meet, up to 12 units off their way, then go on. T and a drag clears an area.
+- Attack: units go for their target and are not distracted. The order is refused if nothing you selected can hit that kind of target.
+- Move: groups travel at the pace of the slowest and do not stop to fight.
+- Right-click a friend to stay with it. Fabricators copy its work and repair it, fighters protect it.
+- Shift+click takes a unit out of the selection. F picks every fighter on the planet, Shift+F only those on screen.
+
+**Patrol is the only way to let them work by themselves**
+- A direct order ends a patrol at once. U brings it back.
+- An order given with Shift is done first, and the patrol goes on afterwards.
+- Shift+P puts a patrol at the end of the queue.
+
 ## 13.1.0
 
 - Orbital launchers can float on a sea. Naval, Air and Orbital Fabricators build them there. Ground units cannot board one at sea, so carry them by Dropship.
