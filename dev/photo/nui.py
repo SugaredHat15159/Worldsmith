@@ -13,7 +13,7 @@ async def main():
     ck('starts in the system view',await g.ev('View.C.sys')); ck('prompt',"green ring" in await T('#mode'),await T('#mode'))
     alt=await g.ev("Sim.S.T[0].spots[2][0]"); foe=await g.ev("Sim.S.W.find(w=>!w.dead&&!w.moon&&w.kind!=='gas'&&!Sim.S.T.some((t,i)=>Sim.spotsOf(i).some(z=>z[0]===w.id))).id"); home=await g.ev("Sim.S.T[0].home")
     await m.click(*await at(foe)); await g.fr(12,60); ck('click opens a planet',await g.ev('View.C.w')==foe and not await g.ev('View.C.sys')); ck('says there is no zone here','no landing zone' in await T('#mode'),await T('#mode'))
-    await m.click(800,450); await g.fr(3); ck('rival planet refused',not await g.ev("Sim.S.T[0].cm.eta||0")); await k.press('m'); await g.fr(12,60); ck('M goes back',await g.ev('View.C.sys'))
+    await m.click(800,450); await g.fr(3); ck('rival planet refused',not await g.ev("Sim.S.T[0].cm.eta||0")); await k.press('Tab'); await g.fr(12,60); ck('M goes back',await g.ev('View.C.sys'))
     await pg.click(f'#worlds [data-v="{alt}"]'); await g.fr(20,60); ck('list opens the second planet',await g.ev('View.C.w')==alt); await g.shot('u0',ui=True)
     xy=await g.ev("(()=>{const z=Sim.S.T[0].spots[2],p=View.project(View.wp(z[0],Sim.geo(Sim.S.W[z[0]].f).P[z[1]],.5));return [p.x,p.y]})()"); await m.click(*xy); await g.fr(2,250); ck('landed where clicked',await g.ev("Sim.S.T[0].home")==alt and (await g.ev("Sim.S.T[0].cm.eta||0"))>0)
     for _ in range(45): await g.fr(1,200)

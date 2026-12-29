@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 28 December 2026, version 25.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 29 December 2026, version 26.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 25.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 25.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 26.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 26.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,18 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 26.0: PA controls, idle units hold still, Dropship, troop gun, pod defence
+Alex sent a PA: TITANS archive (data and interface scripts, no engine) and asked for its controls and behaviour. Mechanics and key letters only; own code, names and numbers. Spec: tab "Controls and transport" of the design doc.
+- sim.js: people's units start with `ms: 1` (hold). `still(u)` + `u.ss` in `crowd`: idle units are never pushed, movers go round, the first to stand there stays
+- `assign`/`placeBy`: with `ids` given, only those builders build. Without `ids` (computer, tests) the nearest is drafted
+- Dropship `lift: 1`: `takeOn`, `setDown`, `ferry`; ship fields `get`, `put`, `cargo`; events `lifted`, `setdown`. `lift > 1` (Mothership, Daystar) still uses `launch`. `HEAVY` = Titan refusal
+- `ucannon` is a factory: `cannoned`, `loadOf`, `GUNMAX`, `volley`; units inside in `b.sh`; pods start with negative `t`
+- `UMB` + `screen()`: Orbital cannons (`cannon`) shoot pods in the last 4 seconds, event `ward`
+- `warcmd`: the computer Commander leaves a losing fight, only before 1,200 s and against fewer than 20 attackers. Without that limit matches ran 10 minutes longer
+- ui.js: `mods`, `choose1`, `boxed`, `dropDrag`, `troops`, `go`/`views`/`spots`/`track`/`follow`; new keydown table. `Net.send` returns the error in solo play
+- Saves are v 21. New check: dev/photo/pa.py (selection, broken drags, orders, Dropship, cannon, camera)
+- Still open from the 25.0 review: quieter HUD, Tier 2 outlines, more Goliath damage
 
 ## New in 25.0: stalls explained, Tier 2 hints, hits, one place for numbers
 Alex asked for a review and approved steps 1 to 4 of it. Not built yet from that review: quieter HUD (fold objective and moons), distinct Tier 2 outlines, more damage for the Goliath (test 250 to 290 a shot, now 195).

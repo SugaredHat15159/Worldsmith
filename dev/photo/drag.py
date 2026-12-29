@@ -39,7 +39,7 @@ async def main():
     await k.press('p'); await drag((700,300),(800,420)); await g.shot('d3',ui=True,frames=1); await drop(); ck('patrol area',await g.ev("Sim.S.U.some(u=>u.k==='tank'&&u.pat&&u.pat.loop&&u.pat.pts.length>2)"),await g.ev("JSON.stringify(Sim.S.U.filter(u=>u.k==='tank').map(u=>u.pat&&u.pat.off))"))
     await k.press('p'); await drag((400,300),(1000,320),mod='Shift',pts=[(500,280),(600,300),(700,360),(800,380),(900,340),(1000,320)]); await drop(); await k.up('Shift'); ck('patrol route by shift-drag',await g.ev("Sim.S.U.some(u=>u.k==='tank'&&u.pat&&u.pat.pts.length>=3&&!u.pat.loop)"),await g.ev("JSON.stringify(Sim.S.U.find(u=>u.k==='tank').pat)"))
     # circle help
-    await g.ev("WS.__u(ids('fabcar'))"); await k.press('y'); await drag((800,450),(1100,450)); await drop(); ck('circle assists',await g.ev("Sim.S.U.find(u=>u.k==='fabcar').cq.length>0"))
+    await g.ev("WS.__u(ids('fabcar'))"); await k.press('i'); await drag((800,450),(1100,450)); await drop(); ck('circle assists',await g.ev("Sim.S.U.find(u=>u.k==='fabcar').cq.length>0"))
     # line of turrets with a bill
     await g.pg.evaluate("document.querySelector('#cards .gl[data-v=def]').click()"); await g.fr(1,250); n=await g.ev("Sim.S.B.length"); await k.press('1'); await g.fr(1,250); await drag((420,640),(900,660)); await g.shot('d4',ui=True,frames=1); await drop(); ck('line of blueprints',await g.ev("Sim.S.B.length")>n+2,await g.ev("Sim.S.B.length")-n); await k.press('Escape')
     # orbit
@@ -50,7 +50,7 @@ async def main():
     await g.ev("for(let i=0;i<60*20;i++){Sim.S.T[0].res.metal=900;Sim.S.T[0].res.energy=1900;Sim.step(.05)}Sim.drain()"); await g.fr(2,250); ck('yard gets built',await g.ev("Sim.S.B.some(b=>b.k==='yard'&&b.prog>0)"),await g.ev("JSON.stringify(Sim.S.B.filter(b=>b.k==='yard').map(b=>b.prog))"))
     await g.ev("PH.cam(-1.2,.5,40,14)"); await m.move(760,420); await g.fr(2,250); await g.shot('d7',ui=True)
     await k.press('F2'); await g.fr(1); ck('F2 hides everything',await g.ev("getComputedStyle(document.querySelector('#top')).visibility==='hidden'")); await k.press('F2'); await g.fr(1); ck('F2 brings it back',await g.ev("getComputedStyle(document.querySelector('#top')).visibility==='visible'"))
-    await k.press('i'); await g.fr(1); await k.press('Shift+I'); await g.fr(1)
+    await k.press('f'); await g.fr(1); await k.press('Shift+F2'); await g.fr(1)
     await g.pg.click('#mini',position={'x':60,'y':40}); await g.fr(4,250); print('errors',g.E,'bad',BAD)
     from PIL import Image
     for n in ['d1','d2','d3','d4','d5','d6','d7']: Image.open(f'/tmp/ph/raw/{n}.png').convert('RGB').save(f'/tmp/ph/{n}.jpg',quality=80)
