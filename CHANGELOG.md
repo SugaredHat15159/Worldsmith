@@ -1,5 +1,27 @@
 # Changelog
 
+## 25.0.0
+
+**Energy shortages explain themselves**
+- The line under the views says how much energy you have and need, how fast you are building, and what takes the most
+- Too many builders on one job make it slower while energy is short. A button names how many to release and how much faster the work gets, and a click does it
+- Pointing at the building speed opens a card with the sum behind it and the four largest consumers
+
+**Tier 2**
+- A line under the build grid says why Tier 2 is missing and what brings it
+- Every Tier 2 card names who starts it and who may help
+- Pointing at Tier 2 work your selection cannot join shows the reason beside the pointer, before you click
+
+**Hits**
+- Units, titans and buildings flash when they are hit, at most three times a second
+- The part of a health bar that was just lost stays pale for a moment
+- Shells look as large as the area they hit, and the big ones shake the ground
+
+**Fixed**
+- Computer players no longer starve themselves of energy by helping factories while a power plant waits. Your own units on Auto behave the same way
+- The Power plant card shows the real output on planets that give more or less, and the advice counts with it
+- Seconds left above a titan take the discount of titan vaults into account
+
 ## 24.0.0
 
 **Smaller bases, more room**
