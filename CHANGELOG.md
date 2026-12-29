@@ -1,5 +1,23 @@
 # Changelog
 
+## 23.0.0
+
+**Titans in different sizes**
+- Goliath stays the tallest and Tidebreaker the longest. Ironclad is about a quarter smaller, the Daystar about a third, and Thunderhead is now less than half its old size
+- Thunderhead is a raider: half as fast again, cheaper and quicker to build, but it cannot take as much fire
+- Smaller titans need less room to build, and their dust, wakes and shots fit their size
+
+**One set of markers**
+- The planet, the small map and the Field manual now draw from the same list, so a shape means the same everywhere
+- Finished titans and spacecraft use it too. A titan is a T, with a bar under it while it is being built. A ring means it is in orbit
+- The small map shows shapes instead of squares, and groups them. An open square is a radar contact
+- Metal nodes no longer have a marker anywhere. Pick Mine and every free node on the planet glows; pick Geothermal plant and the vents do. The N key is gone
+
+**Building and landing**
+- The name and price of a building, or the reason it does not fit, now stands right beside the pointer
+- One line above the build grid says what the mouse does while you place something
+- Landing zones have smooth edges and no more holes around nodes. Clicking a node inside a zone lands the Commander beside it
+
 ## 22.0.0
 
 Matches saved in 21.0 cannot be loaded.
@@ -19,7 +37,7 @@ Matches saved in 21.0 cannot be loaded.
 **Larger worlds**
 - The shared home planet has more than twice the surface, other planets and moons about twice, and orbits are wider to match
 - Units, buildings and nodes keep their size, so everything has more room and planets look bigger next to them
-- Matches take longer: about 20 to 35 minutes on a shared planet
+- Matches take longer: usually 20 to 45 minutes on a shared planet
 
 **Metal nodes**
 - Two to three times as many, less than half the size, and flat to the ground
