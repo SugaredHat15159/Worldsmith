@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 28 December 2026, version 22.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 28 December 2026, version 23.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 22.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 22.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 23.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 23.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,6 +31,13 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
+## New in 23.0: Titan sizes, one marker table, nodes without markers
+Alex asked for markers exactly as in the Field manual, no symbol for metal nodes, and Titans that are not all gigantic.
+- sim.js: `PARTS.body[..].size` (walker 2.6, hull 2.3, tread 1.9, hover 1.25) and `F.helios.size` 1.5 are the only place for Titan scale; change `big`, `tall` and `FOOT` with them. Thunderhead is a raider: 3,200 health, speed 7.8, 1,490 metal
+- view.js: `GLYPHS` + `roleOf`/`kindOf`/`shipOf`/`barOf`, list `things(w, all)`, drawn by `structures` (planet) and `chart` (small map). `glow` lights up free nodes while placing. `zone` has smooth edges
+- ui.js: `cursor` (#cur, text at the pointer), `leadFor`/`keysFor` (#mode, line above the grid). The N key and node dots are gone
+- Tests: dev/photo/m23.py, m23b.py (pictures), dev/pace3.js (match length, two versions side by side)
+
 ## New in 22.0: Titans in the open, no grid, larger worlds, small nodes, markers
 Spec: "Open ground" tab of the design doc.
 - sim.js: `foundry` is gone. `TB` = titan blueprints (buildings that `birth` turns into the unit), `isTB`, `mayHelp`, `titanCap`, `bcost`. Only the matching Advanced Fabricator starts one, only the same branch helps, never the Commander
@@ -38,7 +45,7 @@ Spec: "Open ground" tab of the design doc.
 - `grand` sets planet sizes and orbits (shared home radius 87, moon 32). Unit and building sizes never depend on a planet
 - The hidden patches ("tiles") still exist for land/sea, sight and paths. Nothing is drawn or placed by them, except patrol corners, pods and superweapon targets
 - view.js: `zone`/`spots` (highlights), `GLYPHS`/`roleOf`/`kindOf`/`structures` (markers). Trees have no marker on purpose
-- Saves are v 20; 21.0 saves do not load. Matches last about 20 to 35 minutes on a shared planet
+- Saves are v 20; 21.0 saves do not load. Matches between computer players last 20 to 45 minutes on a shared planet; one of nine had no winner after 60
 - Pictures: dev/photo/t22.py, t23.py. The full rule tests take about 5 to 8 minutes now
 - Not tested: real graphics card, installer on a real PC, a multiplayer match played to the end between two homes
 
