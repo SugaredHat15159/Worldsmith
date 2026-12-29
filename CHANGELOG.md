@@ -1,5 +1,19 @@
 # Changelog
 
+## 28.0.0
+
+Second of six stages: repair units that do more than repair.
+
+- Patch lays Land mines, builds Warp gates and captures crippled buildings, Fabricators and Commanders
+- Surgeon does the same faster. It also builds Barriers, Sentry guns, Turrets, Flak towers and Mortar pits, and clears wreckage
+- Tender lays Sea mines, captures ships and coastal buildings, and clears wreckage at sea
+- Halo clears wreckage from the air
+- On patrol they heal first, then clear wreckage while metal is needed, then finish blueprints on their own list. Without orders they stay where they are
+- The build grid shows only what the selected repair units can build. They cannot help factories or other construction
+- Computer players' repair units capture crippled buildings near them
+
+Saves from 27.0 still open.
+
 ## 27.0.0
 
 First of six stages that bring every role from the reference into the game. Everything Worldsmith added stays.

@@ -29,6 +29,10 @@ Metal supply × energy supply × energy supply. A Power plant makes 20 energy a 
 | Advanced Heavy Fabricator | 34 | 51 |
 | Advanced Air Fabricator | 19 | 28.5 |
 | Advanced Naval Fabricator | 32 | 48 |
+| Patch | 8 | 8 |
+| Surgeon | 16 | 16 |
+| Tender | 12 | 12 |
+| Halo | 16 | 16 |
 
 ## Titans
 
