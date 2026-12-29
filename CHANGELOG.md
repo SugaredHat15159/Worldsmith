@@ -1,5 +1,34 @@
 # Changelog
 
+## 26.0.0
+
+**Selecting**
+- Ctrl and click, or double-click, takes every unit of that kind on screen. Shift adds, Alt takes out, Ctrl and Shift adds the whole kind
+- The drag box ends cleanly however it ends: button up, Escape, another window, another planet. It never stays on screen and never changes the selection by accident
+- A box with fighters in it leaves the Commander out. Hold Alt to take it too
+- In the list of selected units, right-click takes a kind out
+- Shift or Ctrl on empty ground no longer clears the selection
+
+**Keys**
+- Orders: M move, A attack, P patrol, S stop, I assist, R repair, E reclaim, O capture, U unload, H fire orders, J move orders, L repeat, Delete twice to destroy
+- F next idle Fabricator, Alt+C Commander, Ctrl+A all fighters, Ctrl+Z more of the same, numbers recall groups, Z X C V B open the build groups
+- Camera: T follows units, Backspace goes back, comma is the next planet, Tab the system, Space the last alert, Ctrl+Shift+number keeps a view and Alt+number returns to it. Pause is Pause or Shift+Space, history is F3. A and D no longer turn the camera
+
+**Units do only what you say**
+- Units hold position by default. They shoot what is in range and never step out, walk back or drift. Maneuver and Roam are one key away
+- Moving units go round standing ones instead of pushing them along
+- Only the builders you picked build. Nobody else is drafted
+- Orbital probes no longer fly off by themselves
+- The Commander stays behind when a mixed group attacks or patrols. Computer Commanders leave a fight they are losing
+
+**Dropships, troop gun, orbital defence**
+- A Dropship carries one unit, lifts it itself and sets it down anywhere, on this planet or another. Right-click a unit to pick it up, U to unload. It costs 70 metal
+- Titans cannot be carried by anything that flies. The pointer says so
+- The Drop cannon is now a factory: it builds up to 16 bots and vehicles inside itself and fires them all at one point on any planet
+- Orbital cannons shoot down troop pods near them, one a second. Circles show the ones you know of
+
+Saves from 25.0 cannot be opened.
+
 ## 25.0.0
 
 **Energy shortages explain themselves**

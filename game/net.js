@@ -42,7 +42,7 @@ const Net = (() => {
 
   // ---- running the match
   const run = list => { for (const [T, c] of list || []) { const e = Sim.exec(T, c); if (e && T === me && on.err) on.err(e); } };
-  function send(c) { if (role === 'solo') { const e = Sim.exec(me, c); if (e && on.err) on.err(e); return; } if (role === 'host') queue.push([0, c]); else up && up.send && up.send({ k: 'c', c }); }
+  function send(c) { if (role === 'solo') { const e = Sim.exec(me, c); if (e && on.err) on.err(e); return e; } if (role === 'host') queue.push([0, c]); else up && up.send && up.send({ k: 'c', c }); }
   function update(dt, speed, paused) {
     if (role === 'solo') { if (paused) return; acc += dt * speed; let n = 0; while (acc >= STEP && n++ < 8) { Sim.step(STEP); acc -= STEP; } if (n > 8) acc = 0; return; }
     if (role === 'host') { if (paused) { if (queue.length) { const c = queue.splice(0); all({ k: 't', c, x: 1 }); run(c); } return; } acc += dt * speed; let n = 0; while (acc >= STEP && n++ < 8) { const c = queue.splice(0); all(c.length ? { k: 't', c } : { k: 't' }); run(c); Sim.step(STEP); acc -= STEP; if (Sim.S.n % 100 === 0) { marks.set(Sim.S.n, Sim.hash()); if (marks.size > 60) marks.delete(marks.keys().next().value); } } if (n > 8) acc = 0; return; }
