@@ -36,7 +36,7 @@ class Game:
     await pg.route('**/view.js',hv); await pg.route('**/ui.js',hu)
     await pg.goto('file://'+G+'index.html'); await pg.wait_for_timeout(1500); print(s.E) if s.E else None; await s.ev(JS); await s.fr(6)
     if play:
-      await pg.evaluate("document.querySelector('[data-v=setup]').click()"); await pg.evaluate("document.querySelector('[data-a=start2][data-v=%s]').click()"%start); await pg.evaluate("(()=>{const q=document.querySelector('#seed');q.value='%d';q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}))})()"%seed); await pg.evaluate("document.querySelector('[data-a=start]').click()"); await pg.wait_for_timeout(500); await s.fr(3)
+      await pg.evaluate("document.querySelector('[data-v=setup]').click()"); await pg.evaluate("(document.querySelector('[data-a=start2][data-v=%s]')||{click(){}}).click()"%start); await pg.evaluate("(()=>{const q=document.querySelector('#seed');q.value='%d';q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}))})()"%seed); await pg.evaluate("document.querySelector('[data-a=start]').click()"); await pg.wait_for_timeout(500); await s.fr(3)
       await s.ev("(()=>{Net.send({a:'land',tile:Sim.S.T[0].base});for(let i=0;i<120;i++)Sim.step(.05);Sim.drain();%sWS.pause(true)})()"%('' if fog else 'Sim.S.fog=0;')); await s.fr(2)
     return s
   async def ev(s,j): return await s.pg.evaluate(j)

@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 28 December 2026, version 23.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 28 December 2026, version 24.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 23.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 23.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 24.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 24.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,13 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 24.0: smaller bases, clearer fights, views, start worlds
+- sim.js: `FOOT` (factories about -27%, rest -10%), `rim` at least 1.45, `room(e)` = space between units. view.js: `BIG`, `sizeOf` match. Titans unchanged. Saves still v 20
+- view.js: `vista` 0 standard, 1 battle, 2 metal; `veins` (glowing nodes), `crews` (lines from builders to sites), `yards` (big work in the system view), `skirm` (sparks), `beamK`, bigger `mushroom`. models.js: `rim` uniform = edge light by distance
+- ui.js: `VIEWS`/`setView` (#views, key N), `cues` (sounds for idle and arrived). #mid stacks view bar, stall line and war plan
+- menu.js: skirmish is always `start: 'same'`; `conf.mstart` is the host's choice, default 'apart'
+- Tests: dev/photo/r24.py measures overlaps of all HUD parts at five window sizes; every line must end with "BAD" and nothing after it
 
 ## New in 23.0: Titan sizes, one marker table, nodes without markers
 Alex asked for markers exactly as in the Field manual, no symbol for metal nodes, and Titans that are not all gigantic.

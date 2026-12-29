@@ -7,7 +7,7 @@ async def main():
     g=await Game(W,H,"{res:1,shadow:2,model:2,ground:2,fx:.6,deco:.6,sky:1,bloom:0,anim:1}").open(p,seed=18,start=sys.argv[4] if len(sys.argv)>4 else 'same',play=False,fog=True)
     async def s(n): await g.shot('n'+X+n,ui=True)
     pg=g.pg
-    await pg.evaluate("document.querySelector('[data-v=setup]').click()"); await pg.evaluate("document.querySelector('[data-a=start2][data-v=%s]').click()"%(sys.argv[4] if len(sys.argv)>4 else 'same')); await pg.evaluate("(()=>{const q=document.querySelector('#seed');q.value='18';q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}))})()"); await pg.evaluate("document.querySelector('[data-a=start]').click()"); await pg.wait_for_timeout(500); await g.fr(4)
+    await pg.evaluate("document.querySelector('[data-v=setup]').click()"); await pg.evaluate("(document.querySelector('[data-a=start2][data-v=%s]')||{click(){}}).click()"%(sys.argv[4] if len(sys.argv)>4 else 'same')); await pg.evaluate("(()=>{const q=document.querySelector('#seed');q.value='18';q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}))})()"); await pg.evaluate("document.querySelector('[data-a=start]').click()"); await pg.wait_for_timeout(500); await g.fr(4)
     await s('a'); await g.ev("document.querySelector('#worlds [data-v=\"'+Sim.S.T[0].home+'\"]').click()"); await g.fr(12,60); await s('b')
     await g.ev("(()=>{Net.send({a:'land',w:Sim.S.T[0].home,tile:Sim.S.T[0].spots[1][1]});for(let i=0;i<120;i++)Sim.step(.05);WS.pause(true)})()"); await g.fr(20); await s('c')
     await g.ev("(()=>{const c=document.querySelectorAll('#cards .cell')[4];c.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}))})()"); await s('d')
