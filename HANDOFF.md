@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 28 December 2026, version 24.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 28 December 2026, version 25.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 24.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 24.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 25.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 25.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,13 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 25.0: stalls explained, Tier 2 hints, hits, one place for numbers
+Alex asked for a review and approved steps 1 to 4 of it. Not built yet from that review: quieter HUD (fold objective and moons), distinct Tier 2 outlines, more damage for the Goliath (test 250 to 290 a shot, now 195).
+- sim.js: `SIZES` = [radius, drawn scale] for every building, `speed(e, m)`, `plantOut(w, lv)`, `explain(T)` (read only: drains, best builders to release), `gate(unit, building, lead)` = reason or ''. In `crew`, builders that are not under direct orders leave factories below 70% energy and take power first
+- ui.js: `short` (stall line and the release button, action `free`), `speedCard` (#spd), `tierLine` (#gate), `barred` (reason at the pointer), `priceOf`. view.js: `struck` = hit flash and pale part of health bars; models.js: varying `vF`
+- docs/NUMBERS.md is written by `npm run numbers`; a test fails when it is out of date. Run it after changing any number
+- Saves still v 20. Matches between computer players: 24 to 33 minutes on four maps
 
 ## New in 24.0: smaller bases, clearer fights, views, start worlds
 - sim.js: `FOOT` (factories about -27%, rest -10%), `rim` at least 1.45, `room(e)` = space between units. view.js: `BIG`, `sizeOf` match. Titans unchanged. Saves still v 20

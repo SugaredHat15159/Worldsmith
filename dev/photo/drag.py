@@ -25,7 +25,7 @@ async def main():
       await g.ev(f"WS.__u(ids('{u}'))"); await g.fr(2,250); c=await allc(); leg=await g.ev(f"Sim.builds('{u}')"); ck('menu '+u,all(x in leg for x in c) and (want is None or want in c) and 'yard' not in c,len(c)); 
       if u=='cmdr': ck('commander has no Tier 2',not any([await g.ev(f"!!Sim.BRANCHOF['{x}']") for x in c]))
     await g.ev("WS.__u(ids('fabcar'))"); await g.pg.evaluate("document.querySelector('#cards .gl[data-v=fac]').click()"); await g.fr(1,250); await g.shot('d1',ui=True)
-    ck('nothing locked is listed',not await g.ev("document.querySelector('#gate').textContent"),await g.ev("document.querySelector('#gate').textContent"))
+    ck('one line says what Tier 2 needs','Tier 2 needs' in await g.ev("document.querySelector('#gate').textContent"),await g.ev("document.querySelector('#gate').textContent"))
     await g.ev("WS.__u(ids('tank'))"); await g.fr(2,250); ck('tanks hide the build panel',await g.ev("document.querySelector('#cmd').hidden"))
     await g.ev("WS.__u([])"); await g.fr(2,250); await k.press('v'); await g.fr(1,250); ck('V picks a factory',await g.ev("document.querySelector('#ctx h2').textContent"),await g.ev("cards().join()"))
     await k.press('1'); await g.fr(1,250); ck('key 1 queues',await g.ev("Sim.S.B.some(b=>b.o===0&&b.q&&b.q.length===1)"))
