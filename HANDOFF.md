@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 29 December 2026, version 27.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 29 December 2026, version 28.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 27.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 27.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 28.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 28.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,14 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 28.0: stage 2 of 6, repair units
+Stage 3 is next: interception (Needler, Halo), Broadside and Javelin against orbit and pods, Scrapper over water, Breaker torpedoes, Shade radar.
+- sim.js: `SAP` = short build list of each repair unit (medic, surgeon, tender, angel). They are in `POW`, so `builder(u)` is true, but `isFab(u)` is not. `canStart`, `mayHelp`, `gate`, `may` and `worker` ask `SAP` first
+- `RECL`/`salvager` = who clears wreckage, `seizes(u, x)` = who may capture what (Tenders only near water)
+- `beats`: repair units on patrol run `worker`, and `fighter` when there is nothing to do
+- ui.js: `maker()` gives no grid to a Halo; view.js keeps their Repair marker
+- New check: dev/photo/st2.py. Saves still v 21
 
 ## New in 27.0: stage 1 of 6, the six missing buildings
 Plan and unit-by-unit list: tab "Roster and stages" of the design doc. Alex says "next stage" to go on. Stage 2 is repair units (capture, lay mines, clear wreckage).
