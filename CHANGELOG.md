@@ -1,5 +1,33 @@
 # Changelog
 
+## 29.0.0
+
+The whole war is rebuilt on one real scale: prices, build speed, health, damage, range, speed, sight and radar of every unit and building now fit together. It plays slower, bases take time, and Tier 2 is a real step.
+
+**Balance**
+- You land with 1,500 metal and 45,000 energy, and make 20 metal and 2,000 energy a second. A Mine makes 7, an upgraded one 14. A Power plant makes 600 energy, an upgraded one 6,000
+- Factories work at a third of their old pace for what they build. An advanced factory costs 4,800 metal, a titan 30,000
+- Units cross their own range in about ten seconds, not two. Turrets and artillery hold ground again
+- Metal and energy shortages slow work in proportion
+- Weapons that burn energy have a store of their own and wait when it is empty: Jolt, Mortar pit, Howitzer, Stormcrow, Roc, Hammer, Longbow, Thunderhead
+- Nothing heals by itself. Fabricators and repair units do that, at their building speed
+- One model is one unit. Armies hold up to 400
+- Basic factories build basic units, advanced factories advanced ones
+- Computer players on Normal and up hit as hard as you do
+
+**Controls**
+- Dragging a row or an area of guns, radars or shields spreads them out so their cover is not wasted. [ and ] change the spacing
+
+**Flights between planets**
+- Ships climb off their planet, follow an orbit around the sun, circle into the orbit of the target and come down. They never pass through a planet, a moon or the sun
+- The system view shows where the target will be when they arrive
+
+**Gone**
+- Doctrines, bonuses for hits from behind or against certain units, planet bonuses to metal and energy, rich ore
+- Cities are off. A match option brings them back
+
+Saves from before 29.0 do not open.
+
 ## 28.0.0
 
 Second of six stages: repair units that do more than repair.

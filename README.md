@@ -38,7 +38,7 @@ npm run build      make an installer in dist/
 
 | Where | What |
 |---|---|
-| `game/sim.js` | All rules: planets, buildings, units, orders and patrols, sight, cities, titans, computer players. The end of the file holds the replay recorder |
+| `game/sim.js` | All rules: planets, buildings, units, orders and patrols, sight, balance table, titans, computer players. The end of the file holds the replay recorder |
 | `game/net.js` | Multiplayer |
 | `game/view.js`, `game/models.js` | 3D graphics |
 | `game/ui.js`, `game/menu.js`, `game/style.css` | Controls, menus and looks |
