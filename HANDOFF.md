@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 29 December 2026, version 26.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 29 December 2026, version 27.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 26.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 26.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 27.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 27.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,14 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 27.0: stage 1 of 6, the six missing buildings
+Plan and unit-by-unit list: tab "Roster and stages" of the design doc. Alex says "next stage" to go on. Stage 2 is repair units (capture, lay mines, clear wreckage).
+- sim.js: `gun1`, `lmine`, `smine2`, `mstore`, `estore`, `deepr`. Fields `trap`, `keepM`, `keepE`
+- A `trap` takes no `occ`, no path and no collision, and never counts as base for the computer (`mineB`, `close`, `warcmd`, `foeB`, `foe`). When it did, armies ran out to defend mines and matches got 10 minutes shorter
+- `traps()` sets them off, `MINESEE` = who finds them, `knows`/`spotted` use only `b.sn` for them, `heads()` = warning of the Deep space array, `OSEE` for `deepr` is the whole orbit
+- view.js: markers `store` and `trap`. Saves still v 21
+- New check: dev/photo/st1.py
 
 ## New in 26.0: PA controls, idle units hold still, Dropship, troop gun, pod defence
 Alex sent a PA: TITANS archive (data and interface scripts, no engine) and asked for its controls and behaviour. Mechanics and key letters only; own code, names and numbers. Spec: tab "Controls and transport" of the design doc.
