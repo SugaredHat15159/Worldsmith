@@ -72,6 +72,12 @@ Metal supply × energy supply × energy supply. A Power plant makes 20 energy a 
 | Mortar pit | 1 | 150 | 480 | 1.35 | 0.9 |
 | Torpedo battery | 1 | 110 | 700 | 1.35 | 0.9 |
 | Pod lobber | 1 | 260 | 620 | 1.85 | 0.97 |
+| Sentry gun | 1 | 45 | 230 | 0.95 | 0.74 |
+| Land mine | 1 | 12 | 14 | 0.6 | 0.5 |
+| Sea mine | 1 | 26 | 30 | 0.8 | 0.62 |
+| Metal store | 1 | 110 | 1100 | 1.53 | 0.9 |
+| Battery bank | 1 | 110 | 1100 | 1.53 | 0.9 |
+| Deep space array | 1 | 170 | 420 | 1.62 | 1 |
 | Bulwark turret | 2 | 280 | 1900 | 1.44 | 1.1 |
 | Flak fortress | 2 | 260 | 1500 | 1.44 | 1.08 |
 | Kraken battery | 2 | 280 | 2000 | 1.62 | 1.08 |

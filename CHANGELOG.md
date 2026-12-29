@@ -1,5 +1,26 @@
 # Changelog
 
+## 27.0.0
+
+First of six stages that bring every role from the reference into the game. Everything Worldsmith added stays.
+
+**Six new buildings, all Tier 1**
+- Land mine: hidden from the enemy, goes off under the first ground unit that comes near. Takes no room, so your own units walk over it. Drag to lay a row
+- Sea mine: the same for ships, submarines and hover units
+- Sentry gun: one small gun for 45 metal, up in moments. Stops scouts and raiders, not tanks
+- Metal store: room for 800 more metal
+- Battery bank: room for 3,000 more energy
+- Deep space array: sees the whole orbit above its planet, and warns when enemy ships or troop pods set out for a planet you are on
+
+**Finding mines**
+- Skimmers, Patches, Surgeons and Tenders see mines near them. Found mines stay on the map and can be shot
+
+**Also**
+- Computer players use all six
+- Two new markers: Storage and Mine field
+
+Saves from 26.0 still open.
+
 ## 26.0.0
 
 **Selecting**
