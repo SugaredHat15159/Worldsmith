@@ -1,0 +1,5 @@
+const Sim=require('/home/claude/worldsmith/game/sim.js');let worst=9,jump=0,n=0,ds=[];
+for(let q=0;q<12;q++){const S=Sim.create({seed:q*77+1,mode:'war',events:false,system:q%2?'random':'haven',start:q%3?'same':'apart',teams:[{human:true},{}]});
+ for(let i=0;i<S.W.length;i++)for(let j=0;j<S.W.length;j++){const g=w=>Sim.geo(S.W[w].f).P.length;if(i===j)continue;for(const z of [1,1.7]){const p={from:i,to:j,ft:(i*37+j*5)%g(i),tt:(j*91+i)%g(j),t:0,dur:Sim.travel(i,j),f:1};ds.push(p.dur);const c=Sim.course(p,z);let last;for(let k=0;k<=400;k++){const v=c(k/400),t=S.t+p.dur*k/400;for(const W of S.W){const m=Sim.posZ(W.id,t,z),d=Math.hypot(...v.map((x,a)=>x-m[a]))/(W.R*z);if(d<worst){worst=d;console.log('near',d.toFixed(3),q,i,j,W.id,'k',k/400,'z',z)}}
+ const sun=Math.hypot(...v);if(sun<100)console.log('sun',sun,q,i,j);if(last){const s=Math.hypot(...v.map((x,a)=>x-last[a]))/p.dur*400;if(s>jump){jump=s;console.log('speed',s|0,q,i,j,k/400)}}last=v;}n++}}}
+ds.sort((a,b)=>a-b);console.log(n,'worst',worst,'dur',ds[0],ds[ds.length>>1],ds[ds.length-1]);

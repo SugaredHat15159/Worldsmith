@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 29 December 2026, version 28.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 29 December 2026, version 29.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 28.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 28.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 29.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 29.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,17 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 29.0: real scale balance, spacing, orbital flights
+Alex, 29 Dec: 28.0 "is just bad", builds too fast; he wants the balance, controls and comfort of the reference game first, then his own additions on top, with better performance. No doctrines. Flights must follow orbits.
+- sim.js: `BAL` = one table for U, B and F (1 distance unit = 5 m), `RATE`/`WORKS`/`ARM` = build rates, applied by `rebalance(w)` from `tables`. `TIPS` = texts for the war. Titans take theirs in `register`
+- Fields: `af`/`wf` = factor against aircraft / ships, `ep`/`ed`/`ec` = energy a shot, filling speed, store (`u.am`, `charge`), `eye` sight, `rad` radar, `gap` spacing of a drag, `v` shot speed
+- Economy is linear in energy and metal. Nothing heals by itself in the war
+- `leg`, `travel`, `course(p, z)`: flights; view.js `route` only calls `course`
+- ui.js `spread(k)`: spacing. Cities only with `cfg.cities`. Saves v 22
+- dev/balance_gen.py builds the table, dev/pace4.js match length, dev/stall.js energy of computer players, dev/crs.js flights
+- pa.py "double click" can fail on a machine without a graphics card: 0.8 s pass between the two clicks there
+- Next: stage 3 as below, and whatever he says about the new balance
 
 ## New in 28.0: stage 2 of 6, repair units
 Stage 3 is next: interception (Needler, Halo), Broadside and Javelin against orbit and pods, Scrapper over water, Breaker torpedoes, Shade radar.
