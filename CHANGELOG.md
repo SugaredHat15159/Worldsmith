@@ -1,5 +1,30 @@
 # Changelog
 
+## 24.0.0
+
+**Smaller bases, more room**
+- Factories are a little over a quarter smaller, and so is the ground they need. Tier 2 factories are still about a third larger than Tier 1
+- Every other building and every unit is a tenth smaller. Titans keep their size, so they stand out more
+- Matches between computer players end a little sooner: 20 to 34 minutes on four test maps, 26 to 42 before
+- Clicking, spacing, firing distance to walls and the room units keep between each other follow the new sizes
+
+**Reading a battle**
+- Buildings and units have a stronger edge of light the further away you are
+- Build beams stay visible when you zoom out, down to a line from every builder to its site with a ring for progress and the number of builders
+- Nukes have a much larger cloud, a longer ground wave and shake, and the ground burns afterwards
+- The system view shows sparks where you can see units fall, and a marker with a progress ring for each Titan or superweapon your side is building
+
+**Three views**
+- Standard, Battle and Metal, at the top of the screen or with N. Battle shows markers at every height over darker ground. Metal lights up free nodes and keeps only the markers of Mines
+
+**Where a match starts**
+- Skirmish always starts everyone on one planet
+- Multiplayer starts on several planets. The host can still choose one planet
+
+**Interface**
+- A soft sound when a builder or factory runs out of work, and one when a group you sent has arrived
+- The hover card no longer covers the planet list, the selection or the mouse help on small windows
+
 ## 23.0.0
 
 **Titans in different sizes**
