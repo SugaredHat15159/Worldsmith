@@ -1,5 +1,27 @@
 # Changelog
 
+## 31.0.0
+
+The computer players have a new brain.
+
+**How they fight**
+- Units work in groups: scouts, raids, main attacks, air wings with fighter cover, fleets, and warships that wait over their base until they are strong enough
+- A group gathers first and picks a target it can beat. It turns round when a fight goes badly and stays away from that place for a while
+- Quick bots and buggies raid Mines and Power plants while the army holds the base
+- Defence sends enough units for what is coming, not everyone
+- A computer that is clearly ahead presses on, and all of them take more risk as a match gets long
+
+**How they build**
+- Power comes before the second factory, so the opening no longer stalls. They earn about twice as much by minute 5
+- They build enough factories for their income, keep every factory busy and upgrade Power plants. Before, they ended up with 60,000 metal they never spent
+- Several builders go to the site that matters most
+
+**Playing styles**
+- New: Armour, Swarm, Air force, Admiral, Fortress, Fast tech, and Surprise, which picks one for you. Surprise is the default for a new computer player
+
+**Speed**
+- The slow moments when a computer looked for a building site are gone
+
 ## 30.0.0
 
 Every unit, weapon, building and control was checked against the original's data files, and what did not match was redone.
