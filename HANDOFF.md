@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 29 December 2026, version 32.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 29 December 2026, version 33.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 32.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 32.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 33.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 33.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,11 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 33.0: own keys and comforts from the reference
+- keys.js: turns the chosen key into the built-in one before the game sees it (`GROUPS`, `set`, `reset`, `hint`). ui.js still only handles built-in keys. New action = a line in `GROUPS` plus its built-in key in the keydown handler
+- ui.js: `groupBar`, `CATS`, `sightings`, `peekAt`, `ringAt`, `sample`/`graph`/`statsDraw`, `hueList`, `looks`, `recolor`. view.js: `opt`, `eyes`, `north`
+- Saves also hold `tally` and `actN`. sim command `resign`
 
 ## New in 32.0: stage 6, the last of the list
 - view.js `second(dt)`: draws `P2` into its own texture about 15 times a second by swapping `cam` and `C`, then copies it under `#pip`. ui.js `pipShow`, `pipCopy`, `pipSwap`, `pipPlace`
