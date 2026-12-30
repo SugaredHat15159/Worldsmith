@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 29 December 2026, version 29.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 29 December 2026, version 30.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 29.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 29.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 30.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 30.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,16 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 30.0: audit against the reference's data files
+Alex, 29 Dec: "look through all the pat files and find things you did wrogn and redo them". Mechanics and numbers only; no code, models, art or names are taken.
+- Who builds what: `NOCMD`, `GROUND`, `ORBT1`, `PICKY`, `canStart`, `mayHelp`, `who`, `starter`, `gate`. The Commander doing no Tier 2 is Alex's own rule
+- `facsOf`: advanced factories also build basic units. `COOL` pause between units. `helpRate`: basic Fabricators count half on factories. `upgrade(T, l, ids)` needs builders. `ROT`: abandoned sites
+- Silos: `b.hold`, `b.mi`, `ANTIM`, `ICPT`. Bastion `u.mi`. Drones and pods cost metal (`mt`)
+- Targets: `TR`, `traitOf`, `ORDER`, `PICKS`, `prefOf`, `findW`. `turn` = degrees a second. `UPGUN` reaches orbit, `netted`/`MISSILE` interception, `tp` can hit submarines, `wade` and `hov` cross water
+- `drawsE`/`usesE`/`litE` and `x.off`: energy use, command `energy`, K. `first` on `train` and `ship`: Ctrl and click, `q.once`
+- Still open: stage 5 (smarter computer), stage 6 (picture-in-picture, pings, more selection keys, camera speeds, team colours)
+- Different on purpose: Goliath's extra cannon, titan extras, Orbital factory builds Anchor, Cloud rig and Space mine, no Commander heavy shot, linked gates, all of Alex's own weapons
 
 ## New in 29.0: real scale balance, spacing, orbital flights
 Alex, 29 Dec: 28.0 "is just bad", builds too fast; he wants the balance, controls and comfort of the reference game first, then his own additions on top, with better performance. No doctrines. Flights must follow orbits.
