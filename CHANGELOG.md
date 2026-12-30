@@ -1,5 +1,30 @@
 # Changelog
 
+## 33.0.0
+
+Your own keys, and many small comforts.
+
+**Controls**
+- A new Controls page, in the main menu and in the match. Click a key, press the new one. Works with Ctrl, Alt and Shift and with the side buttons of a mouse. It tells you when a key was taken from something else, and the buttons in the match show the keys you chose
+- Speeds for dragging, keys and zooming, how long the camera glides, scroll direction, edge scrolling, and north always up
+
+**Finding and selecting**
+- Your groups stand in the corner with a picture, their size and their health. Click selects, twice goes there, right-click forgets
+- A large selection can be cut down by type: bots, vehicles, aircraft, ships, builders, Tier 2, titans
+- You are told when you first meet a rival and when you find a Commander, a titan or a superweapon
+- Resting the pointer on a message shows the place in a small window. With Alerts on (Shift+Y), the second view goes to every alert by itself
+- Ctrl+Space jumps to the latest fighting. Period goes to the previous planet
+
+**Looking**
+- F6 looks through the eyes of the selected unit
+- Shift+N turns north up, Page Up and Page Down zoom
+- Settings for unit markers, health bars, order lines, the size of the build grid, and team colours by side or easy to tell apart
+
+**Match**
+- F4 shows statistics: army value, metal, energy, units, destroyed and building speed over time. The last page shows them for everybody
+- The minus and equals keys change the speed, from half to four times
+- You can surrender from the menu
+
 ## 32.0.0
 
 A second view, pings, team colours and more ways to select and look around.
