@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 29 December 2026, version 33.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 30 December 2026, version 34.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 33.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 33.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 34.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 34.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,15 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 34.0: conquest, proving ground, fog of war
+- game/campaign.js (`Conquest`): galaxy from a seed (`galaxy`), cards (`CARDS`), locked buildings (`LOCKED`), starts (`START`), `match` builds the config of a battle, `result` ends it. Saved under `ws-conquest`. A running battle carries `camp: { seed, i }` in its save. Pages in menu.js (`newWar`, `galaxy`), end of a battle in `Menu.battle`
+- sim.js: `S.T[T].mod` (hp, dmg, spd, cost per class, eco, rate, store) read through `mod`, `extra`, `modded`; `clsOf` gives the class. `S.T[T].lock` lists buildings a side cannot build. `eco` on a team = income factor. More health works as less damage taken
+- Proving ground: `sandbox: true` in the config, `S.sand`, `S.calm`, `S.free`, command `sand` (`put`, `del`, `free`, `calm`, `fog`). Panel: `sandDraw` in ui.js
+- Fog of war: `paintFog`, `shrouded` in view.js. One shell around the planet multiplies what is below it, from a 256 x 128 map (red sight, green radar). The old `aF` attribute on the ground is no longer used
+- 33.0.1: the black flash. `adapt` only sets `fit`; `draw` resizes at its start. Never resize a canvas after drawing to it. With glow on, only the inner target changes size. The shadow map is redrawn every other frame, and in between its matrix follows the planet
+- Not confirmed on a real graphics card yet: ask Alex whether the flashing is gone
+- dev/photo/cq.py plays through conquest and proving ground, fog.py shows the three states, fl.py measures brightness frame by frame
 
 ## New in 33.0: own keys and comforts from the reference
 - keys.js: turns the chosen key into the built-in one before the game sees it (`GROUPS`, `set`, `reset`, `hint`). ui.js still only handles built-in keys. New action = a line in `GROUPS` plus its built-in key in the keydown handler
