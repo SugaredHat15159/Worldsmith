@@ -1,5 +1,26 @@
 # Changelog
 
+## 32.0.0
+
+A second view, pings, team colours and more ways to select and look around.
+
+**Second view**
+- Q opens a small window that stays on any spot, on this planet or another one, while you look elsewhere
+- Drag and scroll in it to look around. Right-click in it sends what you selected, a click selects, a double-click takes you there
+- Follow keeps it on a unit. Alt+Q shows the main view in it, Shift+Q swaps the two
+
+**Selecting**
+- Shift+F6 selects all land units on the planet, Shift+F7 aircraft, Shift+F8 ships, Shift+F9 warships in orbit. With Ctrl too, F6 to F8 take only those on screen
+- With nothing selected, the corner shows how many of each you have here. A click selects them
+
+**Playing together**
+- Y points something out to your allies. Space takes you to the last ping
+
+**Look and feel**
+- Ten team colours. Click the badge of a player in the setup or the lobby to change it
+- Separate speeds for dragging, for the arrow keys and for zooming, and an option to turn the planet with the pointer at the edge of the window
+- The countdown to the next big attack is gone, because computer players no longer attack by the clock
+
 ## 31.0.0
 
 The computer players have a new brain.
