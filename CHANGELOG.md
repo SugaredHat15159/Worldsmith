@@ -1,5 +1,23 @@
 # Changelog
 
+## 35.0.0
+
+A new interface in blue slate, for the match and for every menu.
+
+**In the match**
+- Top left: the view buttons and the objective, which folds away. Top middle: metal, energy and efficiency. Top right: the planets as a strip of small globes
+- The middle of the left side stays empty. Messages appear under the economy instead
+- Middle right: every order as a button that never changes its place, and three ways of placing: one at a time, a row, or an area. The key \ switches between them. The button of the order you are giving is lit, and a second click ends it
+- Bottom left: only pictures of what you selected, with their number and health. Point at one to read about it, click to keep only that kind, right-click to take it out
+- Bottom middle: the build dock with Factory, Combat and Utility (Z, X, C). Dark blue is Tier 1, light blue is Tier 2. It is only there while you selected something that can build
+- Deselecting the builder, or choosing fighters instead, ends placing, even in the middle of a drag
+- Groups and idle builders stand above the small map. Everything grows on large screens
+- The arrow beside the planets tells you about the planet and its orbit
+
+**Menus**
+- All pages look like the match interface now
+- Rivals, Statistics and History moved from the screen into the menu under Escape
+
 ## 34.0.0
 
 A campaign, a proving ground, and an income setting for every side.
