@@ -1,5 +1,28 @@
 # Changelog
 
+## 34.0.0
+
+A campaign, a proving ground, and an income setting for every side.
+
+**Conquest**
+- A chain of battles across a galaxy of 12, 18 or 28 stars. Attack any star next to one you hold. Take every stronghold to win
+- You begin with one kind of factory, out of seven ways to start. Every star you win offers three technologies, and the one you take stays with you: new factories, artillery, titans, superweapons, faster or tougher units, lower prices, a computer ally
+- Five places for technology, so later on you have to choose what to give up
+- Two or three rivals with their own ways to fight. They get better the further you go, and strongholds have two defenders
+- Four difficulties, and an option that ends the conquest with the first lost battle
+- Leave a battle at any time and continue it later from the Conquest page
+
+**Proving ground**
+- Under Skirmish. Put any unit, titan, ship or building of any side anywhere, one, five or twenty at a time
+- Switch the thinking of the rivals, endless stores and the fog of war on and off, and take away what you select. Commanders cannot die there
+
+**Fog of war**
+- Three clear states: bright where you see, dim with a blue edge where only radar reaches, and dark everywhere else. Trees, mountains, water, clouds and buildings go dark with the ground, and the small map shows the same
+- A Panopticon no longer shows every planet at once. It sees 120 units of ground around itself and its radar reaches 200
+
+**Skirmish and multiplayer**
+- Every side has an income factor, from half to three times
+
 ## 33.0.1
 
 The flashing screen at high graphics settings.
