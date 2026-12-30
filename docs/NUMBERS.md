@@ -157,4 +157,4 @@ Metal supply × energy supply × energy supply. A Power plant makes 600 energy a
 | Abyss | 1 | 1800 | 2100 | 1000 | 30 | 2.4 |
 | Broadside | 1 | 3200 | 3000 | 250 | 52 | 2.2 |
 | Landshark | 1 | 1500 | 2000 | 600 | 36 | 2.2 |
-| Hive | 1 | 5200 | 5000 |  | 34 | 2.2 |
+| Hive | 1 | 5200 | 5000 |  | 50 | 2.2 |

@@ -1,5 +1,42 @@
 # Changelog
 
+## 30.0.0
+
+Every unit, weapon, building and control was checked against the original's data files, and what did not match was redone.
+
+**Factories and builders**
+- Advanced factories build the basic units again as well as their own
+- Any Advanced Fabricator can start any Tier 2 building. Advanced factories and titans belong to their own branch
+- The Commander no longer builds turrets, mortars, radar or land mines. Fabricators do
+- Orbital Fabricators build only what belongs in orbit, plus Mines, Geothermal plants, gates and three titans. Land mines come from Patches and Surgeons, sea mines from Naval Fabricators and Tenders
+- Basic Fabricators help factories at half speed
+- A factory pauses for a moment between two units
+- An upgrade needs a builder that stays with it
+- A site nobody works on starts to fall apart after 15 seconds, titans more slowly
+
+**Weapons**
+- Each weapon first goes for what it is made for
+- Heavy units and big guns take time to turn
+- The Orbital cannon was eight times too strong
+- Needlers and Halos shoot down missiles. Javelins and Broadsides reach orbit
+- Submarines are only hit by weapons made for it. Breakers carry torpedoes
+- Armed ships in orbit use energy for each shot
+- Missile silos build their missiles by themselves until you stop them. Interceptor silos hold three. A Bastion has one shot and refills it with metal
+- Hive drones and Pod lobber loads cost metal
+
+**Units and buildings**
+- Mules carry one unit, Motherships twelve
+- Scrappers, Breakers, Cragwalkers and Doomcarts walk through water, Ravagers and Bastions hover over it
+- Capturing takes longer the more health the target has, uses energy, and works on anything
+- Radar, jammers and gates stop when energy is short. Jammers hide units from radar, not from sight
+
+**Controls**
+- Ctrl and a click in a factory builds that one next, once
+- K switches radars and jammers off to save their energy
+
+**Computer players**
+- More builders and factories early on, better power, and they capture
+
 ## 29.0.0
 
 The whole war is rebuilt on one real scale: prices, build speed, health, damage, range, speed, sight and radar of every unit and building now fit together. It plays slower, bases take time, and Tier 2 is a real step.
