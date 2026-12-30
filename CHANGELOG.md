@@ -1,5 +1,15 @@
 # Changelog
 
+## 33.0.1
+
+The flashing screen at high graphics settings.
+
+- When the graphics card could not keep up, the game lowered the resolution right after drawing a frame, which showed one empty, black frame. The size now changes before a frame is drawn, and only inside the picture, so nothing goes black
+- The resolution settles instead of going up and down again and again
+- Shadows no longer tremble against the ground, shimmer while you move the camera, or swing round when it passes a pole
+- A single broken point of light can no longer blow up into a bright flash
+- The white flash of nukes and dying planets is much softer
+
 ## 33.0.0
 
 Your own keys, and many small comforts.
