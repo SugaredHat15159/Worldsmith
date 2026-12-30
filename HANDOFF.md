@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 29 December 2026, version 31.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 29 December 2026, version 32.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 31.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 31.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 32.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 32.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -31,6 +31,14 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
 
+## New in 32.0: stage 6, the last of the list
+- view.js `second(dt)`: draws `P2` into its own texture about 15 times a second by swapping `cam` and `C`, then copies it under `#pip`. ui.js `pipShow`, `pipCopy`, `pipSwap`, `pipPlace`
+- Pings: `Net.ping(w, p)`, ui.js `pinged`. Not part of the match state
+- Colours: `Sim.hues`, `S.T[i].col`, `Models.PAINT`, `View.paint`. Looks only
+- `act('all', 'land' | 'air' | 'sea' | 'orb' + 'near')`. Settings `keyv`, `zoomv`, `edge`
+- dev/photo/s6.py clicks through all of it
+- All six stages are done. Agree on a new list with Alex
+
 ## New in 31.0: stage 5, computer players
 - `groups(T, w, now, easy, y)`: groups in `S.T[T].gr`, `u.gi` marks a member. `peril` = known danger around a point, `pick` = best target it can beat, `me.bad` = places where a group was lost. `orbitGroups`: warships only attack with `f.ag`
 - Economy in `ai()`: `draw` (what everything would use), `poor`, `big2`, `idleS`, key sites, Commander builds power early, each idle factory picks from `bag`
@@ -46,7 +54,6 @@ Alex, 29 Dec: "look through all the pat files and find things you did wrogn and 
 - Silos: `b.hold`, `b.mi`, `ANTIM`, `ICPT`. Bastion `u.mi`. Drones and pods cost metal (`mt`)
 - Targets: `TR`, `traitOf`, `ORDER`, `PICKS`, `prefOf`, `findW`. `turn` = degrees a second. `UPGUN` reaches orbit, `netted`/`MISSILE` interception, `tp` can hit submarines, `wade` and `hov` cross water
 - `drawsE`/`usesE`/`litE` and `x.off`: energy use, command `energy`, K. `first` on `train` and `ship`: Ctrl and click, `q.once`
-- Still open: stage 6 (picture-in-picture, pings, more selection keys, camera speeds, team colours)
 - Different on purpose: Goliath's extra cannon, titan extras, Orbital factory builds Anchor, Cloud rig and Space mine, no Commander heavy shot, linked gates, all of Alex's own weapons
 
 ## New in 29.0: real scale balance, spacing, orbital flights
@@ -411,7 +418,6 @@ They are on the `dev-notes` branch in `dev/`, never on main. They expect the rep
 
 - Outposts and launch fuel are still paid at once, not streamed.
 - The computer rarely uses some things: Cloud rigs, Motherships, Starforge.
-- No picture-in-picture view. Left out to protect the frame rate.
 - A Dropship stays behind after its units leave. It does not travel with them.
 - No storage buildings, sea mines or deep-space radar, which PA has.
 
