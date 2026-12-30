@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 30 December 2026, version 34.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 30 December 2026, version 35.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 34.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 34.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 35.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 35.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,17 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 35.0: the interface, from a picture and a prompt of Alex
+Zones, and what draws them (all in ui.js, all in `ui()`; look in style.css under "the battle interface"):
+- Top left `#views` + `#inf` in `#tl`, objective `#goal` (folds: `goalShut`). Top middle `#res` (`flowBar`), `#mid` = `#why`, `#plan`, `#feed`. Top right `#worlds` (globes, `pinfoOpen` opens `#pinfo` = `planetCard` + `#orb`), `#strike`
+- Middle left: nothing may ever go there. Middle right `#orders`: `orderBar(h)`. `context()` still writes the panel as HTML, and `orderBar` takes its buttons out of it, so a new order is a button in `context()` plus an icon in `OI`. `CORE` gives the sequence, `TOOLS` = `tool` ('one' | 'row' | 'fill', key \\, action `tool`), `giving` says which one is lit
+- Bottom left `#ctx`: `picked1` (pictures only, the words are in `data-n`). Bottom right `#quick` (`#idle`, `#divs`), `#loc`. Bottom middle `#cmd`: only with `maker()`. Groups = `SEC.fac`, `SEC.def`, `SEC.metal` (Factory, Combat, Utility). `.cell.t1` / `.t2` tint the picture with `--t1` / `--t2`
+- The dock is only as large as its content: `rows` by the number of cards, Tier 2 starts its own row. Nothing selected = no dock, no order bar, no selection panel (Alex asked for this)
+- Units have no limits for players (`LOTS` = 3000 only protects the frame rate, as in the reference). Computer players stop at 500, easy ones at 200. `GROUND` lists what any Advanced Fabricator may start although it belongs to orbit
+- `tidy()` ends a mode when nobody selected can carry it out. Menu, Rivals, Statistics and History are only in the menu under Escape
+- `--acc` is the interface blue, `--team` the player's colour
+- dev/photo/h35t.py clicks through all of it, at any window size
 
 ## New in 34.0: conquest, proving ground, fog of war
 - game/campaign.js (`Conquest`): galaxy from a seed (`galaxy`), cards (`CARDS`), locked buildings (`LOCKED`), starts (`START`), `match` builds the config of a battle, `result` ends it. Saved under `ws-conquest`. A running battle carries `camp: { seed, i }` in its save. Pages in menu.js (`newWar`, `galaxy`), end of a battle in `Menu.battle`

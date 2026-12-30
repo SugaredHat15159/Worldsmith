@@ -9,12 +9,12 @@ async def main():
   async with async_playwright() as p:
     g=await Game(1600,900,"{res:1,shadow:0,model:1,ground:0,fx:.4,deco:.3,sky:1,bloom:0,anim:1}").open(p,seed=18,play=True,fog=False); m=g.pg.mouse; k=g.pg.keyboard
     await g.ev("(()=>{const S=Sim.S,h=S.T[0].home;WS.pause(true);for(const T of S.T)T.res.metal=900;PH.site(h,0,5);for(let i=0;i<4;i++)PH.u('tank',-8+i*2.4,-4);PH.u('buggy',-8,2);PH.u('fabcar',4,-2);PH.u('fabcar',4,3);const e=PH.u('tank',9,8,0,1);e.st=1e9;View.resync();window.ids=k=>S.U.filter(u=>u.o===0&&u.k===k).map(u=>u.id);window.U1=k=>S.U.find(u=>u.o===0&&u.k===k);window.xy=u=>{const p=View.unitScreen(u);return [p.x,p.y]};PH.cam(-1.57,1.15,46)})()"); await g.fr(4)
-    n=lambda:g.ev("document.querySelector('#ctx h2').textContent"); xy=lambda e:g.ev(f"xy({e})")
+    n=lambda:g.ev("(document.querySelector('#ctx h2')||{textContent:'(nothing)'}).textContent"); xy=lambda e:g.ev(f"xy({e})")
     a=await xy("Sim.S.U.filter(u=>u.o===0&&u.k==='tank')[0]"); b=await xy("Sim.S.U.filter(u=>u.o===0&&u.k==='tank')[2]")
     await m.click(*a); await g.fr(2,250); ck('click selects one',await n()=='Mauler',await n()); await k.down('Shift'); await m.click(*b); await g.fr(1,250); ck('shift adds','2 ' in await n(),await n()); await k.up('Shift'); await k.down('Alt'); await m.click(*b); await k.up('Alt'); await g.fr(1,250); ck('alt takes away',await n()=='Mauler',await n())
     ck('war plan is gone',not await g.ev("document.querySelector('#plan').textContent"))
-    t=await g.ev("document.querySelector('#ctx .row').textContent"); ck('stance buttons','Fire at will' in t and 'Hold position' in t,t)
-    await k.press('h'); await k.press('h'); await g.fr(1,250); await k.press('j'); await g.fr(1,250); t=await g.ev("document.querySelector('#ctx .row').textContent"); ck('stance keys','Hold fire' in t and 'Roam' in t,t); ck('stance reached the rules',await g.ev("Sim.S.U.some(u=>u.fs===2&&u.ms===2)"))
+    t=await g.ev("[...document.querySelectorAll('#orders .oi')].map(b=>b.getAttribute('aria-label')).join()"); ck('stance buttons','Fire at will' in t and 'Hold position' in t,t)
+    await k.press('h'); await k.press('h'); await g.fr(1,250); await k.press('j'); await g.fr(1,250); t=await g.ev("[...document.querySelectorAll('#orders .oi')].map(b=>b.getAttribute('aria-label')).join()"); ck('stance keys','Hold fire' in t and 'Roam' in t,t); ck('stance reached the rules',await g.ev("Sim.S.U.some(u=>u.fs===2&&u.ms===2)"))
     await k.press('h'); await k.press('j'); await k.press('j')
     await k.press('Control+a'); await g.fr(1,250); ck('Ctrl+A picks fighters only',(await n()).startswith('5 '),await n())
     await k.down('Control'); await m.click(1000,300,button='right'); await k.up('Control'); await g.fr(1,250); ck('ctrl right-click advances',await g.ev("ids('tank').every(i=>Sim.unit(i).ord&&Sim.unit(i).ord.am)")); 

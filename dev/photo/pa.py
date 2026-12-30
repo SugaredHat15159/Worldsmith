@@ -71,7 +71,7 @@ async def main():
     await g.ev("for(let i=0;i<400;i++)Sim.step(.05)"); await g.fr(2,120); ck('on board',await g.ev("(Sim.S.F.find(f=>f.k==='lander').cargo||{}).k==='bot'")); await g.shot('pa3',ui=True,frames=2)
     await k.press('u'); await g.fr(1); await clk((620,560)); ck('U and click sets it down',await g.ev("!!Sim.S.F.find(f=>f.k==='lander').put")); await g.ev("for(let i=0;i<600;i++)Sim.step(.05)"); await g.fr(2,120); ck('set down',await g.ev("!Sim.S.F.find(f=>f.k==='lander').cargo&&of('bot').length===4"))
     # cannon
-    await g.ev("WS.__b(UC)"); await g.fr(2,150); await g.shot('pa4',ui=True,frames=1); txt=await g.ev("document.querySelector('#hud').textContent"); ck('cannon panel','Fire 6 of 16' in txt); ck('cannon builds vehicles and bots',await g.ev("document.querySelectorAll('#cards .cell').length")>6)
+    await g.ev("WS.__b(UC)"); await g.fr(2,150); await g.shot('pa4',ui=True,frames=1); txt=await g.ev("document.querySelector('#hud').innerHTML"); ck('cannon panel','Fire 6 of 16' in txt); ck('cannon builds vehicles and bots',await g.ev("document.querySelectorAll('#cards .cell').length")>6)
     await g.pg.evaluate("document.querySelector('[data-a=volley]').click()"); await g.fr(1); await clk((560,600)); ck('fired',await g.ev("Sim.S.pods.length")==6)
     # camera
     d=await g.ev("Sim.S.W.map(w=>w.id).length"); await k.press('Control+Shift+Digit2'); w0=await g.ev("View.C.w"); await k.press(','); await g.fr(2); w1=await g.ev("View.C.w"); ck('comma goes to the next planet',w1!=w0 or d<2,(w0,w1)); await k.press('Backspace'); await g.fr(2); ck('Backspace goes back',await g.ev("View.C.w")==w0); await k.press(','); await g.fr(1); await k.press('Alt+Digit2'); await g.fr(1); ck('Alt+2 returns to the kept view',await g.ev("View.C.w")==w0)
