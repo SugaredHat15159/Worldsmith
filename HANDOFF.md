@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 31 December 2026, version 39.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 31 December 2026, version 40.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 39.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 39.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 40.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 40.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -36,10 +36,20 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 1. Scars: done in 37.0.0
 2. Broken planets: done in 38.0.0. Destroyed planets become rubble and metal fields to mine and fight over in orbit. New planet explosion in the same stage. Asteroids as bodies; like moons, they cannot carry a Planetary shield
 3. Last stand: done in 39.0.0. Waves on one planet, alone or with friends
-4. New campaign: one solar system that remembers everything. Damage stays, your base stays, your army comes with you, moving planets decide who can attack. Losing a battle loses that planet, the war goes on until the last one falls
-5. Living rivals: rivals with their own plans who fight each other, rebuild wrecks and throw moons; veterans; no tech cards, unlocks are taken from the enemy. Conquest is removed here, because he does not want a copy of the reference's galaxy campaign
+4. New campaign: done in 40.0.0. One system that remembers everything
+5. Obstacles (added by Alex on 31 December): ravines, cliffs and other ground that armies must go around. NEXT. `W.dig` (sparse height offsets) is the likely base; path finding, landing zones and the computer must know them
+6. Living rivals: rivals with their own plans who fight each other, rebuild wrecks and throw moons; veterans; no tech cards, unlocks are taken from the enemy. Conquest is removed here, because he does not want a copy of the reference's galaxy campaign
 
 Not answered by him yet: a match option where enough nukes crack a planet; orbital ships less deadly to Commanders.
+
+## New in 40.0.0: Campaign
+- `game/saga.js` (`Saga`): the war between the battles. Pure rules with their own dice, testable in node. State in localStorage `ws-saga`. `match(c)` makes the battle config, `result(c, side, min, keep)` takes the outcome in
+- `cfg.siege` in `Sim.create`: a battle on a remembered planet. `Sim.keep(T)` returns everything the campaign stores (terrain, metal, wrecks, buildings, garrison, ships). Titans are stored as `t0..t3`, because their kind holds the team number
+- `camp` in ui.js holds `{ saga: 1, seed, turn }` for campaign battles and `{ seed, i }` for Conquest
+- Numbers to tune: `REACH`, `CARRY` 50, `STAY` 80, `SKILL` (grow, peace, rest) and `FORT` in sim.js
+- Balance so far only with the computer playing both sides: first attacks went about half and half, wars take 4 to 16 battles
+- Player-facing name is Campaign. Conquest stays until Living rivals
+- Test helpers wrote: quick wars with odds, whole wars with real battles, and a screen script. They live in the work folder, not in the repo
 
 ## New in 39.0.0
 
