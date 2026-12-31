@@ -36,7 +36,7 @@ async def main():
     # spread
     await g.ev("WS.__u(ids('tank'))"); await g.fr(1); await drag((500,560),(1000,560),'right'); await g.shot('d2',ui=True,frames=1); await drop('right'); ck('right-drag spreads',await g.ev("new Set(Sim.S.U.filter(u=>u.k==='tank').map(u=>u.ord&&u.ord.tile)).size>=5"),await g.ev("JSON.stringify(Sim.S.U.filter(u=>u.k==='tank').map(u=>u.ord&&u.ord.tile))"))
     # patrol area and route
-    await k.press('p'); await drag((700,300),(800,420)); await g.shot('d3',ui=True,frames=1); await drop(); ck('patrol area',await g.ev("Sim.S.U.some(u=>u.k==='tank'&&u.pat&&u.pat.loop&&u.pat.pts.length>2)"),await g.ev("JSON.stringify(Sim.S.U.filter(u=>u.k==='tank').map(u=>u.pat&&u.pat.off))"))
+    await k.press('p'); await drag((700,300),(800,420)); await g.shot('d3',ui=True,frames=1); await drop(); ck("patrol area",await g.ev("Sim.S.U.some(u=>u.k==='tank'&&u.pat&&u.pat.z)"),await g.ev("JSON.stringify(Sim.S.U.filter(u=>u.k==='tank').map(u=>u.pat&&u.pat.off))"))
     await k.press('p'); await drag((400,300),(1000,320),mod='Shift',pts=[(500,280),(600,300),(700,360),(800,380),(900,340),(1000,320)]); await drop(); await k.up('Shift'); ck('patrol route by shift-drag',await g.ev("Sim.S.U.some(u=>u.k==='tank'&&u.pat&&u.pat.pts.length>=3&&!u.pat.loop)"),await g.ev("JSON.stringify(Sim.S.U.find(u=>u.k==='tank').pat)"))
     # circle help
     await g.ev("WS.__u(ids('fabcar'))"); await k.press('i'); await drag((800,450),(1100,450)); await drop(); ck('circle assists',await g.ev("Sim.S.U.find(u=>u.k==='fabcar').cq.length>0"))

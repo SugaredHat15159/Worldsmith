@@ -1,0 +1,1 @@
+const {WebSocketServer,createWebSocketStream}=require('ws'),A=require('aedes'),a=A.Aedes?new A.Aedes():A();const h=require('http').createServer();new WebSocketServer({server:h,handleProtocols:()=>'mqtt'}).on('connection',w=>a.handle(createWebSocketStream(w)));a.on('publish',(p,c)=>c&&console.log(p.topic,p.payload.length));h.listen(+process.argv[2]||9001,()=>console.log('up'));

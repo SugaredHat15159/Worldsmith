@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 30 December 2026, version 35.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 30 December 2026, version 36.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 35.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 35.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 36.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 36.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,15 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## New in 36.0.0
+
+- `net.js`: rooms. `openRoom(code)` listens on three public MQTT relays over WebSocket (`RELAYS`, or `localStorage['ws-relay']` for tests), topic and AES-GCM key come from the code by PBKDF2. A guest knocks (`enterRoom`), the host answers with an offer, the guest with an answer. The long codes (`invite`, `join`) still work without a relay
+- `seats`: team -> `{pid, name, here}`; `pid` is `localStorage['ws-pid']`. `admit(link, team)` seats somebody in a running match: runs `back` for everyone, then sends the packed state (`big`, message `z`). `give(team)` hands a side to the computer, `bye()` says goodbye, `restore(mp)` continues a saved match
+- `ui.js`: `netPlay()`, `netDraw()` (panel `#net`), `resumeHost`, `resumeNet`, saves `ws-mp` (host) and `ws-room` (guest)
+- `sim.js`: commands `back` and `roam`; `rove()` and `pat.z` are roaming patrols (`z.all` = whole planet); `SITE`/`HUNG` are stations built in place; ground fire of ships uses `gt` (own target), `ga` (ordered target), `gr`, `gcd`, `both`; `barred()` blocks portals under a rival's shield
+- `view.js`: pods land upright (`sit`, `husks`), `course()` has a straight last part. `ui.js`: `chosen()`, `brackets()`, `boxHits()`, `unitAt()`
+- Tests: `mp36.py` needs a local broker (`npm i aedes ws`, see `dev/broker.js`). The public relays were never reached from the build machine
 
 ## New in 35.0: the interface, from a picture and a prompt of Alex
 Zones, and what draws them (all in ui.js, all in `ui()`; look in style.css under "the battle interface"):
