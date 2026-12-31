@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 31 December 2026, version 37.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 31 December 2026, version 38.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 37.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 37.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 38.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 38.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -34,12 +34,21 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 ## The plan Alex approved on 30 December (one release per stage)
 
 1. Scars: done in 37.0.0
-2. Broken planets: destroyed planets become rubble and metal fields to mine and fight over in orbit. New planet explosion in the same stage. Asteroids as bodies; like moons, they cannot carry a Planetary shield
+2. Broken planets: done in 38.0.0. Destroyed planets become rubble and metal fields to mine and fight over in orbit. New planet explosion in the same stage. Asteroids as bodies; like moons, they cannot carry a Planetary shield
 3. Last stand: waves on one planet, alone or with friends
 4. New campaign: one solar system that remembers everything. Damage stays, your base stays, your army comes with you, moving planets decide who can attack. Losing a battle loses that planet, the war goes on until the last one falls
 5. Living rivals: rivals with their own plans who fight each other, rebuild wrecks and throw moons; veterans; no tech cards, unlocks are taken from the enemy. Conquest is removed here, because he does not want a copy of the reference's galaxy campaign
 
 Not answered by him yet: a match option where enough nukes crack a planet; orbital ships less deadly to Commanders.
+
+## New in 38.0.0
+
+- `sim.js`: `doom` calls `wreck(W)`: `W.kind = 'rubble'`, `W.rub`, `W.was` (old kind), `W.back` (when it opens, `WRECK` = 45 s), new arrays, `ore` marks the pieces of the core. `wreckage()` opens it and emits `field`. A thrown moon and an asteroid leave nothing. Station `osift` (site) -> `sift` (F), 28 metal, on `ore` tiles only, `snap` finds the nearest. Radar is ignored in rubble (`vision`, `spotShips`)
+- Asteroids: `rocks()` adds two worlds at the end of `S.W` (`ast`, `moon`), `lumps()` shapes them through `W.dig`. `needEng(w)` = 1 for asteroids, 2 for moons. `smash` takes a `tile`, and an asteroid ends in `crash` with `AST.r` instead of `doom`. The seed is put back after them, so maps are the same as before. `cfg.rocks: false` leaves them out
+- `watch()` skips empty planets
+- `view.js`: `wreckField` (rubble, all tumbling in the shader), `slabs` (crust in pieces), `explode` -> `breaks` -> `breakUp2` -> `breaking(dt)`; `ballR` puts the camera on the orbit above rubble
+- `ui.js`: `thrown`, mode `hurl`, `deposit` includes `osift`
+- Checks: dev/photo/t38.py clicks through it, b38.py and e38.py photograph the explosion and the impact. `mp36.py` carries localStorage across pages itself: headless Chrome sometimes drops all of it when a heavy page closes (a marker key vanished too, and 37.0.0 showed the same)
 
 ## New in 37.0.0
 
