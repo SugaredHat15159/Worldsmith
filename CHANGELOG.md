@@ -1,5 +1,35 @@
 # Changelog
 
+## 37.0.0
+
+Stage 1 of the new plan: scars. What happens in a match now stays on the map.
+
+**Craters**
+- New superweapon, the Asteroid beacon. It charges for 4 minutes, then brings an asteroid down on any planet after a 30 second warning
+- Everything in the red circle is destroyed, whoever it belongs to. The wider circle takes damage
+- The crater stays for the whole match. Its rim is a wall with three gaps, and there is new metal at the bottom
+- A Planetary shield breaks the asteroid apart, but goes down
+
+**Titan wrecks**
+- A fallen titan stays where it lies. Strip it for metal, or rebuild it for your own side with an Advanced Fabricator: press R and click it. Half of it is still good, so you pay the other half
+- Fabricators on patrol leave titan wrecks alone, so you decide what happens to them
+
+**Your Commander**
+- A red warning at the top when it is under attack, with its health, what is hitting it and a button that takes you there. It also warns you before a nuke or an asteroid lands on it
+- The defeat screen lists what killed it: the weapon, whose it was, how much damage and when
+
+**Selecting**
+- What you pick is marked at once: the brackets snap in, flash green and show the name
+- Things in orbit have a round mark and a line down to the ground. Everything else has square brackets
+- The label at the pointer says In orbit, Air, Sea, Ground or Building before you click
+
+**Moons**
+- A thrown moon follows an orbit round the sun, takes a last turn round its target and spirals in. The system view shows its path
+- Moons cannot carry a Planetary shield, so Planet engines and Starforge pylons can always be attacked
+
+**Menus**
+- The main menu is down to Singleplayer, Multiplayer, Commander and Settings. Skirmish, Conquest and Load game are tabs in Singleplayer, Controls is a tab in Settings, and the Field manual is a tab in Commander
+
 ## 36.0.0
 
 Multiplayer that survives a lost connection, patrols that work by themselves, and a big round on orbit.

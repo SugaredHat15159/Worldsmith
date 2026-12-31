@@ -92,6 +92,7 @@ Metal supply × energy supply × energy supply. A Power plant makes 600 energy a
 | Deep radar | 2 | 2400 | 1500 | 1.62 | 1.08 |
 | Interceptor silo | 2 | 12000 | 3500 | 1.85 | 1.03 |
 | Drop cannon | 2 | 5600 | 18000 | 2.43 | 1.35 |
+| Asteroid beacon | 2 | 34000 | 8000 | 2.43 | 1.3 |
 | Meteor caller | 2 | 22000 | 7000 | 2.34 | 1.26 |
 | Gravity well | 2 | 16000 | 6000 | 2.25 | 1.26 |
 | Stasis engine | 2 | 14000 | 6000 | 2.25 | 1.26 |
