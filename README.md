@@ -16,11 +16,14 @@ Windows may show "Windows protected your PC" because the game is not signed. Cli
 ## Multiplayer
 
 1. Everyone needs the same version. It is shown in the main menu.
-2. The host opens **Multiplayer > Host**, clicks **Create invite code** and sends the code to one friend.
-3. The friend opens **Multiplayer > Join**, pastes it, clicks **Create reply code** and sends that back.
-4. The host pastes the reply code and clicks **Connect**. Repeat for each friend, up to three.
+2. The host opens **Multiplayer > Host** and sends the short room code, for example `ABCD-EF23`, to everyone. One code works for all.
+3. Friends open **Multiplayer > Join** and type it in.
 
-An invite code contains your internet address, so only send it to people you trust.
+**Somebody dropped out?** The match waits half a minute, then the computer plays for them. Their game tries to get back in by itself. They can also press **Rejoin** on the Multiplayer page, today or days later. The host finds the code again under **Escape > Players**, and can give a side the computer plays to somebody new.
+
+**The host has to leave?** The match is saved on the host's computer. **Multiplayer > Host again** opens it under the same room code, and everyone gets their own side back.
+
+The room code works through free public message services (EMQX, HiveMQ and Mosquitto). They only pass on the connection details, encrypted with the code. The match itself runs directly between your computers. If the services are down or blocked, open **Use a long invite code** in the lobby and swap two codes in any chat app instead. A long code contains your internet address, so only send it to people you trust.
 
 **It will not connect?** Some routers and most phone hotspots block direct connections. Install [Tailscale](https://tailscale.com) or a similar private network tool on both computers, join the same network, and make new codes.
 

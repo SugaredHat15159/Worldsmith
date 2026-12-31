@@ -1,5 +1,45 @@
 # Changelog
 
+## 36.0.0
+
+Multiplayer that survives a lost connection, patrols that work by themselves, and a big round on orbit.
+
+**Multiplayer**
+- One short room code, like ABCD-EF23, for everyone. No more long codes back and forth. They are still there for when the invite service is down
+- Somebody drops out: the match waits 30 seconds, then the computer plays for them. You can wait longer or play on at once. Their game tries to get back in by itself, and they return to their own side as it stands
+- Whoever left can press Rejoin on the Multiplayer page. The code and everyone's state are under Escape, Players
+- Somebody new can take over a side the computer plays. The host picks which
+- The host's computer saves the match every minute, and when the host leaves. Host again opens it under the same code, and everyone gets their side back
+- If the host is gone you can wait, play on alone or leave
+
+**Patrol**
+- Drag an area with P: units roam it at random, each on its own. Fighters fight what they meet and nearby ones come to help. Fabricators join any building, repair or wreck in the circle
+- Shift+P patrols the whole planet, or the whole orbit with ships selected
+- A factory can be given an area as well. Shift and drag still draws a route
+
+**Orbit**
+- Ships that can hit the ground now shoot at units and aircraft too, not only at buildings, and while they move. A target you give is followed. Each has its own range and rhythm
+- The Sovereign and the Anchor station fire at ships and at the ground at the same time
+- Anchor stations, Cloud rigs and Space mines are built in place by an Orbital Fabricator and never move. The Orbital factory no longer makes them
+- The Daystar costs 30,000 metal like every titan. By mistake it cost 2,600
+- The Daystar keeps its portal open while it moves about a planet. It closes only on the way between planets
+- Orbital Fabricators cannot build Planet engines any more. Nothing in orbit moves planets
+
+**Planetary shield**
+- One on each planet, whoever raises it first. Other sites are called off and paid back
+- Stops nukes, bombardment, beams and enemy portals. Troops on Dropships and in pods come through
+- Holds 9,000 damage, up from 7,000
+
+**Landing**
+- Pods swing in high, turn over and come straight down on their engines. The empty pod stands for a moment, then folds away
+- Dropships lower their unit to the ground instead of making it appear there
+- Ships leave and arrive at the height they orbit at, without a jump at the end
+
+**Selecting**
+- Corner brackets mark what you selected, at every distance
+- The thing under the pointer is marked before you click, and it is exactly what the click takes
+- While you drag a box, everything it would take is marked, with a count of each kind
+
 ## 35.0.0
 
 A new interface in blue slate, for the match and for every menu.
