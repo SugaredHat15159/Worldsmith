@@ -1,5 +1,31 @@
 # Changelog
 
+## 40.0.0
+
+Stage 4: the new campaign. One solar system that remembers everything.
+
+**What stays**
+- A planet you come back to is the way you left it: your base, your soldiers, your ships, the craters and the wrecks
+- A planet that breaks apart in a battle is gone for the rest of the campaign, and its wreck pays you metal
+- Your army travels with your Commander and lands around it. It holds up to 50 machines, and whoever survives stays with you
+
+**Planets that move**
+- Every turn the planets move along their orbits. What is close enough can be reached, so who can attack whom keeps changing
+- The map shows how far your army can go now and where every planet will be next turn
+- The longer nobody fights, the further everyone can go, so a war never gets stuck
+
+**Your turn**
+- Attack, claim a free planet, move your army or wait. Recruit machines and fortify planets with the metal your planets pay
+- Click a kind of unit to leave it behind as a garrison
+
+**Your rivals**
+- Up to three. They settle, arm themselves, fight each other and come for you
+- When you are attacked, defend the planet yourself, leave it to its garrison (you see the chance) or give it up. Your army helps if it is in reach
+- Losing a battle costs you that planet and the army there, not the war. It ends when one side has no planet left
+
+**Where to find it**
+- Singleplayer, Campaign. Choose the size of the system and the difficulty. Conquest is still there for now
+
 ## 39.0.0
 
 Stage 3: Last stand. A new way to play, alone or with friends.
