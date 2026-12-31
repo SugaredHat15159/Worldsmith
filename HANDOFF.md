@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 31 December 2026, version 38.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 31 December 2026, version 39.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 38.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 38.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 39.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 39.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -35,11 +35,20 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 
 1. Scars: done in 37.0.0
 2. Broken planets: done in 38.0.0. Destroyed planets become rubble and metal fields to mine and fight over in orbit. New planet explosion in the same stage. Asteroids as bodies; like moons, they cannot carry a Planetary shield
-3. Last stand: waves on one planet, alone or with friends
+3. Last stand: done in 39.0.0. Waves on one planet, alone or with friends
 4. New campaign: one solar system that remembers everything. Damage stays, your base stays, your army comes with you, moving planets decide who can attack. Losing a battle loses that planet, the war goes on until the last one falls
 5. Living rivals: rivals with their own plans who fight each other, rebuild wrecks and throw moons; veterans; no tech cards, unlocks are taken from the enemy. Conquest is removed here, because he does not want a copy of the reference's galaxy campaign
 
 Not answered by him yet: a match option where enough nukes crack a planet; orbital ships less deadly to Commanders.
+
+## New in 39.0.0
+
+- `Sim.create({ stand: { skill, goal, kind } })`. The attackers are an extra team with `horde: 1` (not `raid`, that is an old timer): no Commander, base or economy. `S.st` = state (`n`, `next`, `plan`, `q`, `clear`, `think`). `standstep` runs twice a second from `warstep`, `wavePlan` decides what comes and where, `raidBrain` moves them, command `wave` calls the next one early. Pods with `sky: 1` come straight from orbit
+- Up to 4 players plus the attackers, so 5 teams. Red (colour 1) belongs to the attackers: `standCols`
+- `menu.js`: page `stand`, `standRules`, `standCfg`, `stood` (best results in `ws-stand`); lobby choice `conf.game`
+- `ui.js`: `waveBox` in the panel `#goal`, rings on ground and map
+- Balance, computer as the only defender: Normal holds past wave 20, Hard falls at 11, Brutal at 9
+- Checks: dev/photo/t39.py, dev/mp39g.py
 
 ## New in 38.0.0
 
