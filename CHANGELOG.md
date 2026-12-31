@@ -1,5 +1,24 @@
 # Changelog
 
+## 41.0.0
+
+Stage 5: obstacles. The ground now has places armies must go around.
+
+**On the ground**
+- Ravines: nothing on the ground gets across, but everyone can see and shoot over them
+- Cliffs: they stop units, sight and straight shots. Artillery, missiles and aircraft get past them
+- Lone rocks: units go round them, and they stop straight shots
+- Every ravine and cliff has gaps, which are good places to hold. Units find their own way round
+
+**Fair maps**
+- No land is ever cut off, starting places stay open, and metal in the way moves to the nearest free ground
+- Computer players use the gaps too
+- An asteroid impact fills ravines and breaks cliffs, and the campaign remembers it
+
+**Choose how much**
+- None, Some or Many, in skirmish and multiplayer. Campaign and Last stand always have some
+- A map number gives the same planets as before
+
 ## 40.0.0
 
 Stage 4: the new campaign. One solar system that remembers everything.

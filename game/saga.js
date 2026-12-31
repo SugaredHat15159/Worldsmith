@@ -89,7 +89,7 @@ const Saga = (() => {
   // ---------- the battle as a match, and what comes back from it
   function match(c, me = {}) {
     const b = c.bat, q = c.pl[b.p], st = q.st || {}, R = rival(c, b.by), K = SKILL[c.skill], holder = b.kind === 'attack' ? 1 : 0, bare = l => l.map(u => [u[1], u[2]]);
-    return { seed: (c.seed % 1e6) * 100 + b.p * 7 + 3, system: 'haven', mode: 'war', start: 'same', fog: true, succ: false, flee: false, cities: false, stores: 'standard', pace: 'normal', diplomacy: false,
+    return { seed: (c.seed % 1e6) * 100 + b.p * 7 + 3, system: 'haven', mode: 'war', start: 'same', fog: true, succ: false, flee: false, cities: false, stores: 'standard', pace: 'normal', diplomacy: false, rough: 'some',
       teams: [{ human: true, name: me.name, look: me.look, brief: me.brief, col: me.col, side: 0 }, { name: R.name, level: K.lv[c.turn > 10 ? 1 : 0], style: R.style, side: 1, col: R.paint }],
       siege: { world: { name: q.name, kind: q.kind, land: q.land, hue: q.hue, moon: q.moon || undefined }, holder, base: st.base, saved: st.saved, bld: st.bld, gar: [...(st.gar || []), ...(holder ? b.foe : [])], fleet: st.fleet, fort: q.fort, army: holder ? [bare(b.army), []] : [bare(b.army), bare(b.foe)] } };
   }
