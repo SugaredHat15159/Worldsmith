@@ -1,5 +1,28 @@
 # Changelog
 
+## 38.0.0
+
+Stage 2: broken planets. A destroyed planet is no longer the end of it.
+
+**Debris fields**
+- 45 seconds after a planet breaks apart, its wreck is open to ships: a glowing core, drifting pieces of crust, and lumps of metal in orbit. Its moons stay with it
+- New station, the Debris harvester. An Orbital Fabricator builds it on a lump of the core. Each lump holds one, and each harvester makes 28 metal a second
+- Nothing can land there, so the only fight is between ships. Radar does not work in the rubble, so you only see what is close to yours
+- Computer players come to mine it too
+
+**Asteroids**
+- Every system has two asteroids: small, lumpy and full of metal
+- One Planet engine is enough to throw one. You pick the exact spot. The planet survives, with a crater even bigger than the one from an Asteroid beacon
+- Like moons, asteroids cannot carry a Planetary shield. Losing the engine in the first half of the flight makes it miss, and a shield over the target breaks it apart
+
+**The end of a planet**
+- A new explosion in stages. First the crust splits and fire bursts out of the cracks. Then the planet goes off, whole slabs of crust tumble away, and the debris field grows out of the fire
+- The camera shows it when you are at that planet, also when it dies to a Starforge or a Doomspike
+
+**Fixed**
+- An Orbital Fabricator on its own at a planet could not start anything from the build menu
+- What happens on busy planets is noticed sooner, because empty planets are no longer checked
+
 ## 37.0.0
 
 Stage 1 of the new plan: scars. What happens in a match now stays on the map.

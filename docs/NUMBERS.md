@@ -100,6 +100,7 @@ Metal supply × energy supply × energy supply. A Power plant makes 600 energy a
 | Doomspike | 2 | 80000 | 15000 | 4.5 | 2.07 |
 | Anchor station | 2 | 1500 | 2000 | 3.2 | 1 |
 | Cloud rig | 2 | 4000 | 3000 | 3.6 | 1 |
+| Debris harvester | 2 | 1100 | 1200 | 2.6 | 1 |
 | Space mine | 2 | 300 | 80 | 0.9 | 1 |
 
 ## Units
