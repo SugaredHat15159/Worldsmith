@@ -1,5 +1,22 @@
 # Changelog
 
+## 39.0.0
+
+Stage 3: Last stand. A new way to play, alone or with friends.
+
+**Last stand**
+- One planet, and machines that come down from orbit in waves. Everyone fights on the same side
+- 32 seconds before a wave lands you see what kind it is and where it comes down, as red circles on the ground and on the map
+- Every wave is stronger. Every third comes by air, every seventh shoots from far away, and from wave 10 on every fifth brings titans
+- A beaten wave pays metal. If you do not want to wait, call the next one early and get metal for the time you saved
+- Choose the difficulty, the kind of planet and 10 waves, 20 waves or endless. The game remembers your best result, separately for playing alone and with friends
+- Alone, you can take up to three computer allies along. Waves grow with the number of players
+- If your Commander falls you are out, but the match goes on while a friend still stands
+
+**Where to find it**
+- Singleplayer has a new tab, Last stand
+- In a multiplayer lobby, the host chooses between Battle and Last stand. Room codes, rejoining and saved matches work the same way
+
 ## 38.0.0
 
 Stage 2: broken planets. A destroyed planet is no longer the end of it.
