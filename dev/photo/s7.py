@@ -10,7 +10,7 @@ async def main():
     W,H=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (1600,900)
     g=await Game(W,H,"{res:1,shadow:0,model:1,ground:1,fx:.6,deco:.5,sky:1,bloom:0,anim:1}").open(p,seed=18,play=False,fog=True); k=g.pg.keyboard; m=g.pg.mouse; pg=g.pg
     L=lambda i:g.ev(f"document.querySelector('[data-a=rebind][data-v={i}]').textContent"); M=lambda:g.ev("document.querySelector('#keymsg').textContent")
-    await pg.click('#menu [data-v=keys]'); ck('controls page',await g.ev("document.querySelectorAll('[data-a=rebind]').length")>55); await pg.screenshot(path='/tmp/ph/raw/s7a.png')
+    await pg.click('#menu [data-v=settings]'); await pg.click('.subnav [data-v=keys]'); ck('controls page',await g.ev("document.querySelectorAll('[data-a=rebind]').length")>55); await pg.screenshot(path='/tmp/ph/raw/s7a.png')
     await pg.click('[data-a=rebind][data-v=stop]'); ck('waits',await L('stop')=='Press a key'); await k.press('x'); ck('changed',await L('stop')=='X',await M())
     await pg.click('[data-a=rebind][data-v=attack]'); await k.press('m'); ck('takes a key from another',await L('attack')=='M' and await L('move')=='None','“Move”' in await M() and await M())
     await pg.click('[data-a=rebind][data-v=move]'); await k.press('Escape'); ck('escape leaves it',await L('move')=='None' and await g.ev("!!document.querySelector('#keymsg')"))

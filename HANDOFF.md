@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 30 December 2026, version 36.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 31 December 2026, version 37.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 36.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 36.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 37.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 37.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -30,6 +30,24 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 - Early versions: "clunky" and "boring", "the gameplay is just not it".
 - 8.1: "extremely laggy". 9.0 fixed the main causes, but he has not said yet whether it runs well on his PC.
 - After 9.0: "this isn't really getting what I want". That led to the PA mod. He still wants to keep making Worldsmith, but has not said what exactly was missing. Ask him that first.
+
+## The plan Alex approved on 30 December (one release per stage)
+
+1. Scars: done in 37.0.0
+2. Broken planets: destroyed planets become rubble and metal fields to mine and fight over in orbit. New planet explosion in the same stage. Asteroids as bodies; like moons, they cannot carry a Planetary shield
+3. Last stand: waves on one planet, alone or with friends
+4. New campaign: one solar system that remembers everything. Damage stays, your base stays, your army comes with you, moving planets decide who can attack. Losing a battle loses that planet, the war goes on until the last one falls
+5. Living rivals: rivals with their own plans who fight each other, rebuild wrecks and throw moons; veterans; no tech cards, unlocks are taken from the enemy. Conquest is removed here, because he does not want a copy of the reference's galaxy campaign
+
+Not answered by him yet: a match option where enough nukes crack a planet; orbital ships less deadly to Commanders.
+
+## New in 37.0.0
+
+- `sim.js`: `W.dig` (tile -> height offset, used by `ground()`), `W.crat` (list of craters), `crash()`, `dig()`, building `rock` (Asteroid beacon). `cause`, `via`, `note` fill `S.T[i].cm.log`, the last 10 hits on a Commander. Titan hulks are entries in `S.X` with `hk` (building) and `uk` (unit); command `revive`. `fallAt(w, k)` is the path of a thrown moon, `k` from 0 to 1. `dome` is refused on moons
+- `view.js`: `regrow(i)` rebuilds one planet when its craters change, `rocks1`, `hulk`, the dashed path in `transfers`
+- `ui.js`: `layerOf`, `overlay`, `inOrbit`, `halo`, `popK`/`popT` (selection), `cmdAlarm` (panel `#alarm`), `hitName`, `hitBy`, `report` (end screen), `hulkAt`
+- `menu.js`: `GROUPS` puts pages under Singleplayer, Commander and Settings; tabs are `.subnav`
+- He confirmed on his own PC that the black flashing is gone
 
 ## New in 36.0.0
 
@@ -57,7 +75,6 @@ Zones, and what draws them (all in ui.js, all in `ui()`; look in style.css under
 - Proving ground: `sandbox: true` in the config, `S.sand`, `S.calm`, `S.free`, command `sand` (`put`, `del`, `free`, `calm`, `fog`). Panel: `sandDraw` in ui.js
 - Fog of war: `paintFog`, `shrouded` in view.js. One shell around the planet multiplies what is below it, from a 256 x 128 map (red sight, green radar). The old `aF` attribute on the ground is no longer used
 - 33.0.1: the black flash. `adapt` only sets `fit`; `draw` resizes at its start. Never resize a canvas after drawing to it. With glow on, only the inner target changes size. The shadow map is redrawn every other frame, and in between its matrix follows the planet
-- Not confirmed on a real graphics card yet: ask Alex whether the flashing is gone
 - dev/photo/cq.py plays through conquest and proving ground, fog.py shows the three states, fl.py measures brightness frame by frame
 
 ## New in 33.0: own keys and comforts from the reference
