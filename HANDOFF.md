@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 31 December 2026, version 42.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 1 January 2027, version 43.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 42.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 42.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 43.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 43.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -41,6 +41,20 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 6. Living rivals: done in 42.0.0. This was the last stage of the plan. Ask him what comes next
 
 Not answered by him yet: a match option where enough nukes crack a planet; orbital ships less deadly to Commanders.
+
+## The second plan, chosen by Alex on 31 December (one release per stage)
+1. Falling ships: done in 43.0.0, with nukes breaking planets as a setting (off by default)
+2. Dangerous planets (NEXT): eruptions, acid storms, breaking ice, with a switch to turn them off, because he is not sure how much he wants them to affect a match. In the same stage a terraforming device with specific rules
+3. Derelict titan (skirmish and multiplayer) and aces (campaign)
+4. Moving your own planets to another orbit (campaign)
+5. Campaign with a friend
+Bridges over ravines: he does not want them
+
+## New in 43.0.0: Falling ships
+- `tumble` is called from `sink` and puts a wreck into `S.hulls`. `hulls(dt)` moves it, lets every Orbital cannon in range shoot (`b.hc` is its own timer), asks the shield (`absorb`) and does the damage. `WRECKS` holds the three sizes, `shed` leaves the metal
+- `S.crack` is the nuke setting (`cfg.crack`). `weaken` counts `W.nk`, `toughness` says how many a planet takes, `W.brk` is the moment it breaks
+- Small ships (less than 350 health or 1,000 metal) burn up
+- Screen check `t43.py` takes about seven minutes on the slow test machine
 
 ## New in 42.0.0: Living rivals
 - Campaign only. `S.lore` is set when a side in a siege match has `know` (list of groups). `LORE` in sim.js holds the groups, `lockOf` turns them into `T.lock`, `grasp` unlocks in the middle of a battle, `stands` notes what a falling side still had. `keep().lore[T]` is what each side learned
