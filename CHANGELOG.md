@@ -1,5 +1,30 @@
 # Changelog
 
+## 45.0.0
+
+A dead titan to fight over, soldiers with names, and a Terraformer that goes anywhere.
+
+**The dead titan**
+- About eight minutes into a skirmish or a multiplayer match a dead titan drifts into the system. Everyone sees it two minutes before it comes down
+- It lands between the players, or on a planet nobody lives on. A gold circle marks the spot, and what stands in it is crushed
+- Rebuild it with Advanced Fabricators for half the price, or strip it for metal. If the site is destroyed, the wreck lies there again
+- Computer players go for it too. A switch before the match turns it off
+
+**Aces, in the campaign**
+- A unit that earns its third chevron gets a name, which you see next to it in battle
+- The campaign lists your aces, where they are and how many battles they won, and remembers the ones who fell
+- Aces always come along first when your army is too large to take everyone
+
+**Terraformer**
+- You now pick what the planet should become: frozen, temperate, jungle, ocean, water world, desert, iron, volcanic or toxic
+- It passes through the kinds in between, three minutes each. The step to or from a water world takes six
+- A water world drowns every ground unit and building that cannot float. The choice shows how much you would lose
+- Turning a planet back brings its old land back, and water worlds can get land
+
+**Fixed**
+- Any Advanced Fabricator can rebuild a wrecked titan. Before, one of the wrong kind started the work and then could not go on, and the wreck was lost
+- Units aboard a transport at the end of a campaign battle are no longer lost
+
 ## 44.0.0
 
 Dangerous planets, and a device that changes them.

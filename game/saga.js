@@ -19,7 +19,7 @@ const Saga = (() => {
     const bag = [], kinds = Rules.STAND.kind, lands = ['continents', 'ridges', 'highlands', 'craters', 'continents']; while (bag.length < n) { const l = [...kinds]; while (l.length) bag.push(l.splice(Math.floor(r() * l.length), 1)[0]); }
     const pl = Array.from({ length: n }, (_, i) => ({ name: names[i], kind: bag[i], land: lands[Math.floor(r() * lands.length)], hue: +((r() - .5) * .07).toFixed(3), moon: r() < .45 ? names[n + i] : '', orb: +(24 + 64 * i / (n - 1)).toFixed(1), ang: +(r() * 6.283).toFixed(3), own: -1, fort: 0, st: null }));
     // you start in the middle, the rivals as far from you and from each other as the orbits allow
-    const homes = [Math.floor(n / 2)], left = pl.map((_, i) => i).filter(i => i !== homes[0]); const c = { v: 2, danger, tech: [], moon: null, seed: seed >>> 0, size, skill, turn: 1, last: 1, calm: 0, at: homes[0], metal: 4000, pl, rv: [], raid: null, bat: null, stay: [], log: [], won: 0, lost: 0, min: 0, over: 0 };
+    const homes = [Math.floor(n / 2)], left = pl.map((_, i) => i).filter(i => i !== homes[0]); const c = { v: 2, danger, tech: [], moon: null, aces: [], fallen: [], seed: seed >>> 0, size, skill, turn: 1, last: 1, calm: 0, at: homes[0], metal: 4000, pl, rv: [], raid: null, bat: null, stay: [], log: [], won: 0, lost: 0, min: 0, over: 0 };
     for (let k = 0; k < nr; k++) { left.sort((a, b) => Math.min(...homes.map(h => Math.abs(b - h))) - Math.min(...homes.map(h => Math.abs(a - h))) || a - b); homes.push(left.shift()); c.rv.push({ k, pow: 2600 * SKILL[skill].grow, tech: nr === 1 ? ['veh2', 'art', 'ironclad', 'bot2'] : [...RIVALS[k].know], plan: null, mad: -1 }); }
     pl[homes[0]].own = 0; pl[homes[0]].fort = 18; pl[homes[0]].st = { bld: [], gar: gang({ bot: 8, tank: 6, mender: 3, flak: 2 }), fleet: [], saved: null, base: null };
     c.rv.forEach((_, k) => { const p = pl[homes[k + 1]]; p.own = k + 1; p.fort = 20; });
@@ -48,8 +48,8 @@ const Saga = (() => {
   function troop(budget, turn, r, know = ALL) { const pool = [['bot', 1], ['tank', 1], ['flak', 1], ['gren', 1], ['tesla', 2], ['aabot', 2], ['heavy', 4], ['arty', 4], ['brute', 5], ['bomber', 5], ['flak2', 7], ['ram', 8], ['tacbot', 9], ['fight2', 9]].filter(x => x[1] <= turn && (!NEED[x[0]] || know.includes(NEED[x[0]]))).map(x => x[0]), pick = []; for (let i = 0; i < 5 && pool.length; i++) pick.push(pool.splice(Math.floor(r() * pool.length), 1)[0]); const l = []; for (let i = 0; i < 80 && budget > 0; i++) { const k = pick[i % pick.length]; l.push(r() < Math.min(.5, turn * .025) ? [0, k, 1, null, 1 + Math.floor(r() * Math.min(3, turn / 6))] : [0, k, 1]); budget -= price(k); } return l; }
 
   // ---------- your army is what stands with your Commander. Ships of the sea stay, and so does every kind you leave behind
-  const sea = k => !!(Rules.U[k] && Rules.U[k].sea), army = c => { const p = c.pl[c.at]; return p.st ? p.st.gar.filter(u => !sea(u[1]) && !c.stay.includes(u[1])).sort((a, b) => price(b[1]) - price(a[1])).slice(0, CARRY) : []; };
-  const trip = u => u[4] ? [0, u[1], u[2], null, u[4]] : [0, u[1], u[2]];
+  const sea = k => !!(Rules.U[k] && Rules.U[k].sea), army = c => { const p = c.pl[c.at]; return p.st ? p.st.gar.filter(u => !sea(u[1]) && !c.stay.includes(u[1])).sort((a, b) => !!b[5] - !!a[5] || price(b[1]) - price(a[1])).slice(0, CARRY) : []; };
+  const trip = u => u[5] ? [0, u[1], u[2], null, u[4], u[5]] : u[4] ? [0, u[1], u[2], null, u[4]] : [0, u[1], u[2]];
   const blank = () => ({ bld: [], gar: [], fleet: [], saved: null, base: null }), lift = c => { const l = army(c), st = c.pl[c.at].st, s = new Set(l); if (st) st.gar = st.gar.filter(u => !s.has(u)); return l; };
   // what you can do with a planet now: attack, land, move, or why not
   function orders(c, p) { const q = c.pl[p]; if (c.over || c.raid || c.bat) return ''; if (q.own === -2 || p === c.at) return ''; if (!near(c, c.at, p)) return ''; return q.own > 0 ? 'attack' : q.own === 0 ? 'move' : 'land'; }
@@ -57,6 +57,12 @@ const Saga = (() => {
     if (c.over || c.raid || c.bat) return 'Not now'; if (what === 'wait') { next(c); return ''; } if (orders(c, p) !== what) return 'Out of reach';
     if (what === 'attack') { c.rv[c.pl[p].own - 1].mad = 0; c.bat = { p, kind: 'attack', by: c.pl[p].own, from: c.at, army: lift(c), foe: garrison(c, p) }; return ''; }
     const q = c.pl[p], l = lift(c); q.st ||= blank(); q.st.gar.push(...l.map(trip)); if (what === 'land') { q.own = 0; q.fort = 0; note(c, `You took ${q.name} without a fight`, 'good'); } c.at = p; next(c); return '';
+  }
+  // ---------- aces: soldiers with three chevrons have a name. The list follows them from planet to planet, and whoever is missing has fallen
+  function muster(c, where) {
+    c.aces ||= []; c.fallen ||= []; if (c.bat) return; const now = new Map(), used = [...c.aces, ...c.fallen].map(a => a.n); c.pl.forEach((p, i) => { if (p.own === 0 && p.st) for (const u of p.st.gar) if ((u[4] || 0) >= 3) { if (!u[5]) { if (u[3] === undefined) u[3] = null; u[5] = Rules.callFor(used, Math.floor(dice(c.seed, used.length, 11)() * 1e6)); } if (!used.includes(u[5])) used.push(u[5]); now.set(u[5], [u[1], i]); } });
+    for (const a of c.aces) if (!now.has(a.n)) { const at = where || (c.pl[a.p] || {}).name || ''; c.fallen.unshift({ n: a.n, k: a.k, b: a.b, t: c.turn, at }); note(c, `${a.n} fell on ${at}`, 'bad'); } c.fallen.length = Math.min(c.fallen.length, 60);
+    c.aces = [...now].map(([n, [k, p]]) => { const a = c.aces.find(a => a.n === n); return { n, k, p, b: a ? a.b : 0 }; });
   }
   function garrison(c, p) { const o = c.pl[p].own, R = c.rv[o - 1], know = strong(c.pl[p]) ? R.tech : [], b = R.pow / Math.max(1, mine(c, o).length) * .8; R.pow -= b * .7; return troop(b, c.turn, dice(c.seed, c.turn, p, 5), know); }
   const buy = (c, k) => { const m = PACKS[k] ? costOf(k) : 1e9; if (PACKS[k] && PACKS[k].need && !c.tech.includes(PACKS[k].need)) return 'You have not learned to build those yet'; if (c.over || c.raid || c.bat) return 'Not now'; if (c.metal < m) return 'Not enough metal'; c.metal -= m; const p = c.pl[c.at]; p.st ||= blank(); p.st.gar.push(...gang(PACKS[k].l)); return ''; };
@@ -95,7 +101,7 @@ const Saga = (() => {
 
   // ---------- a turn: planets move, everyone earns, damage is repaired, and the rivals make their moves
   function next(c) {
-    c.turn++; c.metal += income(c); for (const p of c.pl) if (p.st) { for (const b of p.st.bld) b[5] = Math.min(1, +(b[5] + .25).toFixed(2)); for (const u of p.st.gar) u[2] = Math.min(1, +(u[2] + .34).toFixed(2)); } moonfall(c); check(c); if (c.over) return;
+    c.turn++; c.metal += income(c); for (const p of c.pl) if (p.st) { for (const b of p.st.bld) b[5] = Math.min(1, +(b[5] + .25).toFixed(2)); for (const u of p.st.gar) u[2] = Math.min(1, +(u[2] + .34).toFixed(2)); } moonfall(c); muster(c); check(c); if (c.over) return;
     const K = SKILL[c.skill]; c.rv.forEach((R, k) => { const o = k + 1, home = mine(c, o); if (!home.length) return; R.pow += (700 + 350 * home.length) * K.grow * (1 + c.turn * .05) * (R.plan && R.plan.k === 'arm' ? 1.5 : 1); R.pow = Math.min(R.pow, (5000 + 800 * c.turn) * K.grow); for (const i of home) if (c.turn % 2 === 0) c.pl[i].fort = Math.min(c.pl[i].st && c.pl[i].st.bld.length ? 12 : Rules.FORT.length, c.pl[i].fort + 1);
       const r = dice(c.seed, c.turn, o, 3); scheming(c, R, o, home, r); const P = R.plan, big = P.strike ? .85 : .65, at = c.moon && c.moon.by !== o && c.pl[c.moon.to].own === o ? c.moon.p : -1; if (P.k === 'arm' && at < 0 || at < 0 && r() < .22) return; const want = (i, x) => (i === at ? 6 : 0) + (P.k === 'war' && P.o === x ? 2.5 : 0), l = []; c.pl.forEach((q, i) => { if (q.own === o || q.own === -2 || !home.some(h => near(c, h, i))) return; if (q.own === -1) l.push([(P.k === 'settle' ? 6 : 3) + r(), i]); else if (q.own > 0) { if (R.pow * big > hold(c, i) * (P.k === 'war' && P.o === q.own ? .8 : 1.1)) l.push([2 + r() + want(i, q.own), i]); } else if (c.turn > K.peace && c.turn > c.calm && !c.raid && R.pow * big > Math.max(1800, guard(q) * .55)) l.push([1.4 + r() * 2 + want(i, 0), i]); });
       l.sort((a, b) => b[0] - a[0]); if (!l.length) return; const p = l[0][1], q = c.pl[p], N = RIVALS[R.k].name;
@@ -103,7 +109,7 @@ const Saga = (() => {
       const force = Math.round(R.pow * big); R.pow -= force; delete P.strike;
       if (q.own === 0) { c.calm = c.turn + K.rest; c.raid = { p, by: o, force, army: troop(force, c.turn, r, R.tech) }; note(c, `${N} is attacking ${q.name}`, 'bad'); return; }
       const O = c.rv[q.own - 1], T = RIVALS[O.k].name, d = hold(c, p); if (r() < odds(d, force)) { O.pow *= .8; O.mad = o; note(c, `${T} threw ${N} back from ${q.name}`, 'info'); } else { O.pow *= .85; O.mad = o; q.own = o; ruin(q, .6, r); const g = O.tech.find(g => !R.tech.includes(g)); if (g) R.tech.push(g); note(c, `${N} took ${q.name} from ${T}`, 'info'); } });
-    check(c);
+    muster(c); check(c);
   }
   const ruin = (q, k, r) => { if (q.st) { q.st.bld = q.st.bld.filter(() => r() > k); q.st.gar = q.st.gar.filter(() => r() > k); q.st.fleet = []; } q.fort = Math.round(q.fort * (1 - k)); };
   // your Commander falls back to the strongest planet you have left
@@ -116,27 +122,27 @@ const Saga = (() => {
     if (how === 'fight') { const help = c.at !== R.p && near(c, c.at, R.p); c.bat = { p: R.p, kind: 'defend', by: R.by, from: c.at, army: help ? lift(c) : [], foe: R.army }; c.raid = null; return ''; }
     c.raid = null;
     if (how === 'leave') { // everyone who can reach your Commander gets away. Nothing is left standing
-      const st = q.st; if (st && c.at !== R.p && near(c, c.at, R.p)) { const to = c.pl[c.at]; to.st ||= blank(); to.st.gar.push(...st.gar.filter(u => !sea(u[1])).map(trip)); } if (st) { st.bld = []; st.gar = []; st.fleet = []; } q.fort = 4; q.own = R.by; note(c, `You gave up ${q.name}`, 'bad'); check(c); return ''; }
-    const k = odds(guard(q), R.force); if (r() < k) { ruin(q, .12 + .35 * (1 - k), r); note(c, `The garrison of ${q.name} beat ${N}`, 'good'); } else { q.own = R.by; ruin(q, .7, r); if (q.st) q.st.gar = []; q.fort = Math.max(4, q.fort); note(c, `${q.name} fell to ${N}`, 'bad'); } check(c); return '';
+      const st = q.st; if (st && c.at !== R.p && near(c, c.at, R.p)) { const to = c.pl[c.at]; to.st ||= blank(); to.st.gar.push(...st.gar.filter(u => !sea(u[1])).map(trip)); } if (st) { st.bld = []; st.gar = []; st.fleet = []; } q.fort = 4; q.own = R.by; note(c, `You gave up ${q.name}`, 'bad'); muster(c, q.name); check(c); return ''; }
+    const k = odds(guard(q), R.force); if (r() < k) { ruin(q, .12 + .35 * (1 - k), r); note(c, `The garrison of ${q.name} beat ${N}`, 'good'); } else { q.own = R.by; ruin(q, .7, r); if (q.st) q.st.gar = []; q.fort = Math.max(4, q.fort); note(c, `${q.name} fell to ${N}`, 'bad'); } muster(c, q.name); check(c); return '';
   }
 
   // ---------- the battle as a match, and what comes back from it
   function match(c, me = {}) {
-    const b = c.bat, q = c.pl[b.p], st = q.st || {}, R = rival(c, b.by), K = SKILL[c.skill], holder = b.kind === 'attack' ? 1 : 0, bare = l => l.map(u => [u[1], u[2], u[4] || 0]);
+    const b = c.bat, q = c.pl[b.p], st = q.st || {}, R = rival(c, b.by), K = SKILL[c.skill], holder = b.kind === 'attack' ? 1 : 0, bare = l => l.map(u => [u[1], u[2], u[4] || 0, u[5] || '']);
     return { seed: (c.seed % 1e6) * 100 + b.p * 7 + 3, system: 'haven', mode: 'war', start: 'same', fog: true, succ: false, flee: false, cities: false, stores: 'standard', pace: 'normal', diplomacy: false, rough: 'some', danger: c.danger || 'off',
       teams: [{ human: true, name: me.name, look: me.look, brief: me.brief, col: me.col, side: 0, know: c.tech }, { name: R.name, level: level(c, b), style: R.style, side: 1, col: R.paint, know: kit(c, b) }],
-      siege: { world: { name: q.name, kind: q.born || q.kind, land: q.land, hue: q.hue, moon: q.moon || undefined }, holder, base: st.base, saved: st.saved, bld: st.bld, gar: [...(st.gar || []), ...(holder ? b.foe : [])], fleet: st.fleet, fort: q.fort, plus: holder ? extra(c, b.p) : [], army: holder ? [bare(b.army), []] : [bare(b.army), bare(b.foe)] } };
+      siege: { world: { name: q.name, kind: q.born || q.kind, land: q.land, hue: q.hue, moon: q.moon || undefined }, holder, base: st.base, saved: st.saved, bld: st.bld, gar: [...(st.gar || []), ...(holder ? b.foe : [])], fleet: st.fleet, fort: q.fort, plus: holder ? extra(c, b.p) : [], army: holder ? [bare(b.army), []] : [bare(b.army), bare(b.foe)], names: [...(c.aces || []), ...(c.fallen || [])].map(a => a.n) } };
   }
   // side: 0 you won, 1 the rival did, -1 nobody was left
   function result(c, side, min, o) {
     const b = c.bat; if (!b || c.over) return; const q = c.pl[b.p], N = rival(c, b.by).name; c.bat = null; { const k = o.saved && o.saved[0]; if (k && k.kind) { q.born ||= k.born; q.kind = k.kind; } } c.last = c.turn; c.min += min; if (o.lore) { teach(c, 0, o.lore[0]); teach(c, b.by, o.lore[1]); } q.st = { saved: o.saved, bld: side < 0 ? [] : o.bld, gar: side < 0 ? [] : o.gar, fleet: side < 0 ? [] : o.fleet, base: side < 0 ? null : o.base }; q.fort = 0; if (q.moon && o.saved && o.saved.length > 1 && !o.saved[1]) q.moon = ''; side === 0 ? c.won++ : c.lost++;
     if (o.gone) { q.own = -2; q.st = null; c.metal += 2500; if (side === 0 && c.at === b.p) c.at = b.from; note(c, `${q.name} is gone. Its wreck brought you 2,500 metal`, side === 0 ? 'good' : 'bad'); }
-    else if (side === 0) { q.own = 0; c.at = b.p; const cut = q.st.gar.sort((a, b) => price(b[1]) - price(a[1])).splice(STAY), m = Math.round(sum(cut, u => price(u[1])) * .25); c.metal += m; if (m) note(c, `${cut.length} machines were more than ${q.name} can keep. They brought you ${m.toLocaleString('en')} metal`, 'info'); note(c, b.kind === 'attack' ? `You took ${q.name} from ${N}` : `You held ${q.name} against ${N}`, 'good'); }
+    else if (side === 0) { q.own = 0; c.at = b.p; const cut = q.st.gar.sort((a, b) => !!b[5] - !!a[5] || price(b[1]) - price(a[1])).splice(STAY), m = Math.round(sum(cut, u => price(u[1])) * .25); c.metal += m; if (m) note(c, `${cut.length} machines were more than ${q.name} can keep. They brought you ${m.toLocaleString('en')} metal`, 'info'); note(c, b.kind === 'attack' ? `You took ${q.name} from ${N}` : `You held ${q.name} against ${N}`, 'good'); }
     else { q.own = side < 0 ? -1 : b.by; if (b.kind === 'attack') c.at = b.from; note(c, side < 0 ? `Nobody is left on ${q.name}` : b.kind === 'attack' ? `Your attack on ${q.name} failed` : `You lost ${q.name} to ${N}`, 'bad'); if (side > 0 && c.rv[b.by - 1]) { const l = q.st.gar.sort((a, b) => price(b[1]) - price(a[1])), stay = l.filter((_, i) => i % 3 === 0 && i < STAY); c.rv[b.by - 1].pow += Math.min(4000, (sum(l, u => price(u[1])) - sum(stay, u => price(u[1]))) * .25); q.st.gar = stay; const n = {}; q.st.bld = q.st.bld.filter(x => (n[x[1]] = (n[x[1]] || 0) + 1) <= ({ mine: 14, power: 10 }[x[1]] || 4)); } } // most of a victorious rival's army moves on, and it takes down what it does not need
-    if (q.own > 0 && q.st) q.fort = 2; check(c); if (!c.over) next(c);
+    muster(c, q.name, b.p); for (const a of c.aces) if (a.p === b.p && side === 0) a.b++; if (q.own > 0 && q.st) q.fort = 2; check(c); if (!c.over) next(c);
   }
   // a campaign from before technology had to be taken goes on with all of it
-  const upgrade = c => { if (c.v === 1) { c.v = 2; c.tech = [...ALL]; c.moon = null; c.last ??= c.turn; c.calm ??= 0; for (const R of c.rv) { R.tech = [...ALL]; R.plan = null; R.mad = -1; } } return c; };
+  const upgrade = c => { c.aces ||= []; c.fallen ||= []; if (c.v === 1) { c.v = 2; c.tech = [...ALL]; c.moon = null; c.last ??= c.turn; c.calm ??= 0; for (const R of c.rv) { R.tech = [...ALL]; R.plan = null; R.mad = -1; } } return c; };
   const store = c => { try { c ? localStorage.setItem(KEY, JSON.stringify(c)) : localStorage.removeItem(KEY); return true; } catch { return false; } }, fetch = () => { try { const c = JSON.parse(localStorage.getItem(KEY)); return c && (c.v === 1 || c.v === 2) && Array.isArray(c.pl) ? upgrade(c) : null; } catch { return null; } };
   return { reach, CARRY, STAY, PRICE, SIZES, SKILL, RIVALS, PACKS, begin, place, near, when, mine, rival, mines, income, guard, hold, threat, army, orders, act, buy, costOf, fortify, chance, answer, match, result, store, fetch, next, upgrade, LORE, ALL, MOON, FIX, hulks, salvage, prize, hurl, gunner, plan };
 })();
