@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 31 December 2026, version 41.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 31 December 2026, version 42.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 41.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 41.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 42.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 42.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -38,9 +38,18 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 3. Last stand: done in 39.0.0. Waves on one planet, alone or with friends
 4. New campaign: done in 40.0.0. One system that remembers everything
 5. Obstacles: done in 41.0.0. Ravines, cliffs, lone rocks
-6. Living rivals (NEXT): rivals with their own plans who fight each other, rebuild wrecks and throw moons; veterans; no tech cards, unlocks are taken from the enemy. Conquest is removed here, because he does not want a copy of the reference's galaxy campaign
+6. Living rivals: done in 42.0.0. This was the last stage of the plan. Ask him what comes next
 
 Not answered by him yet: a match option where enough nukes crack a planet; orbital ships less deadly to Commanders.
+
+## New in 42.0.0: Living rivals
+- Campaign only. `S.lore` is set when a side in a siege match has `know` (list of groups). `LORE` in sim.js holds the groups, `lockOf` turns them into `T.lock`, `grasp` unlocks in the middle of a battle, `stands` notes what a falling side still had. `keep().lore[T]` is what each side learned
+- Veterans: `u.vr` 0 to 3, `u.xp`. Shots carry `f` (the shooter) only when `S.lore` is set. `credit` counts, `RANK` holds the thresholds
+- saga.js version 2: `c.tech`, `c.rv[i].tech/plan/mad`, `c.moon`. `scheme` picks a plan, `scheming` carries it out, `moonfall` lands moons, `salvage` strips or rebuilds a wreck on the map, `hurl` throws a moon. `upgrade` brings old campaigns along with all technology
+- Strongholds (`strong`: fort 18 or more, or an advanced factory standing) give the rival its technology in battle. Outposts do not, and are one level easier before turn 7
+- Conquest and `game/campaign.js` are gone
+- Balance: with the computer on the player's side, outposts fall in 16 to 20 minutes about two times in three. Strongholds are open. Nobody has played a whole campaign by hand
+- A function called `learn` already existed. Check names first
 
 ## New in 41.0.0: Obstacles
 - `carve(W, k)` in sim.js, after bases and deposits are placed, with its own dice. `cfg.rough`: none, some, many. Missing means none, so old tests and maps are unchanged
