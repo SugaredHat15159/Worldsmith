@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 1 January 2027, version 43.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 1 January 2027, version 44.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 43.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 43.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 44.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 44.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -44,11 +44,18 @@ Not answered by him yet: a match option where enough nukes crack a planet; orbit
 
 ## The second plan, chosen by Alex on 31 December (one release per stage)
 1. Falling ships: done in 43.0.0, with nukes breaking planets as a setting (off by default)
-2. Dangerous planets (NEXT): eruptions, acid storms, breaking ice, with a switch to turn them off, because he is not sure how much he wants them to affect a match. In the same stage a terraforming device with specific rules
-3. Derelict titan (skirmish and multiplayer) and aces (campaign)
+2. Dangerous planets and the Terraformer: done in 44.0.0
+3. NEXT: derelict titan (skirmish and multiplayer) and aces (campaign)
 4. Moving your own planets to another orbit (campaign)
 5. Campaign with a friend
 Bridges over ravines: he does not want them
+
+## New in 44.0.0: Dangerous planets and the Terraformer
+- `cfg.danger`: off, mild, full (missing means off). `S.danger` 0 to 2. `RISK` says which danger a kind of planet has, `brew` starts one, `perils(dt)` runs them, `S.haz` holds them. Menu default is mild
+- `hazeAt` and `magAt` are used in `vision`: nobody sees into a sandstorm from outside, and radar fails in a magnetic storm
+- Terraformer is building `tform`. `HEAT` is the order of kinds, `terraform` starts, `reshape` counts (`W.tf`), `become` changes `W.kind`. `W.born` is the kind the land was made with, and the campaign must create the planet with it, otherwise the land comes out differently
+- view.js `regrow` rebuilds a planet after a crater or a change of kind. It has to put the buildings back itself (it did not before 44). `View.drawn(id)` tells a test whether a building is on screen
+- Dangers use the game's dice, so scripts that expect a fixed computer player must set danger to off or look for the player's own buildings
 
 ## New in 43.0.0: Falling ships
 - `tumble` is called from `sink` and puts a wreck into `S.hulls`. `hulls(dt)` moves it, lets every Orbital cannon in range shoot (`b.hc` is its own timer), asks the shield (`absorb`) and does the damage. `WRECKS` holds the three sizes, `shed` leaves the metal
