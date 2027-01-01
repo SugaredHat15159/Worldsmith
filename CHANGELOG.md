@@ -1,5 +1,21 @@
 # Changelog
 
+## 43.0.0
+
+Falling ships. A large ship that dies over a planet no longer vanishes, it comes down.
+
+**Falling ships**
+- A circle on the ground shows where the wreck lands, and the ring inside it how soon. You have 7 to 12 seconds
+- Smaller warships do a little damage, a Hammer or Panopticon levels a few buildings, a Sovereign or Daystar leaves a crater
+- Every Orbital cannon in range shoots at the wreck, whoever it belonged to. One is enough for most, a Sovereign or Daystar takes three
+- A Planetary shield takes the blow instead
+- The wreck leaves a third of its price as metal. If it is shot down, much less
+- Your Commander gets a warning and loses at most half its health to one wreck
+
+**Nukes can break planets, if you want**
+- A new setting in skirmish and multiplayer, off unless you turn it on
+- Every nuke that gets through opens more cracks. Large planets take about twelve, moons about five. Then there are 20 seconds to get away
+
 ## 42.0.0
 
 Stage 6, the last one on the plan: living rivals.
