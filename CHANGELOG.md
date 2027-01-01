@@ -1,5 +1,31 @@
 # Changelog
 
+## 42.0.0
+
+Stage 6, the last one on the plan: living rivals.
+
+**Technology comes from the enemy**
+- In the campaign you begin with simple machines. No cards, no research: you take what you need
+- Capture an advanced building or its Fabricator in a battle, or win while one still stands, and you can build it from then on. So do not shoot everything
+- Strip a dead titan completely and you can build that titan. Or rebuild it and have one right away. Both also work from the map, on planets you hold
+- What you learned stays learned, even if the battle is lost. The map shows what each enemy planet could teach you
+
+**Rivals with plans**
+- You see what each rival is up to: building up for a strike, making war on somebody, rebuilding a wrecked titan, or throwing a moon
+- They remember who attacked them, learn from each other and fight each other
+- Outposts are weaker than strongholds, and only strongholds have the better machines
+
+**Thrown moons on the map**
+- A rival can throw a moon at a planet. It takes a few turns, and taking the planet it comes from stops it
+- You can throw one too, if a planet of yours has a moon
+
+**Veterans**
+- A campaign unit that destroys much more than it cost earns a chevron, up to three. Each is a tenth more health and damage, and it keeps them for the rest of the war
+- Your whole army travels with you now, up to 80 machines
+
+**Gone**
+- Conquest. The campaign takes its place. A campaign you already started goes on, with all technology open
+
 ## 41.0.0
 
 Stage 5: obstacles. The ground now has places armies must go around.

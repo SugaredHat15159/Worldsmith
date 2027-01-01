@@ -43,7 +43,6 @@ npm run build      make an installer in dist/
 |---|---|
 | `game/sim.js` | All rules: planets, buildings, units, orders and patrols, sight, balance table, titans, computer players. The end of the file holds the replay recorder |
 | `game/net.js` | Multiplayer |
-| `game/campaign.js` | Conquest: the galaxy, its rivals and the technology |
 | `game/saga.js` | Campaign: the system that remembers, its turns and its rivals |
 | `game/view.js`, `game/models.js` | 3D graphics |
 | `game/ui.js`, `game/menu.js`, `game/style.css` | Controls, menus and looks |

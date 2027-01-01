@@ -722,7 +722,7 @@ function extras() { netDraw(); cmdAlarm(); const w = $('net').hidden && Net.role
 $('say').addEventListener('keydown', e => { if (e.key === 'Enter' && $('say').value.trim()) Net.chat($('say').value.trim()); if (e.key === 'Enter' || e.key === 'Escape') { $('say').value = ''; $('say').hidden = true; $('say').blur(); } e.stopPropagation(); });
 
 // ---------- start, save, finish
-let camp = null; // which planet of a campaign, or star of a conquest, this match is fought for
+let camp = null; // which planet of a campaign this match is fought for
 const wrap = () => ({ ...(camp ? { camp } : {}), v: 22, when: Date.now(), goal: goalN, goalsOn, fogOn, me: ME(), tally, actN, s: S() }), store = (k, o) => { try { o ? localStorage.setItem(k, JSON.stringify(o)) : localStorage.removeItem(k); return true; } catch { return false; } }, fetchSave = k => { try { const o = JSON.parse(localStorage.getItem(k)); return o && o.v === 22 && o.s && !o.s.over && o.s.war ? o : null; } catch { return null; } };
 // matches with friends are saved on the host's computer, together with the room and who sat where
 let full1 = false; const save = () => { if (!playing || hist || S().over) return; if (Net.role === 'solo') return store('ws-auto', wrap()); if (Net.role !== 'host') return; const ok = store('ws-mp', { ...wrap(), mp: { room: Net.room ? Net.room.code : '', seats: Net.seats } }); if (!ok && !full1) { full1 = true; toast('This match could not be saved. Delete an old save to make room', 'bad'); } return ok; };
