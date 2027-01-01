@@ -1,5 +1,29 @@
 # Changelog
 
+## 44.0.0
+
+Dangerous planets, and a device that changes them.
+
+**Dangerous planets**
+- A setting before the match: Off, Mild or Full. In skirmish, multiplayer, Last stand and new campaigns
+- Volcanic: eruptions. The ground bursts open and leaves metal behind
+- Toxic: acid storms that drift over the land and eat at everything under them
+- Frozen: the ice breaks. Heavy machines fall in and are stuck for some seconds
+- Desert: sandstorms. Nobody sees into one from outside, so an army can hide in it
+- Iron: magnetic storms. Radar fails on the whole planet for 25 seconds
+- Temperate, jungle and ocean planets are safe
+- Every danger is announced, with a circle on the ground. Mild never destroys a building and never kills a unit
+
+**Terraformer**
+- Makes a planet one step warmer or colder: frozen, temperate, desert, volcanic
+- It takes three minutes at full power and a lot of energy. Everyone is warned, and destroying it stops the change
+- When a planet turns volcanic its seas become lava. Ships and everything built on water are lost, and six new vents open
+- It does not work on moons, asteroids, gas giants, water worlds or broken planets
+- In the campaign the planet stays changed
+
+**Fixed**
+- After an asteroid or a falling Sovereign made a crater, the other buildings on that planet could not be seen any more
+
 ## 43.0.0
 
 Falling ships. A large ship that dies over a planet no longer vanishes, it comes down.

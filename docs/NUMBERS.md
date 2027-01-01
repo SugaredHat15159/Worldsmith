@@ -96,6 +96,7 @@ Metal supply × energy supply × energy supply. A Power plant makes 600 energy a
 | Meteor caller | 2 | 22000 | 7000 | 2.34 | 1.26 |
 | Gravity well | 2 | 16000 | 6000 | 2.25 | 1.26 |
 | Stasis engine | 2 | 14000 | 6000 | 2.25 | 1.26 |
+| Terraformer | 2 | 20000 | 9000 | 2.43 | 1.32 |
 | Starforge pylon | 2 | 40000 | 20000 | 2.16 | 1.22 |
 | Doomspike | 2 | 80000 | 15000 | 4.5 | 2.07 |
 | Anchor station | 2 | 1500 | 2000 | 3.2 | 1 |
