@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 1 January 2027, version 46.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 2 January 2027, version 47.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 46.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 46.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 47.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 47.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -47,8 +47,18 @@ Not answered by him yet: a match option where enough nukes crack a planet; orbit
 2. Dangerous planets and the Terraformer: done in 44.0.0
 3. Derelict titan and aces: done in 45.0.0
 4. Moving your own planets: done in 46.0.0
-5. NEXT: Campaign with a friend
+5. Campaign with a friend: done in 47.0.0. The plan is finished
+
+NEXT: the talk Alex asked for. What sets the game apart from PA, and which mechanics to cut because they confuse people. Talk first, build after he has chosen
 Bridges over ravines: he does not want them
+
+## New in 47.0.0: the campaign with a friend
+- One side, two Commanders. `c.p2` `{ at, metal, stay, name }` is the second one, `cm(c, P)` gives either. Entries of soldiers, buildings and ships end with a 1 when they belong to the second. `choose(c, P, what, planet, alone)` collects both picks in `c.pick` and then runs the turn. `act` is only for playing alone
+- Saved under `ws-saga2`, playing alone under `ws-saga`
+- Battles have four teams: 0 host, 1 rival, 2 friend, 3 the rival's reserve. `siege.duo`, `base2`, `wing2` in sim.js. `keep` takes in a whole side
+- menu.js: page `co`. The host does every move in `coDo`, the friend sends them with `Net.war` and gets the whole campaign back in `coNews`. `Net.rest` ends a battle without closing the line, `coBackOn` puts the handlers of the map back
+- A battle left in the middle is in `ws-mp` with `camp.co`, and `resumeCo` goes on with it
+- Test with two connected computers: mp47.py
 
 ## New in 46.0.0: moving planets in the campaign
 - Only saga.js, menu.js and style.css. `tow(c, planet, next to, side)` starts it, `halt` stops it, `drive(c)` moves everybody one turn and also counts the turn
