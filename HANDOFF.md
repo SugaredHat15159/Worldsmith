@@ -36,7 +36,7 @@ Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of
 1. Scars: done in 37.0.0
 2. Broken planets: done in 38.0.0. Destroyed planets become rubble and metal fields to mine and fight over in orbit. New planet explosion in the same stage. Asteroids as bodies; like moons, they cannot carry a Planetary shield
 3. Last stand: done in 39.0.0. Waves on one planet, alone or with friends
-4. NEXT: New campaign: done in 40.0.0. One system that remembers everything
+4. New campaign: done in 40.0.0. One system that remembers everything
 5. Obstacles: done in 41.0.0. Ravines, cliffs, lone rocks
 6. Living rivals: done in 42.0.0. This was the last stage of the plan. Ask him what comes next
 
