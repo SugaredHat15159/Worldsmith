@@ -1,13 +1,13 @@
 # Worldsmith handoff
 
-As of 1 January 2027, version 45.0.0. Paste or attach this file in a new chat and say what you want next.
+As of 1 January 2027, version 46.0.0. Paste or attach this file in a new chat and say what you want next.
 
 ## What it is
 
 Worldsmith is Alex's own PC game: a 3D, multi-planet combat RTS in the spirit of Planetary Annihilation: TITANS, plus his own ideas. It is built with three.js and Electron, installs on Windows, and updates itself.
 
-- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 45.0.0 on main)
-- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 45.0.0; no multiplayer there)
+- Repo: https://github.com/SugaredHat15159/Worldsmith (latest release 46.0.0 on main)
+- Private browser copy: https://claude.ai/artifact/QVgyob5rXxzwdgjepdnKwc (matches 46.0.0; no multiplayer there)
 - Design spec, two tabs (economy and Tier 2; control, combat and replay): https://claude.ai/artifact/PD9TXJQXSmaiN9Lno9Z9cq
 - The Planetary Annihilation mod, "Worldsmith Arsenal", is a separate project in its own chat. It is not in this repo.
 
@@ -46,9 +46,15 @@ Not answered by him yet: a match option where enough nukes crack a planet; orbit
 1. Falling ships: done in 43.0.0, with nukes breaking planets as a setting (off by default)
 2. Dangerous planets and the Terraformer: done in 44.0.0
 3. Derelict titan and aces: done in 45.0.0
-4. NEXT: Moving your own planets to another orbit (campaign)
-5. Campaign with a friend
+4. Moving your own planets: done in 46.0.0
+5. NEXT: Campaign with a friend
 Bridges over ravines: he does not want them
+
+## New in 46.0.0: moving planets in the campaign
+- Only saga.js, menu.js and style.css. `tow(c, planet, next to, side)` starts it, `halt` stops it, `drive(c)` moves everybody one turn and also counts the turn
+- `p.mv` `{ to, off, t, by }`. `polar(c, i, turn)` knows where a planet will be, so `place`, `near`, `when` and the trails on the map are right for moving planets too. Always go through it
+- `orb` and `ang` of a planet change now. On arrival it takes the orbit of the other one, `BESIDE` apart
+- Rivals: plan kind `tow`
 
 ## New in 45.0.0: dead titan, aces, Terraformer to any kind
 - After the five stages Alex wants to talk about what sets the game apart from PA and which mechanics to cut because they confuse people. Do not start that before
