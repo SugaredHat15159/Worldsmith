@@ -1,5 +1,17 @@
 # Changelog
 
+## 47.0.0
+
+The campaign with a friend: two Commanders, two armies, one war.
+
+- Multiplayer, Campaign with a friend. Your friend joins with the room code. The save stays on the host's computer, next to the one of your own campaign
+- Planets and technology belong to both. Each Commander has a place on the map, an army and metal of their own, and gets six tenths of the income
+- Both of you see the same map, and what the other one chose. A turn is over when both have chosen, and until then you can choose again
+- One attack a turn, together or alone. In every battle both of you land, near each other, against two rival Commanders
+- What each of you builds and leaves behind stays yours, also for the next battle on that planet
+- Nobody has to wait for anybody: when your friend is away, the computer plays that side, on the map and in battle. Your friend can join or come back at any time
+- A battle can be left in the middle and continued later, with or without your friend
+
 ## 46.0.0
 
 Planets that travel, in the campaign.
