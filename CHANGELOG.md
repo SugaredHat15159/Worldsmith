@@ -1,5 +1,16 @@
 # Changelog
 
+## 46.0.0
+
+Planets that travel, in the campaign.
+
+- Pick a planet you hold, press Move this planet, and click the planet it should go next to. It costs 4,000 metal and takes two to five turns, depending on the distance
+- After that the two share an orbit and stay in reach of each other for good. Bring your own planets together so your army can defend all of them, or go after a rival. He can reach you as well
+- Everything on the planet comes along: base, garrison, army and moon. You can still fight, recruit and fortify on the way
+- One planet at a time. If somebody takes it on the way, or you stop its engines, it stays in the orbit it has reached
+- The map draws the path, and In reach counts moving planets correctly
+- Rivals move planets too, and the map and the Rivals list show where they are going
+
 ## 45.0.0
 
 A dead titan to fight over, soldiers with names, and a Terraformer that goes anywhere.
